@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-24T22:53:32+00:00",
+  "generated_at": "2026-12-02T11:32:11+00:00",
   "corpus_games": 6650,
   "scored_games": 5849,
   "first_scored_season": 2005,
@@ -9,8 +9,8 @@
   "priced_games": 3971,
   "unpriced_games": 1878,
   "market_source_counts": {
-    "spread": 649,
-    "moneyline": 3322
+    "moneyline": 3322,
+    "spread": 649
   },
   "base_rate": 0.57302,
   "base_rate_basis": "weekly training-only home-win frequency",
