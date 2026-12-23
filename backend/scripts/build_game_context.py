@@ -233,23 +233,21 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
     }
     form_out = {key: value[-FORM:][::-1] for key, value in form.items()}
 
-    # ---- current-season records, for the page header
+    # Recent form is capped at ten games and includes the postseason.
+    # The headers need the full regular season used by the standings.
+    elo = EloRatingSystem(EloConfig())
+    rated = elo.run(rows)
+    history = build_team_history(rated, rows, by_id, abbr)
     records: Dict[str, Dict[str, Any]] = {}
     for team_id, team in by_id.items():
-        played = [
-            g for g in form_out.get(abbr[team_id], [])
-            if g["season"] == season
-        ]
-        wins = sum(1 for g in played if g["result"] == "W")
-        losses = sum(1 for g in played if g["result"] == "L")
-        ties = sum(1 for g in played if g["result"] == "T")
+        record = next((r for r in history["records"][abbr[team_id]] if r["season"] == season), {})
         records[abbr[team_id]] = {
             "name": team["display_name"],
             "conference": team["conference"],
             "division": team["division"],
-            "wins": wins,
-            "losses": losses,
-            "ties": ties,
+            "wins": record.get("wins", 0),
+            "losses": record.get("losses", 0),
+            "ties": record.get("ties", 0),
         }
 
     _write(OUT / "game_context.json", {
@@ -263,14 +261,7 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
     })
 
     # ---- every ordered pair, priced through the SERVING path
-    elo = EloRatingSystem(EloConfig())
-    rated = elo.run(rows)
-
-    # The same walk pays for the team archive. `rated` carries POST-game
-    # ratings per season, which is all an end-of-season series needs, and
-    # re-running Elo in a second script to get them would be a second answer
-    # to the same question.
-    _write(OUT / "team_history.json", build_team_history(rated, rows, by_id, abbr))
+    _write(OUT / "team_history.json", history)
 
     builder = FeatureBuilder()
     builder.set_divisions({int(t["team_id"]): t["division"] for t in franchises})

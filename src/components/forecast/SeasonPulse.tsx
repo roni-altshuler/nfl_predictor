@@ -9,14 +9,16 @@ import { stage } from '@/lib/results'
 export function SeasonPulse({ data }: { data: SeasonProjections | null }) {
   const season = getSeasonsIndex()?.seasons[0]?.season
   const finals = season && getArchivedSeason(season)?.games.slice(-4).reverse()
+  const final = finals && finals.find(g => g.round === 'super-bowl')
   const pair = data?.super_bowl_matchups?.[0]
   const afc = data?.teams.find(t => t.team_id === pair?.afc_id)
   const nfc = data?.teams.find(t => t.team_id === pair?.nfc_id)
   return <div className="pulse">
     {data && pair && afc && nfc && <Link href="/bracket" className="pulse-bowl">
       <Trophy size={19} aria-hidden />
-      <span><span className="kicker">Top Super Bowl pairing</span>
-        <strong>{afc.abbreviation} vs {nfc.abbreviation} · {pct(pair.samples/data.simulations)}</strong>
+      <span><span className="kicker">{final ? 'Super Bowl · Final' : data.seeds_final && pair.samples === data.simulations ? 'Super Bowl matchup' : 'Top Super Bowl pairing'}</span>
+        {final ? <strong>{final.away} {final.away_score} – {final.home_score} {final.home}</strong> :
+          <strong>{afc.abbreviation} vs {nfc.abbreviation} · {pct(pair.samples/data.simulations)}</strong>}
       </span>
       <ChevronRight size={16} aria-hidden />
     </Link>}

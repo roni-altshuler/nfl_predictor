@@ -254,6 +254,7 @@ class ESPNClient:
         season_type: int = SEASON_TYPE_REGULAR,
         limit: int = 100,
         use_cache: bool = True,
+        require_response: bool = False,
     ) -> List[Dict]:
         """Every event in one (season, season_type, week).
 
@@ -272,6 +273,8 @@ class ESPNClient:
         }
         key = f"nfl_wk_{season}_{season_type}_{week}" if use_cache else None
         data = await self._request("scoreboard", params, key, self.default_ttl)
+        if require_response and (not isinstance(data, dict) or not isinstance(data.get("events"), list)):
+            raise ValueError("ESPN schedule response unavailable")
         return (data or {}).get("events") or []
 
     async def get_season_events(

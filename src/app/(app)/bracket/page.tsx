@@ -6,7 +6,7 @@ import { ProjectedBracket } from '@/components/playoffs/ProjectedBracket'
 import { TeamLabel } from '@/components/primitives/TeamLogo'
 import { getGameForecasts, getSeasonProjections } from '@/lib/artifacts'
 import { longshot, record, stamp } from '@/lib/format'
-import { getSeasonsIndex } from '@/lib/archive'
+import { getArchivedSeason, getSeasonsIndex } from '@/lib/archive'
 
 export const dynamic = 'force-static'
 
@@ -31,6 +31,7 @@ export default function BracketPage() {
     )
   }
 
+  const final = getArchivedSeason(projections.season)?.games.find(g => g.round === 'super-bowl')
   const forecasts = getGameForecasts()
   const schedule = forecasts?.generated_at === projections.generated_at && forecasts.season === projections.season
     ? forecasts.games.map(({ home, away, week, game_id, p_home, p_away, date_utc, postseason, round }) =>
@@ -48,7 +49,7 @@ export default function BracketPage() {
         <p className="muted">Published {stamp(projections.generated_at)}</p>
       </header>
       <Suspense fallback={<p role="status">Loading playoff paths…</p>}>
-        <PlayoffExplorer data={projections} games={schedule} />
+        <PlayoffExplorer data={projections} games={schedule} final={final} />
       </Suspense>
 
       <details className="card panel">

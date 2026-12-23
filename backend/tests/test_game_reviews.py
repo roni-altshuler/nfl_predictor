@@ -59,3 +59,21 @@ def test_preseason_stage_and_final_are_explicit():
     assert not parse(dict(event, season=dict(year=2029, type=2)), 2029, teams)
     sides[0]["score"] = "-1"
     assert not parse(event, 2029, teams)
+
+
+def test_rollover_waits_for_a_real_schedule_and_resumes_after_release():
+    import asyncio
+    from datetime import datetime
+    from unittest.mock import AsyncMock
+    from backend.scripts.schedule_ready import ready
+
+    client = AsyncMock()
+    client.get_week.return_value = []
+    latest = {"season": 2028, "champion": "BUF"}
+    assert asyncio.run(ready(latest, datetime(2029, 2, 24), client))
+    client.get_week.assert_not_called()
+    assert not asyncio.run(ready(latest, datetime(2029, 3, 1), client))
+    client.get_week.return_value = [{"season": {"year": 2028, "type": 2}}]
+    assert not asyncio.run(ready(latest, datetime(2029, 4, 10), client))
+    client.get_week.return_value = [{"season": {"year": 2029, "type": 2}}]
+    assert asyncio.run(ready(latest, datetime(2029, 5, 18), client))

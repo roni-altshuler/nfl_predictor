@@ -172,14 +172,14 @@ export function getTeamHistory(): TeamHistory | null {
   return readJson<TeamHistory>('team_history.json')
 }
 
-/**
- * The completed season the replay covers.
- *
- * Named here rather than globbed because the frontend reads a fixed set of
- * artifacts: a directory listing at build time would make the page's content
- * depend on what happened to be on the builder's disk.
- */
-export const REPLAY_SEASON = 2025
+/** Prefer actual historical publications to a reconstructed replay. */
+export function getSeasonRace(season: number): ConferenceRace | null {
+  const current = getLiveRace()
+  const race = current?.season === season ? current :
+    readJson<ConferenceRace>(`../history/${season}/conference_race_current.json`) ??
+    readJson<ConferenceRace>(`conference_race_${season}.json`)
+  return race?.season === season && race.checkpoints?.length >= 2 ? race : null
+}
 
 /**
  * The race to draw, and whether anyone read it in advance.
@@ -195,7 +195,12 @@ export const REPLAY_SEASON = 2025
 export function getConferenceRace(): ConferenceRace | null {
   const live = readJson<ConferenceRace>('conference_race_current.json')
   if (live && (live.checkpoints?.length ?? 0) >= 2) return live
-  return readJson<ConferenceRace>(`conference_race_${REPLAY_SEASON}.json`)
+  for (const entry of getSeasonsIndex()?.seasons ?? []) {
+    if (!entry.champion) continue
+    const previous = getSeasonRace(entry.season)
+    if (previous) return previous
+  }
+  return null
 }
 
 /** The live tracker, whatever length it is — for the "not yet a line" note. */

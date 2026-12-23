@@ -7,6 +7,7 @@ import { ArrowUpRight, Trophy } from 'lucide-react'
 import { TeamLogo } from '@/components/primitives/TeamLogo'
 import type { GameForecast, SeasonProjections, TeamProjection } from '@/lib/artifacts'
 import { kickoffDay, pct, record } from '@/lib/format'
+import type { ArchivedGame } from '@/lib/archive'
 import { stage } from '@/lib/results'
 import { useWatchlist } from '@/lib/watchlist'
 
@@ -15,7 +16,7 @@ const chance = (p: number) => p === 0 ? '0%' : p === 1 ? '100%' : p < .001 ? '<0
 const short = (conference: string) => conference.startsWith('A') ? 'AFC' : 'NFC'
 const current = (team: TeamProjection) => record(team.current_wins, team.current_losses, team.current_ties)
 
-export function PlayoffExplorer({ data, games }: { data: SeasonProjections; games: Schedule }) {
+export function PlayoffExplorer({ data, games, final }: { data: SeasonProjections; games: Schedule; final?: ArchivedGame }) {
   const search = useExplorerQuery()
   const followed = useWatchlist()
   const rank = Number(search?.get('pair'))
@@ -43,8 +44,17 @@ export function PlayoffExplorer({ data, games }: { data: SeasonProjections; game
   }
 
   return <>
-    {afc && nfc && pair && <section className="final-hero" aria-label="Super Bowl matchups">
-      <p className="kicker">Super Bowl · {pairIndex === 0 ? 'Most frequent matchup' : `Matchup rank #${pairIndex+1}`}</p>
+    {final ? <section className="final-hero" aria-label="Super Bowl result">
+      <p className="kicker">Super Bowl · Final</p>
+      <div className="scoreline">
+        <TeamLogo abbreviation={final.away} size={54} />
+        <h2>{final.away} {final.away_score} – {final.home_score} {final.home}</h2>
+        <TeamLogo abbreviation={final.home} size={54} />
+      </div>
+      <p className="feature-title">{final.away_score > final.home_score ? final.away : final.home} won the Super Bowl</p>
+      <Link className="action-link" href={`/results/${data.season}?game=${final.game_id}`}>Review the final →</Link>
+    </section> : afc && nfc && pair && <section className="final-hero" aria-label="Super Bowl matchups">
+      <p className="kicker">Super Bowl · {games.some(g => g.round === 'super-bowl') ? 'Confirmed matchup' : pairIndex === 0 ? 'Most frequent matchup' : `Matchup rank #${pairIndex+1}`}</p>
       <div className="final-pair change-view" key={pairIndex}>
         <Finalist team={afc} select={select} />
         <div className="final-frequency">
@@ -124,7 +134,7 @@ function Journey({ data, team, games }: { data: SeasonProjections; team: TeamPro
     <div className="path-team">
       <TeamLogo abbreviation={code} size={46} />
       <div><Link className="action-link" href={`/teams/${code}`}>{team.name} <ArrowUpRight size={16}/></Link>
-        <p className="muted">{team.division}{seed != null && (seed < 0 ? ' · Outside the field' : ` · ${data.seeds_final ? 'Seed' : 'Projected seed'} #${seed+1}`)} · {current(team)} now · {team.wins.toFixed(1)} projected wins · {chance(team.p_division)} to win division</p>
+        <p className="muted">{team.division}{seed != null && (seed < 0 ? ' · Outside the field' : ` · ${data.seeds_final ? 'Seed' : 'Projected seed'} #${seed+1}`)} · {current(team)}{!data.seeds_final && <> now · {team.wins.toFixed(1)} projected wins · {chance(team.p_division)} to win division</>}</p>
       </div>
     </div>
     <div className="race-grid">
@@ -134,7 +144,7 @@ function Journey({ data, team, games }: { data: SeasonProjections; team: TeamPro
           <div className="split-label"><span>{label}</span><b>{chance(value)}</b></div>
           <div className="prob-track"><div className="bar-grow h-full bg-[var(--viz-model)]" style={{width: pct(value, 4)}}/></div>
         </div>)}
-        <p className="muted">Each bar starts from today. Zero means no such outcomes in this simulation.</p>
+        <p className="muted">{data.seeds_final ? 'Completed rounds show actual results. Remaining rounds show simulated chances.' : 'Each bar shows the chance of reaching that stage. Zero means no such outcomes in this simulation.'}</p>
       </div>
       <div>
         {path && paths.length > 1 && <>

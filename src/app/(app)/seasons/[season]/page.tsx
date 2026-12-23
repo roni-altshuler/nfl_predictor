@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import { getSeasonRace } from '@/lib/history'
+import { ConferenceRaceChart } from '@/components/charts/ConferenceRaceChart'
 import { notFound } from 'next/navigation'
 
 import { PlayoffBracket } from '@/components/playoffs/PlayoffBracket'
@@ -58,6 +60,7 @@ export default async function SeasonPage({
       ? index!.seasons[position + 1]
       : null
 
+  const race = getSeasonRace(season)
   const groups = byDivision(data.standings)
   const conferences = [...new Set(groups.map((g) => g.conference))].sort()
   const misses = biggestMisses(data.games)
@@ -128,7 +131,7 @@ export default async function SeasonPage({
             No postseason games published for this season.
           </p>
         )}
-        {Object.values(data.seeds_verified).some((v) => !v) ? (
+        {data.champion && Object.values(data.seeds_verified).some((v) => !v) ? (
           <p className="mt-2 font-mono text-[10px] leading-relaxed text-[var(--accent-warn)]">
             Seed numbers withheld for{' '}
             {Object.entries(data.seeds_verified)
@@ -140,6 +143,19 @@ export default async function SeasonPage({
           </p>
         ) : null}
       </section>
+
+      {race && <section aria-label="Conference title chances over time">
+        <h2 className="feature-title">The road to the Super Bowl</h2>
+        <p className="muted mt-2 mb-4">{race.basis === 'live'
+          ? 'Conference title chances from saved forecasts throughout the season.'
+          : 'Historical backtest using results available before each week.'}</p>
+        <div className="grid gap-4 xl:grid-cols-2">
+          {conferences.map(conference => <div className="card p-4" key={conference}>
+            <h3 className="eyebrow mb-3">{conference}</h3>
+            <ConferenceRaceChart race={race} conference={conference} />
+          </div>)}
+        </div>
+      </section>}
 
       {/* -------------------------------------------------------- standings */}
       {conferences.map((conference) => (

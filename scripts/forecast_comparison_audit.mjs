@@ -49,7 +49,7 @@ try {
       if (state === 'empty-latest' || !artifact.paired.n) {
         assert.match(text, /No shared decided games/)
         assert.match(text, /Paired Brier\s+—/i)
-        assert.match(text, /no valid stored forecast under 24 hours/)
+        assert.match(text, artifact.settled_decided ? /no valid stored forecast under 24 hours/ : /No settled decided games are available/)
       } else {
         assert.match(text, new RegExp(`${artifact.paired.n} identical decided games`))
         for (const side of ['first', 'latest']) assert.ok(text.includes(artifact.paired[side].brier.toFixed(5)))

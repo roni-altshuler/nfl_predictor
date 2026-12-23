@@ -17,6 +17,16 @@ assert.equal(projection.games_remaining, forecast.games.filter(g => !g.postseaso
 assert.equal(projection.games_played, seasons.find(s => s.season === season).regular_season_games)
 assert.equal(pairs.reduce((sum, p) => sum + p.samples, 0), projection.simulations)
 assert.equal(new Set(Object.values(projection.projected_seeds).flat()).size, 14)
+const context = data('predictions/game_context')
+const standings = data('history/season_' + season).standings
+assert.equal(context.season, season)
+for (const team of teams) {
+  const row = standings.find(r => r.abbreviation === team.abbreviation)
+  for (const field of ['wins','losses','ties']) {
+    assert.equal(context.records[team.abbreviation][field], row[field], team.abbreviation + ' ' + field)
+    assert.equal(team['current_' + field], row[field])
+  }
+}
 const archived = seasons.find(s => s.champion && s.season < season)
 const bowl = data('history/season_' + archived.season).games.find(g => g.round === 'super-bowl')
 const recent = data('history/season_' + season).games.at(-1)
@@ -105,7 +115,10 @@ try {
     }
     await page.goBack()
     await chosen(team.abbreviation)
-    if (pairs.length > 1) {
+    if (recent?.round === 'super-bowl') {
+      await page.getByRole('region', { name: 'Super Bowl result' }).waitFor()
+      assert.equal(await page.getByRole('link', {name: /Review the final/}).getAttribute('href'), '/results/'+season+'?game='+recent.game_id)
+    } else if (pairs.length > 1) {
       await page.locator('.pair-options button').nth(1).click()
       await page.locator('.final-hero [aria-live]').getByText(new RegExp('in '+pairs[1].samples.toLocaleString('en-US')+' of')).waitFor()
     }
