@@ -1,39 +1,23 @@
 {
   "season": 2026,
-  "generated_at": "2026-11-22T18:18:45+00:00",
+  "generated_at": "2026-12-23T00:30:10+00:00",
   "carryover_applied": true,
   "teams": [
-    {
-      "team_id": 4,
-      "name": "Buffalo Bills",
-      "abbreviation": "BUF",
-      "conference": "American Football Conference",
-      "division": "AFC East",
-      "elo": 1697.4
-    },
-    {
-      "team_id": 15,
-      "name": "Jacksonville Jaguars",
-      "abbreviation": "JAX",
-      "conference": "American Football Conference",
-      "division": "AFC South",
-      "elo": 1647.7
-    },
     {
       "team_id": 28,
       "name": "San Francisco 49ers",
       "abbreviation": "SF",
       "conference": "National Football Conference",
       "division": "NFC West",
-      "elo": 1641.1
+      "elo": 1719.2
     },
     {
-      "team_id": 10,
-      "name": "Denver Broncos",
-      "abbreviation": "DEN",
+      "team_id": 4,
+      "name": "Buffalo Bills",
+      "abbreviation": "BUF",
       "conference": "American Football Conference",
-      "division": "AFC West",
-      "elo": 1640.3
+      "division": "AFC East",
+      "elo": 1718.7
     },
     {
       "team_id": 29,
@@ -41,7 +25,7 @@
       "abbreviation": "SEA",
       "conference": "National Football Conference",
       "division": "NFC West",
-      "elo": 1639.8
+      "elo": 1665.0
     },
     {
       "team_id": 6,
@@ -49,15 +33,7 @@
       "abbreviation": "CHI",
       "conference": "National Football Conference",
       "division": "NFC North",
-      "elo": 1624.0
-    },
-    {
-      "team_id": 21,
-      "name": "Minnesota Vikings",
-      "abbreviation": "MIN",
-      "conference": "National Football Conference",
-      "division": "NFC North",
-      "elo": 1618.8
+      "elo": 1662.3
     },
     {
       "team_id": 11,
@@ -65,7 +41,31 @@
       "abbreviation": "DET",
       "conference": "National Football Conference",
       "division": "NFC North",
-      "elo": 1618.6
+      "elo": 1643.2
+    },
+    {
+      "team_id": 15,
+      "name": "Jacksonville Jaguars",
+      "abbreviation": "JAX",
+      "conference": "American Football Conference",
+      "division": "AFC South",
+      "elo": 1641.7
+    },
+    {
+      "team_id": 10,
+      "name": "Denver Broncos",
+      "abbreviation": "DEN",
+      "conference": "American Football Conference",
+      "division": "AFC West",
+      "elo": 1624.2
+    },
+    {
+      "team_id": 21,
+      "name": "Minnesota Vikings",
+      "abbreviation": "MIN",
+      "conference": "National Football Conference",
+      "division": "NFC North",
+      "elo": 1604.5
     },
     {
       "team_id": 19,
@@ -73,47 +73,7 @@
       "abbreviation": "LAR",
       "conference": "National Football Conference",
       "division": "NFC West",
-      "elo": 1615.1
-    },
-    {
-      "team_id": 7,
-      "name": "Cincinnati Bengals",
-      "abbreviation": "CIN",
-      "conference": "American Football Conference",
-      "division": "AFC North",
-      "elo": 1609.7
-    },
-    {
-      "team_id": 16,
-      "name": "Kansas City Chiefs",
-      "abbreviation": "KC",
-      "conference": "American Football Conference",
-      "division": "AFC West",
-      "elo": 1583.6
-    },
-    {
-      "team_id": 27,
-      "name": "Pittsburgh Steelers",
-      "abbreviation": "PIT",
-      "conference": "American Football Conference",
-      "division": "AFC North",
-      "elo": 1546.5
-    },
-    {
-      "team_id": 12,
-      "name": "Green Bay Packers",
-      "abbreviation": "GB",
-      "conference": "National Football Conference",
-      "division": "NFC North",
-      "elo": 1540.7
-    },
-    {
-      "team_id": 13,
-      "name": "Houston Texans",
-      "abbreviation": "HOU",
-      "conference": "American Football Conference",
-      "division": "AFC South",
-      "elo": 1534.5
+      "elo": 1597.5
     },
     {
       "team_id": 22,
@@ -121,55 +81,39 @@
       "abbreviation": "NE",
       "conference": "American Football Conference",
       "division": "AFC East",
-      "elo": 1530.7
+      "elo": 1577.7
     },
     {
-      "team_id": 30,
-      "name": "Tampa Bay Buccaneers",
-      "abbreviation": "TB",
-      "conference": "National Football Conference",
-      "division": "NFC South",
-      "elo": 1489.1
+      "team_id": 16,
+      "name": "Kansas City Chiefs",
+      "abbreviation": "KC",
+      "conference": "American Football Conference",
+      "division": "AFC West",
+      "elo": 1572.4
     },
     {
-      "team_id": 24,
-      "name": "New York Giants",
-      "abbreviation": "NYG",
-      "conference": "National Football Conference",
-      "division": "NFC East",
-      "elo": 1463.7
-    },
-    {
-      "team_id": 8,
-      "name": "Cleveland Browns",
-      "abbreviation": "CLE",
+      "team_id": 27,
+      "name": "Pittsburgh Steelers",
+      "abbreviation": "PIT",
       "conference": "American Football Conference",
       "division": "AFC North",
-      "elo": 1456.7
+      "elo": 1551.8
     },
     {
-      "team_id": 9,
-      "name": "Dallas Cowboys",
-      "abbreviation": "DAL",
-      "conference": "National Football Conference",
-      "division": "NFC East",
-      "elo": 1450.4
-    },
-    {
-      "team_id": 3,
-      "name": "Baltimore Ravens",
-      "abbreviation": "BAL",
+      "team_id": 7,
+      "name": "Cincinnati Bengals",
+      "abbreviation": "CIN",
       "conference": "American Football Conference",
       "division": "AFC North",
-      "elo": 1450.3
+      "elo": 1548.3
     },
     {
-      "team_id": 32,
-      "name": "Washington Commanders",
-      "abbreviation": "WSH",
+      "team_id": 12,
+      "name": "Green Bay Packers",
+      "abbreviation": "GB",
       "conference": "National Football Conference",
-      "division": "NFC East",
-      "elo": 1442.5
+      "division": "NFC North",
+      "elo": 1543.1
     },
     {
       "team_id": 5,
@@ -177,71 +121,63 @@
       "abbreviation": "CAR",
       "conference": "National Football Conference",
       "division": "NFC South",
-      "elo": 1439.1
+      "elo": 1525.9
     },
     {
-      "team_id": 2,
-      "name": "Atlanta Falcons",
-      "abbreviation": "ATL",
-      "conference": "National Football Conference",
-      "division": "NFC South",
-      "elo": 1416.2
-    },
-    {
-      "team_id": 23,
-      "name": "New Orleans Saints",
-      "abbreviation": "NO",
-      "conference": "National Football Conference",
-      "division": "NFC South",
-      "elo": 1400.4
-    },
-    {
-      "team_id": 17,
-      "name": "Las Vegas Raiders",
-      "abbreviation": "LV",
-      "conference": "American Football Conference",
-      "division": "AFC West",
-      "elo": 1395.8
-    },
-    {
-      "team_id": 26,
-      "name": "Philadelphia Eagles",
-      "abbreviation": "PHI",
-      "conference": "National Football Conference",
-      "division": "NFC East",
-      "elo": 1391.4
-    },
-    {
-      "team_id": 18,
-      "name": "Los Angeles Chargers",
-      "abbreviation": "LAC",
-      "conference": "American Football Conference",
-      "division": "AFC West",
-      "elo": 1389.4
-    },
-    {
-      "team_id": 14,
-      "name": "Indianapolis Colts",
-      "abbreviation": "IND",
+      "team_id": 13,
+      "name": "Houston Texans",
+      "abbreviation": "HOU",
       "conference": "American Football Conference",
       "division": "AFC South",
-      "elo": 1377.5
+      "elo": 1500.6
     },
     {
-      "team_id": 1,
-      "name": "Arizona Cardinals",
-      "abbreviation": "ARI",
+      "team_id": 24,
+      "name": "New York Giants",
+      "abbreviation": "NYG",
       "conference": "National Football Conference",
-      "division": "NFC West",
-      "elo": 1370.0
+      "division": "NFC East",
+      "elo": 1493.5
     },
     {
-      "team_id": 20,
-      "name": "Miami Dolphins",
-      "abbreviation": "MIA",
+      "team_id": 8,
+      "name": "Cleveland Browns",
+      "abbreviation": "CLE",
       "conference": "American Football Conference",
-      "division": "AFC East",
-      "elo": 1354.4
+      "division": "AFC North",
+      "elo": 1474.1
+    },
+    {
+      "team_id": 32,
+      "name": "Washington Commanders",
+      "abbreviation": "WSH",
+      "conference": "National Football Conference",
+      "division": "NFC East",
+      "elo": 1452.2
+    },
+    {
+      "team_id": 9,
+      "name": "Dallas Cowboys",
+      "abbreviation": "DAL",
+      "conference": "National Football Conference",
+      "division": "NFC East",
+      "elo": 1432.3
+    },
+    {
+      "team_id": 3,
+      "name": "Baltimore Ravens",
+      "abbreviation": "BAL",
+      "conference": "American Football Conference",
+      "division": "AFC North",
+      "elo": 1428.1
+    },
+    {
+      "team_id": 30,
+      "name": "Tampa Bay Buccaneers",
+      "abbreviation": "TB",
+      "conference": "National Football Conference",
+      "division": "NFC South",
+      "elo": 1421.2
     },
     {
       "team_id": 25,
@@ -249,7 +185,55 @@
       "abbreviation": "NYJ",
       "conference": "American Football Conference",
       "division": "AFC East",
-      "elo": 1325.7
+      "elo": 1402.8
+    },
+    {
+      "team_id": 23,
+      "name": "New Orleans Saints",
+      "abbreviation": "NO",
+      "conference": "National Football Conference",
+      "division": "NFC South",
+      "elo": 1390.0
+    },
+    {
+      "team_id": 2,
+      "name": "Atlanta Falcons",
+      "abbreviation": "ATL",
+      "conference": "National Football Conference",
+      "division": "NFC South",
+      "elo": 1387.5
+    },
+    {
+      "team_id": 14,
+      "name": "Indianapolis Colts",
+      "abbreviation": "IND",
+      "conference": "American Football Conference",
+      "division": "AFC South",
+      "elo": 1385.9
+    },
+    {
+      "team_id": 18,
+      "name": "Los Angeles Chargers",
+      "abbreviation": "LAC",
+      "conference": "American Football Conference",
+      "division": "AFC West",
+      "elo": 1373.9
+    },
+    {
+      "team_id": 17,
+      "name": "Las Vegas Raiders",
+      "abbreviation": "LV",
+      "conference": "American Football Conference",
+      "division": "AFC West",
+      "elo": 1360.1
+    },
+    {
+      "team_id": 26,
+      "name": "Philadelphia Eagles",
+      "abbreviation": "PHI",
+      "conference": "National Football Conference",
+      "division": "NFC East",
+      "elo": 1359.9
     },
     {
       "team_id": 31,
@@ -257,7 +241,23 @@
       "abbreviation": "TEN",
       "conference": "American Football Conference",
       "division": "AFC South",
-      "elo": 1299.0
+      "elo": 1330.8
+    },
+    {
+      "team_id": 1,
+      "name": "Arizona Cardinals",
+      "abbreviation": "ARI",
+      "conference": "National Football Conference",
+      "division": "NFC West",
+      "elo": 1313.3
+    },
+    {
+      "team_id": 20,
+      "name": "Miami Dolphins",
+      "abbreviation": "MIA",
+      "conference": "American Football Conference",
+      "division": "AFC East",
+      "elo": 1298.6
     }
   ]
 }
