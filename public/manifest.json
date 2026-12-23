@@ -1,7 +1,7 @@
 {
-  "name": "Gridiron — Calibrated NFL forecasting",
+  "name": "Gridiron — NFL and college football forecasts",
   "short_name": "Gridiron",
-  "description": "Calibrated NFL game and season forecasting, scored against the closing line.",
+  "description": "Explore NFL and FBS forecasts, scores, team ratings and playoff paths.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0b120e",

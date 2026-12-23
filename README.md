@@ -1,6 +1,15 @@
 # Gridiron
 
-Explore NFL forecasts, box scores and the road to the Super Bowl.
+Explore NFL and FBS forecasts, postgame stats, past seasons and championship paths.
+
+## College football
+
+- `/college` opens the latest FBS season. `/college/2025?view=results` opens game reviews. Filter by school, week, conference title, bowl, playoff round or national title. The schedule includes FBS games with lower-division opponents. Standalone FCS and lower-division seasons are outside this archive.
+- `/college/2026?view=playoff` shows title chances and a path for each team. Before selection, the projected field uses power ratings and reserved conference spots. When seeds are available the model uses the seeded bracket, carries forward confirmed wins and weights every possible remaining matchup. The [2026 bracket](https://collegefootballplayoff.com/sports/2024/5/29/12-team-format) and [2027 expansion](https://collegefootballplayoff.com/sports/2026/11/9/24-team-format) have separate bye and venue rules. Historical seasons show the games that took place.
+- `?view=ratings` shows Elo ratings, season records and point differentials by conference. `?view=model` separates saved pregame forecasts from historical replays. The college model fits a ridge regression on earlier seasons using rating difference, recent scoring margin and venue. A normal residual approximation converts the margin to a win probability. The 2002 season initializes the model. There are no reconstructed calls in its saved record.
+- Run `python -m backend.scripts.build_college` for the current season or add `--all` to rebuild from 2002. Each run replays the earlier seasons and preserves saved pregame calls for matching fixtures. The daily publication workflow refreshes FBS during the NFL schedule cycle. A feed outage retains the previous dated snapshot. ESPN weekly results are checked for duplicates, with historical gaps reconciled against [Hawai‘i](https://hawaiiathletics.com/sports/football/schedule/2006) and [Eastern Michigan](https://emueagles.com/news/2014/8/30/FB_0830140045). Team box scores load on demand when the final, both school IDs and home/away assignments match. Earlier seasons have uneven detail coverage.
+
+## NFL
 
 - `/games` and `/lab` show pregame score estimates, margin distributions and conditional scenarios for the next available week.
 - `/results/<season>` covers preseason, regular season and playoffs from 2002 onward. Share a specific game with `?game=<id>` or filter by team, stage and week. Scores come from the archive. The daily job caches verified final summaries and retries missing ones. Older box scores and player lines depend on ESPN availability.

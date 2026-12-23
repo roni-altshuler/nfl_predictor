@@ -26,11 +26,11 @@ const siteUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Gridiron — Calibrated NFL forecasting',
+    default: 'Gridiron — NFL and college football forecasts',
     template: '%s · Gridiron',
   },
   description:
-    'Calibrated NFL game and season forecasting, scored against the closing line over a 6,499-game corpus.',
+    'Explore NFL and FBS game predictions, postgame statistics, season archives and playoff paths.',
   manifest: '/manifest.json',
   appleWebApp: { capable: true, statusBarStyle: 'default', title: 'Gridiron' },
   // Chrome probes /favicon.ico before it reads these tags, so the .ico is
@@ -53,9 +53,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: 'Gridiron',
-    title: 'Gridiron — Calibrated NFL forecasting',
+    title: 'Gridiron — NFL and college football forecasts',
     description:
-      'Calibrated NFL game and season forecasting, scored against the closing line.',
+      'NFL and FBS predictions, scores, team ratings and playoff paths.',
     url: siteUrl,
     images: [
       {
@@ -68,9 +68,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Gridiron — Calibrated NFL forecasting',
+    title: 'Gridiron — NFL and college football forecasts',
     description:
-      'Calibrated NFL game and season forecasting, scored against the closing line.',
+      'NFL and FBS predictions, scores, team ratings and playoff paths.',
     images: ['/brand/og-default.png'],
   },
 }

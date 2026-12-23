@@ -1,0 +1,62 @@
+.college .hub-heading select { min-width: 118px; }
+.school-badge { flex-shrink: 0; background: #f3f4ed; object-fit: contain; border-radius: 22%; padding: 3px; }
+.college-promo, .college-promo span, .college-rank { display: flex; align-items: center; gap: 10px; }
+.college-promo { padding: 16px; border-radius: 14px; justify-content: space-between; flex-wrap: wrap; background: linear-gradient(105deg,#203a26,#14271c); border: 1px solid #426245; }
+.college-promo span { font-size: .9rem; font-weight: 700; color: var(--highlight); }
+.college-promo span:nth-child(2) { font-size: 1rem; color: var(--text-primary); flex-wrap: wrap; }
+.college-filters, .college-board, .college-games, .college-match { display: grid; gap: 14px; min-width: 0; }
+.college-filters { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.college-board { grid-template-columns: minmax(200px, .45fr) minmax(0,1fr); align-items: start; }
+.college-list { display: grid; position: relative; gap: 8px; max-height: 78vh; overflow: auto; scrollbar-width: thin; scroll-snap-type: y proximity; padding: 3px; }
+.college-list button { background: var(--card-bg); text-align: left; border: 1px solid var(--border-color); border-radius: 12px; padding: 10px 14px; scroll-snap-align: center; }
+.college-list button[aria-pressed=true], .college button.finalist[aria-pressed=true], .college-rank[aria-pressed=true] { border-color: var(--highlight); background: var(--turf); }
+.college-list button span { display: flex; align-items: center; gap: 8px; font-size: .88rem; font-weight: 600; }
+.college-list button span + span { margin-top: 6px; }
+.college-list button span.muted { font-size: .77rem; }
+.college-list b, .college-rank b { margin-left: auto; }
+.college-match { grid-template-columns: repeat(2,minmax(0,1fr)); margin: 20px auto 12px; }
+.college-match button { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 4px; border-radius: 12px; }
+.college-match h2 { font-size: clamp(24px,3vw,36px); overflow-wrap: anywhere; max-width: 100%; }
+.college-match b { margin-top: auto; font: bold clamp(26px,4vw,44px)/1 var(--font-display); }
+.college-match button:hover, button.college-rank:hover { background: var(--card-hover); }
+.college-call { margin: 18px auto 0; padding: 16px; background: #0f1f16; border-radius: 12px; }
+.college-call h3 { font-weight: 700; margin: 8px 0 12px; }
+.college-rank { width: 100%; min-height: 46px; padding: 6px; text-align: left; border: 1px solid transparent; border-bottom-color: var(--viz-grid); font-size: .94rem; }
+.college-rank small:first-child { width: 28px; flex: none; text-align: center; color: var(--muted-ink); }
+.college-rank b { color: var(--highlight); }
+.college-games { grid-template-columns: repeat(auto-fill,minmax(min(100%,265px),1fr)); }
+.college-form { display: flex; gap: 3px; margin: 12px 0; }
+.college-form span { background: #35423b; font-weight: 600; font-size: .8rem; border-radius: 5px; padding: 4px 5px; }
+.college-form [data-result=W] { color: var(--highlight); background: var(--turf); }
+.school-row { display: grid; grid-template-columns: 32px 36px 1fr 65px 65px 58px; }
+.school-row span:nth-child(n+4) { text-align: right; }
+@media (max-width: 700px), (min-width: 768px) and (max-width: 1000px) {
+  .college-board { grid-template-columns: minmax(0,1fr); }
+  .college-list { display: flex; scroll-snap-type: x proximity; }
+  .college-list button { flex: 0 0 168px; }
+  .college-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .college-filters label:first-child { grid-column: 1/-1; }
+  .college-promo { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 560px) {
+  .school-row { grid-template-columns: 22px 1fr 36px 40px 40px; font-size: .8rem; gap: 4px; padding: 8px 0; }
+  .school-row img { display: none; }
+  .school-row small { font-size: .72rem; }
+  .school-row span { overflow-wrap: anywhere; }
+  .college-rank { gap: 5px; }
+  .college-promo span:nth-child(2) { gap: 5px; font-size: .84rem; }
+  .college-promo img { width: 22px; }
+  .college-filters select { font-size: .82rem; padding: 0 4px; }
+}
+
+@media (max-width: 440px) {
+  .college-match { gap: 6px; margin-top: 10px; }
+  .college-match h2 { font-size: clamp(17px,5.25vw,23px); }
+  .college .hub-heading { align-items: end; }
+  .college .hub-heading h1 { font-size: clamp(25px,7.25vw,34px); }
+  .college .hub-heading .kicker { font-size: 9px; letter-spacing: .07em; }
+  .college .hub-heading select { min-width: 78px; padding: 0 5px; min-height: 40px; }
+  .college-promo { gap: 5px; padding: 12px; }
+  .college-list button { flex-basis: 176px; }
+  .college-list button span.muted { font-size: .74rem; }
+}

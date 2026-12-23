@@ -52,8 +52,7 @@ import httpx
 
 logger = logging.getLogger(__name__)
 
-# ESPN's own sport/league slugs. `nfl` is the only league this project serves;
-# the others are named so a future wave does not have to rediscover them.
+# ESPN sport and league slugs. College and NFL seasons have separate data pipelines.
 ESPN_LEAGUE_IDS = {
     "nfl": "football/nfl",
     "college": "football/college-football",

@@ -4,9 +4,10 @@ import Link from 'next/link'
 import { Activity, CalendarDays, ChartColumn, ChartNoAxesCombined, ChartSpline, ClipboardCheck, FlaskConical,
   GitFork, History, Info, LayoutDashboard, Swords, Trophy, Zap } from 'lucide-react'
 import { usePathname } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 
 import { markNavigation } from '@/components/primitives/BackButton'
+import { useExplorerQuery } from '@/lib/useExplorerQuery'
 import { cn } from '@/lib/utils'
 
 /**
@@ -57,6 +58,31 @@ function isActive(pathname: string, href: string): boolean {
   return pathname === href || pathname.startsWith(`${href}/`)
 }
 
+const COLLEGE_NAV = [
+  { view: 'games', label: 'Schedule', short: 'Games', Icon: CalendarDays },
+  { view: 'results', label: 'Game reviews', short: 'Results', Icon: ClipboardCheck },
+  { view: 'playoff', label: 'National title', short: 'Playoff', Icon: Trophy },
+  { view: 'ratings', label: 'Power ratings', short: 'Ratings', Icon: ChartColumn },
+  { view: 'model', label: 'Model record', short: 'Record', Icon: ChartNoAxesCombined },
+]
+
+function CollegeNav({ mobile = false }: { mobile?: boolean }) {
+  const params = useExplorerQuery()
+  const active = params?.get('view') || 'games'
+  return COLLEGE_NAV.map(({ view, label, short, Icon }) =>
+    <a key={view} href={'?view=' + view}
+      onClick={e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+        e.preventDefault()
+        window.history.pushState(null, '', '?view=' + view)
+        window.scrollTo(0, 0)
+      }}
+      className={mobile ? 'dock-link flex min-h-[56px] flex-col gap-1 items-center justify-center font-mono text-[10px] uppercase' : 'rail-link'}
+      aria-current={active === view ? 'page' : undefined}>
+      <Icon size={18} aria-hidden />{mobile ? short : label}
+    </a>)
+}
+
 export function AppShell({
   seasons = [],
   children,
@@ -65,6 +91,7 @@ export function AppShell({
   children: React.ReactNode
 }) {
   const pathname = usePathname() ?? '/'
+  const college = pathname.startsWith('/college')
 
   // Record that an in-app navigation happened, so BackButton knows there is
   // history behind it. The first render is a landing, not a navigation.
@@ -98,7 +125,7 @@ export function AppShell({
           />
           <span className="block">
             <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--text-tertiary)]">
-              NFL forecast
+              {college ? 'FBS forecast' : 'NFL forecast'}
             </span>
             <span className="mt-0.5 block text-lg font-semibold uppercase tracking-[0.14em] text-[var(--text-primary)]">
               Gridiron
@@ -106,8 +133,12 @@ export function AppShell({
           </span>
         </Link>
 
+        <div className="league-toggle">
+          <Link href="/" aria-current={!college ? 'true' : undefined}>NFL</Link>
+          <Link href="/college" aria-current={college ? 'true' : undefined}>College football</Link>
+        </div>
         <nav className="flex-1 overflow-y-auto px-2 py-2">
-          {NAV.map((item) =>
+          {college ? <Suspense><CollegeNav /></Suspense> : NAV.map((item) =>
             item.menu && seasons.length ? (
               <SeasonsMenu
                 key={item.href}
@@ -135,8 +166,8 @@ export function AppShell({
 
         <div className="space-y-3 border-t border-[var(--nav-border)] px-5 py-4">
           <p className="font-mono text-[10px] leading-relaxed text-[var(--text-tertiary)]">
-            Model probabilities, compared with historical prices. Not betting
-            advice.
+            {college ? 'FBS forecasts use school ratings, recent results and venue. Data from ESPN.' :
+              'Model probabilities, compared with historical prices. Not betting advice.'}
           </p>
         </div>
       </aside>
@@ -157,9 +188,12 @@ export function AppShell({
             Gridiron
           </span>
         </Link>
-        <Link href="/results" className="action-link" aria-current={pathname.startsWith('/results') ? 'page' : undefined}>
-          <ClipboardCheck size={16} aria-hidden /> Results
+        <Link href={college ? '/' : '/college'} className="action-link">
+          {college ? 'NFL' : 'College'}
         </Link>
+        {!college && <Link href="/results" className="action-link" aria-current={pathname.startsWith('/results') ? 'page' : undefined}>
+          <ClipboardCheck size={16} aria-hidden /> Results
+        </Link>}
       </header>
 
       <main
@@ -180,7 +214,7 @@ export function AppShell({
       </main>
 
       <nav className="fixed bottom-0 left-0 right-0 z-40 grid grid-cols-5 border-t border-[var(--nav-border)] bg-[var(--nav-bg)] backdrop-blur-md md:hidden">
-        {MOBILE_NAV.map((item) => (
+        {college ? <Suspense><CollegeNav mobile /></Suspense> : MOBILE_NAV.map((item) => (
           <Link
             key={item.href}
             href={item.href}

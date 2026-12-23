@@ -105,9 +105,9 @@ export const TEAM_STATS: { key: string; label: string }[] = [
   { key: 'possessionTime', label: 'Possession' },
 ]
 
-async function fetchSummary(gameId: string): Promise<{ summary: any | null; responseAt: string | null }> {
+async function fetchSummary(gameId: string, endpoint = SUMMARY): Promise<{ summary: any | null; responseAt: string | null }> {
   try {
-    const response = await fetch(`${SUMMARY}?event=${encodeURIComponent(gameId)}`, {
+    const response = await fetch(`${endpoint}?event=${encodeURIComponent(gameId)}`, {
       next: { revalidate: REVALIDATE },
       signal: AbortSignal.timeout(6000),
       headers: { Accept: 'application/json' },
@@ -270,4 +270,27 @@ export function normalizeGameSummary(summary: any | null, gameId: string, homeAb
     attendance: info?.attendance ? Number(info.attendance) : null,
     venue: info?.venue?.fullName ? String(info.venue.fullName) : null,
   }
+}
+
+export async function collegeStats(game: import('./college').CollegeGame): Promise<TeamStat[]> {
+  const { summary } = await fetchSummary(game.id, ESPN_HOST + '/apis/site/v2/sports/football/college-football/summary')
+  return verifiedCollegeStats(game, summary)
+}
+
+export function verifiedCollegeStats(game: import('./college').CollegeGame, summary: any): TeamStat[] {
+  const contest = summary?.header?.competitions?.[0]
+  if (!game.score || String(summary?.header?.id) !== game.id || !contest?.status?.type?.completed) return []
+  const stats: Map<string, string>[] = []
+  for (const [i, side] of (['away', 'home'] as const).entries()) {
+    const matches = (t: any) => t?.homeAway === side && String(t?.team?.id) === game[side]
+    const final = list(contest.competitors).filter(matches)
+    const boxes = list(summary?.boxscore?.teams).filter(matches)
+    if (final.length !== 1 || String(final[0].score) !== String(game.score[i]) || boxes.length !== 1) return []
+    stats.push(statMap(boxes[0]))
+  }
+  return TEAM_STATS.flatMap(({ key, label }) => {
+    const away = stats[0].get(key)
+    const home = stats[1].get(key)
+    return away && home ? [{ label, away, home }] : []
+  })
 }

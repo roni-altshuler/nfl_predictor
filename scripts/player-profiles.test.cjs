@@ -286,3 +286,26 @@ test('failed requests and invalid JSON are explicit unavailable responses, using
     assert.equal(requests.every(url => url === 'https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872966'), true)
   } finally { global.fetch = original }
 })
+
+test('FBS totals require the published final, school IDs and the correct sides', () => {
+  const { verifiedCollegeStats } = load('espn.ts')
+  const game = {id:'401874295', away:'84', home:'252', score:[21,31]}
+  const competitors = ['away','home'].map((homeAway,i) => ({
+    homeAway, team:{id:game[homeAway]}, score:String(game.score[i]),
+    statistics:[{name:'totalYards',displayValue:i?'332':'353'}],
+  }))
+  const summary = {header:{id:game.id, competitions:[{status:{type:{completed:true}}, competitors}]},
+    boxscore:{teams:structuredClone(competitors).reverse()}}
+  assert.deepEqual(verifiedCollegeStats(game, summary), [{label:'Total yards',away:'353',home:'332'}])
+  for (const change of [
+    s => { s.header.id = '1' },
+    s => { s.header.competitions[0].status.type.completed = false },
+    s => { s.header.competitions[0].competitors[0].score = '20' },
+    s => { s.boxscore.teams[0].team.id = '84' },
+    s => { s.boxscore.teams[1].homeAway = 'home' },
+  ]) {
+    const changed = structuredClone(summary)
+    change(changed)
+    assert.deepEqual(verifiedCollegeStats(game, changed), [])
+  }
+})

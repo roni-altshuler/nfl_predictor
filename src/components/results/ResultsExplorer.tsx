@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useExplorerQuery } from '@/lib/useExplorerQuery'
 import { useEffect, useRef, useState } from 'react'
+import { BoxPanel } from './BoxPanel'
 import { TeamLogo } from '@/components/primitives/TeamLogo'
 import { forecastStamp, kickoff, pct, stamp } from '@/lib/format'
 import { stage, type Result, type BoxScore } from '@/lib/results'
@@ -144,32 +145,5 @@ function TeamTotals({ season, game }: { season: number; game: Result }) {
     return () => controller.abort()
   }, [season, game])
 
-  return <section className="card panel" aria-label="Game statistics">
-    <p className="kicker">ESPN · Final box score</p>
-    {box === undefined ? <p role="status" className="mt-4">Loading game statistics…</p> : <>
-      {box?.periods && <div className="overflow-x-auto">
-        <table className="periods"><caption>Scoring by quarter</caption>
-          <thead><tr><th>Team</th>{box.periods.home.map((_, i) => <th key={i}>{i < 4 ? 'Q'+(i+1) : i === 4 ? 'OT' : (i-3)+'OT'}</th>)}<th>Final</th></tr></thead>
-          <tbody>{(['away','home'] as const).map(side => <tr key={side}>
-            <th scope="row">{game[side]}</th>
-            {box.periods![side].map((p, i) => <td key={i}>{p}</td>)}
-            <td><strong>{side === 'home' ? game.home_score : game.away_score}</strong></td>
-          </tr>)}</tbody>
-        </table>
-      </div>}
-      <h3 className="feature-title">Team comparison</h3>
-      {box?.stats.length ? <>
-        <div className="split-label"><b>{game.away} · Away</b><b>{game.home} · Home</b></div>
-        {box.stats.map(({ label, home, away }) => {
-          const total = Number(home) + Number(away)
-          const chart = ['First downs','Total yards','Passing yards','Rushing yards','Yards per play'].includes(label)
-            && total > 0 && Math.min(Number(home), Number(away)) >= 0
-          return <div className="stat" key={label}>
-            <div className="split-label"><b>{away}</b><span>{label}</span><b>{home}</b></div>
-            {chart && <div className="comparison-track"><i style={{ flex: Number(away) }}/><i style={{ flex: Number(home) }}/></div>}
-          </div>
-        })}
-      </> : <p className="muted">A verified team box score is unavailable for this game.</p>}
-    </>}
-  </section>
+  return <BoxPanel box={box} game={game} loading={box === undefined} />
 }
