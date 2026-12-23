@@ -1193,7 +1193,7 @@
   "simulations": 20000,
   "games_played": 224,
   "games_remaining": 48,
-  "generated_at": "2026-12-23T00:30:10+00:00",
+  "generated_at": "2026-12-23T17:47:27+00:00",
   "teams": [
     {
       "team_id": 4,
@@ -2118,6 +2118,8 @@
       "elo": 1330.8
     }
   ],
+  "seeds_final": false,
+  "postseason_games_played": 0,
   "simulation_version": "nfl-season-h2h-2",
   "model_version": "nfl-margin-lattice-1",
   "seeds_per_conference": 7

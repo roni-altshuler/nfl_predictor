@@ -1,10 +1,10 @@
 {
   "season": 2026,
-  "generated_at": "2026-12-23T00:30:10+00:00",
-  "computed_at": "2026-12-23T00:30:20+00:00",
+  "generated_at": "2026-12-23T17:47:27+00:00",
+  "computed_at": "2026-12-23T17:47:34+00:00",
   "model_version": "nfl-margin-lattice-1",
   "simulation_version": "nfl-season-h2h-2",
-  "forecast_sha256": "b3a64816c9734a4330a29e98d33f291c29580d7ce83bd15d4efb4a853fba7cf6",
+  "forecast_sha256": "e760e059f4951945b2ea0d20193f1872600c3fbec32fe271f42dac37d5ee0f92",
   "simulations": 20000,
   "min_branch_samples": 200,
   "method": "conditional_simulation",

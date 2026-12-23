@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "generated_at": "2026-12-23T00:30:10+00:00",
+  "generated_at": "2026-12-23T17:47:27+00:00",
   "model_version": "nfl-margin-lattice-1",
   "trained_through": "2026-12-22T01:15:00+00:00",
   "training_games": 6189,
@@ -9,6 +9,9 @@
   "games": [
     {
       "game_id": "401873140",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 16,
       "date_utc": "2026-12-25T01:15:00+00:00",
@@ -174,8 +177,8 @@
         }
       ],
       "market": {
-        "ml_home": 292.0,
-        "ml_away": -365.0,
+        "ml_home": 293.0,
+        "ml_away": -367.0,
         "spread_home": 7.0,
         "total_points": 36.5,
         "provider": "Draft Kings"
@@ -183,6 +186,9 @@
     },
     {
       "game_id": "401873141",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 16,
       "date_utc": "2026-12-25T18:00:00+00:00",
@@ -354,8 +360,8 @@
         }
       ],
       "market": {
-        "ml_home": -181.0,
-        "ml_away": 152.0,
+        "ml_home": -175.0,
+        "ml_away": 147.0,
         "spread_home": -3.5,
         "total_points": 48.5,
         "provider": "Draft Kings"
@@ -363,6 +369,9 @@
     },
     {
       "game_id": "401873142",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 16,
       "date_utc": "2026-12-25T21:30:00+00:00",
@@ -528,8 +537,8 @@
         }
       ],
       "market": {
-        "ml_home": 153.0,
-        "ml_away": -183.0,
+        "ml_home": 147.0,
+        "ml_away": -175.0,
         "spread_home": 3.0,
         "total_points": 52.5,
         "provider": "Draft Kings"
@@ -537,6 +546,9 @@
     },
     {
       "game_id": "401873143",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 16,
       "date_utc": "2026-12-26T01:15:00+00:00",
@@ -708,8 +720,8 @@
         }
       ],
       "market": {
-        "ml_home": -192.0,
-        "ml_away": 161.0,
+        "ml_home": -191.0,
+        "ml_away": 160.0,
         "spread_home": -3.5,
         "total_points": 40.5,
         "provider": "Draft Kings"
@@ -717,6 +729,9 @@
     },
     {
       "game_id": "401873145",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 16,
       "date_utc": "2026-12-26T21:30:00+00:00",
@@ -882,8 +897,8 @@
         }
       ],
       "market": {
-        "ml_home": 266.0,
-        "ml_away": -329.0,
+        "ml_home": 263.0,
+        "ml_away": -325.0,
         "spread_home": 7.0,
         "total_points": 53.5,
         "provider": "Draft Kings"
@@ -891,6 +906,9 @@
     },
     {
       "game_id": "401873147",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 16,
       "date_utc": "2026-12-27T01:00:00+00:00",
@@ -1056,8 +1074,8 @@
         }
       ],
       "market": {
-        "ml_home": -319.0,
-        "ml_away": 259.0,
+        "ml_home": -314.0,
+        "ml_away": 255.0,
         "spread_home": -7.0,
         "total_points": 42.5,
         "provider": "Draft Kings"
@@ -1065,6 +1083,9 @@
     },
     {
       "game_id": "401873144",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 16,
       "date_utc": "2026-12-27T18:00:00+00:00",
@@ -1230,8 +1251,8 @@
         }
       ],
       "market": {
-        "ml_home": 128.0,
-        "ml_away": -151.0,
+        "ml_home": 126.0,
+        "ml_away": -149.0,
         "spread_home": 3.0,
         "total_points": 42.5,
         "provider": "Draft Kings"
@@ -1239,6 +1260,9 @@
     },
     {
       "game_id": "401873146",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 16,
       "date_utc": "2026-12-27T18:00:00+00:00",
@@ -1404,8 +1428,8 @@
         }
       ],
       "market": {
-        "ml_home": 127.0,
-        "ml_away": -150.0,
+        "ml_home": 128.0,
+        "ml_away": -151.0,
         "spread_home": 3.0,
         "total_points": 42.5,
         "provider": "Draft Kings"
@@ -1413,6 +1437,9 @@
     },
     {
       "game_id": "401873148",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 16,
       "date_utc": "2026-12-27T18:00:00+00:00",
@@ -1517,12 +1544,6 @@
           "away_cover": 0.53613
         },
         {
-          "line": -6.5,
-          "home_cover": 0.46387,
-          "push": 0.0,
-          "away_cover": 0.53613
-        },
-        {
           "line": -6.0,
           "home_cover": 0.46387,
           "push": 0.0375,
@@ -1584,15 +1605,18 @@
         }
       ],
       "market": {
-        "ml_home": -288.0,
-        "ml_away": 235.0,
-        "spread_home": -6.5,
+        "ml_home": -273.0,
+        "ml_away": 224.0,
+        "spread_home": -6.0,
         "total_points": 44.5,
         "provider": "Draft Kings"
       }
     },
     {
       "game_id": "401873149",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 16,
       "date_utc": "2026-12-27T18:00:00+00:00",
@@ -1758,8 +1782,8 @@
         }
       ],
       "market": {
-        "ml_home": -144.0,
-        "ml_away": 122.0,
+        "ml_home": -151.0,
+        "ml_away": 128.0,
         "spread_home": -3.0,
         "total_points": 40.5,
         "provider": "Draft Kings"
@@ -1767,6 +1791,9 @@
     },
     {
       "game_id": "401873150",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 16,
       "date_utc": "2026-12-27T18:00:00+00:00",
@@ -1938,8 +1965,8 @@
         }
       ],
       "market": {
-        "ml_home": 181.0,
-        "ml_away": -217.0,
+        "ml_home": 167.0,
+        "ml_away": -199.0,
         "spread_home": 4.5,
         "total_points": 41.5,
         "provider": "Draft Kings"
@@ -1947,6 +1974,9 @@
     },
     {
       "game_id": "401873151",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 16,
       "date_utc": "2026-12-27T18:00:00+00:00",
@@ -2118,8 +2148,8 @@
         }
       ],
       "market": {
-        "ml_home": -128.0,
-        "ml_away": 108.0,
+        "ml_home": -126.0,
+        "ml_away": 107.0,
         "spread_home": -1.5,
         "total_points": 40.5,
         "provider": "Draft Kings"
@@ -2127,6 +2157,9 @@
     },
     {
       "game_id": "401873152",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 16,
       "date_utc": "2026-12-27T21:05:00+00:00",
@@ -2249,12 +2282,6 @@
           "away_cover": 0.45023
         },
         {
-          "line": -2.5,
-          "home_cover": 0.54977,
-          "push": 0.0,
-          "away_cover": 0.45023
-        },
-        {
           "line": 0.0,
           "home_cover": 0.59608,
           "push": 0.00393,
@@ -2298,15 +2325,18 @@
         }
       ],
       "market": {
-        "ml_home": -151.0,
-        "ml_away": 128.0,
-        "spread_home": -2.5,
+        "ml_home": -150.0,
+        "ml_away": 127.0,
+        "spread_home": -3.0,
         "total_points": 51.5,
         "provider": "Draft Kings"
       }
     },
     {
       "game_id": "401873153",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 16,
       "date_utc": "2026-12-27T21:25:00+00:00",
@@ -2481,6 +2511,9 @@
     },
     {
       "game_id": "401873154",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 16,
       "date_utc": "2026-12-28T01:20:00+00:00",
@@ -2652,8 +2685,8 @@
         }
       ],
       "market": {
-        "ml_home": 175.0,
-        "ml_away": -209.0,
+        "ml_home": 171.0,
+        "ml_away": -205.0,
         "spread_home": 3.5,
         "total_points": 54.5,
         "provider": "Draft Kings"
@@ -2661,6 +2694,9 @@
     },
     {
       "game_id": "401873155",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 16,
       "date_utc": "2026-12-29T01:15:00+00:00",
@@ -2771,12 +2807,6 @@
           "away_cover": 0.42177
         },
         {
-          "line": -5.5,
-          "home_cover": 0.57823,
-          "push": 0.0,
-          "away_cover": 0.42177
-        },
-        {
           "line": -4.0,
           "home_cover": 0.59893,
           "push": 0.02427,
@@ -2832,15 +2862,18 @@
         }
       ],
       "market": {
-        "ml_home": -247.0,
-        "ml_away": 204.0,
-        "spread_home": -5.5,
+        "ml_home": -257.0,
+        "ml_away": 212.0,
+        "spread_home": -6.0,
         "total_points": 50.5,
         "provider": "Draft Kings"
       }
     },
     {
       "game_id": "401873156",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 17,
       "date_utc": "2027-01-01T01:15:00+00:00",
@@ -3015,6 +3048,9 @@
     },
     {
       "game_id": "401873160",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 17,
       "date_utc": "2027-01-02T21:30:00+00:00",
@@ -3195,6 +3231,9 @@
     },
     {
       "game_id": "401873158",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 17,
       "date_utc": "2027-01-03T01:00:00+00:00",
@@ -3367,7 +3406,7 @@
       ],
       "market": {
         "ml_home": 344.0,
-        "ml_away": -440.0,
+        "ml_away": -441.0,
         "spread_home": 7.5,
         "total_points": 45.5,
         "provider": "Draft Kings"
@@ -3375,6 +3414,9 @@
     },
     {
       "game_id": "401873159",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 17,
       "date_utc": "2027-01-03T18:00:00+00:00",
@@ -3546,8 +3588,8 @@
         }
       ],
       "market": {
-        "ml_home": 179.0,
-        "ml_away": -215.0,
+        "ml_home": 171.0,
+        "ml_away": -204.0,
         "spread_home": 4.5,
         "total_points": 42.5,
         "provider": "Draft Kings"
@@ -3555,6 +3597,9 @@
     },
     {
       "game_id": "401873161",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 17,
       "date_utc": "2027-01-03T18:00:00+00:00",
@@ -3727,7 +3772,7 @@
       ],
       "market": {
         "ml_home": 900.0,
-        "ml_away": -1580.0,
+        "ml_away": -1600.0,
         "spread_home": 15.5,
         "total_points": 46.5,
         "provider": "Draft Kings"
@@ -3735,6 +3780,9 @@
     },
     {
       "game_id": "401873162",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 17,
       "date_utc": "2027-01-03T18:00:00+00:00",
@@ -3915,6 +3963,9 @@
     },
     {
       "game_id": "401873163",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 17,
       "date_utc": "2027-01-03T18:00:00+00:00",
@@ -4095,6 +4146,9 @@
     },
     {
       "game_id": "401873164",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 17,
       "date_utc": "2027-01-03T18:00:00+00:00",
@@ -4275,6 +4329,9 @@
     },
     {
       "game_id": "401873165",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 17,
       "date_utc": "2027-01-03T18:00:00+00:00",
@@ -4455,6 +4512,9 @@
     },
     {
       "game_id": "401873166",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 17,
       "date_utc": "2027-01-03T18:00:00+00:00",
@@ -4626,8 +4686,8 @@
         }
       ],
       "market": {
-        "ml_home": 117.0,
-        "ml_away": -138.0,
+        "ml_home": 118.0,
+        "ml_away": -139.0,
         "spread_home": 2.5,
         "total_points": 41.5,
         "provider": "Draft Kings"
@@ -4635,6 +4695,9 @@
     },
     {
       "game_id": "401873167",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 17,
       "date_utc": "2027-01-03T18:00:00+00:00",
@@ -4815,6 +4878,9 @@
     },
     {
       "game_id": "401873168",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 17,
       "date_utc": "2027-01-03T21:05:00+00:00",
@@ -4989,6 +5055,9 @@
     },
     {
       "game_id": "401873169",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 17,
       "date_utc": "2027-01-03T21:25:00+00:00",
@@ -5169,6 +5238,9 @@
     },
     {
       "game_id": "401873170",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 17,
       "date_utc": "2027-01-03T21:25:00+00:00",
@@ -5340,7 +5412,7 @@
         }
       ],
       "market": {
-        "ml_home": -1580.0,
+        "ml_home": -1600.0,
         "ml_away": 900.0,
         "spread_home": -16.5,
         "total_points": 46.5,
@@ -5349,6 +5421,9 @@
     },
     {
       "game_id": "401873157",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 17,
       "date_utc": "2027-01-04T01:20:00+00:00",
@@ -5529,6 +5604,9 @@
     },
     {
       "game_id": "401873171",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 17,
       "date_utc": "2027-01-05T01:15:00+00:00",
@@ -5709,6 +5787,9 @@
     },
     {
       "game_id": "401873172",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 18,
       "date_utc": "2027-01-10T05:00:00+00:00",
@@ -5883,6 +5964,9 @@
     },
     {
       "game_id": "401873173",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 18,
       "date_utc": "2027-01-10T05:00:00+00:00",
@@ -6057,6 +6141,9 @@
     },
     {
       "game_id": "401873174",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 18,
       "date_utc": "2027-01-10T05:00:00+00:00",
@@ -6231,6 +6318,9 @@
     },
     {
       "game_id": "401873175",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 18,
       "date_utc": "2027-01-10T05:00:00+00:00",
@@ -6405,6 +6495,9 @@
     },
     {
       "game_id": "401873176",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 18,
       "date_utc": "2027-01-10T05:00:00+00:00",
@@ -6579,6 +6672,9 @@
     },
     {
       "game_id": "401873177",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 18,
       "date_utc": "2027-01-10T05:00:00+00:00",
@@ -6753,6 +6849,9 @@
     },
     {
       "game_id": "401873178",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 18,
       "date_utc": "2027-01-10T05:00:00+00:00",
@@ -6927,6 +7026,9 @@
     },
     {
       "game_id": "401873179",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 18,
       "date_utc": "2027-01-10T05:00:00+00:00",
@@ -7101,6 +7203,9 @@
     },
     {
       "game_id": "401873180",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 18,
       "date_utc": "2027-01-10T05:00:00+00:00",
@@ -7275,6 +7380,9 @@
     },
     {
       "game_id": "401873181",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 18,
       "date_utc": "2027-01-10T05:00:00+00:00",
@@ -7449,6 +7557,9 @@
     },
     {
       "game_id": "401873182",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 18,
       "date_utc": "2027-01-10T05:00:00+00:00",
@@ -7623,6 +7734,9 @@
     },
     {
       "game_id": "401873183",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 18,
       "date_utc": "2027-01-10T05:00:00+00:00",
@@ -7797,6 +7911,9 @@
     },
     {
       "game_id": "401873184",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 18,
       "date_utc": "2027-01-10T05:00:00+00:00",
@@ -7971,6 +8088,9 @@
     },
     {
       "game_id": "401873185",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 18,
       "date_utc": "2027-01-10T05:00:00+00:00",
@@ -8145,6 +8265,9 @@
     },
     {
       "game_id": "401873186",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 18,
       "date_utc": "2027-01-10T05:00:00+00:00",
@@ -8319,6 +8442,9 @@
     },
     {
       "game_id": "401873187",
+      "competition_id": "nfl",
+      "postseason": false,
+      "round": null,
       "season": 2026,
       "week": 18,
       "date_utc": "2027-01-10T05:00:00+00:00",
