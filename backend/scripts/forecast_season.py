@@ -30,10 +30,8 @@ Two things here are easy to get wrong and expensive to get wrong
    obviously does not end 6-8. The football version of the same bug publishes
    a total near 44 and a margin near 2 — completely plausible, and wrong.
 
-   So this script does not rely on anyone noticing. It builds the served
-   design matrix, compares it against the training matrix with
-   `dead_feature_blocks`, and **refuses to write** if any feature that varies
-   in training is constant at serving time.
+   Independently check each served feature against the completed scores,
+   current ratings and actual schedule before publication.
 """
 
 from __future__ import annotations
@@ -60,7 +58,7 @@ from backend.services.prediction.feature_builder import (
     FEATURE_NAMES,
     FeatureBuilder,
     constant_features,
-    dead_feature_blocks,
+    validate_served_features,
 )
 from backend.services.prediction.margin_model import MarginModel
 from backend.services.ratings.elo import EloConfig, EloRatingSystem
@@ -147,7 +145,7 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
     for row in fixtures:
         home_id, away_id = int(row["home_team_id"]), int(row["away_team_id"])
         if home_id not in team_rows or away_id not in team_rows:
-            continue
+            raise ValueError(f"unknown team in fixture {row['game_id']}")
         kickoff = datetime.fromisoformat(str(row["date_utc"]).replace("Z", "+00:00"))
         vector = builder.vector_for(
             home_team_id=home_id,
@@ -209,20 +207,16 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
         # so this makes week 5's rest measure from week 4 rather than from
         # the team's last real game months ago. Without it every fixture in
         # the season sees the same offseason gap and `rest_diff` is
-        # identically zero — which `dead_feature_blocks` catches, loudly.
+        # identically zero.
         builder.observe_scheduled(home_id, away_id, kickoff)
 
     # ---- 4. the train/serve guard. Refuse to publish a hollow model.
     if served_vectors:
         served = np.vstack(served_vectors)
-        dead = dead_feature_blocks(X, served, FEATURE_NAMES)
-        if dead:
-            logger.error(
-                "TRAIN/SERVE SKEW: %s vary in training and are constant at "
-                "serving time. These features are falling back to the "
-                "intercept. Refusing to publish.", dead,
-            )
-            return 1
+        validate_served_features(
+            served, fixtures, rows, {tid: elo.get(tid) for tid in team_rows},
+            divisions, weeks_map.get(season, 18),
+        )
         logger.info("train/serve check passed on %d features", served.shape[1])
 
     # ---- 5. simulate the season

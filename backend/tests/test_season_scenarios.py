@@ -82,3 +82,26 @@ def test_payload_binds_to_source_forecasts():
     r.season = 2025
     with pytest.raises(ValueError):
         scenario_payload(r, raw)
+
+
+def test_fields_pairings_and_win_paths_reconcile_to_each_projection():
+    league = [dict(team_id=i, abbreviation=str(i), conference='AFC' if i < 16 else 'NFC',
+                   division=str(i // 4), elo=1400 + 6 * i) for i in range(32)]
+    fixtures = [Fixture(i, i + 1, .55, .05, game_id=str(i)) for i in range(0, 32, 2)]
+    result = SeasonSimulator(simulations=400).run(2026, league, [], fixtures)
+    for conf, ids in result.projected_seeds.items():
+        assert len(set(ids)) == len(ids) == 7
+        assert len({league[i]['division'] for i in ids[:4]}) == 4
+        assert all(league[i]['conference'] == conf for i in ids)
+    pairs = result.super_bowl_matchups
+    assert sum(p['samples'] for p in pairs) == 400
+    assert all(p['afc_id'] < 16 <= p['nfc_id'] and 0 <= p['afc_wins'] <= p['samples'] for p in pairs)
+    for team in result.teams:
+        tid = team.team_id
+        paths = result.win_paths[tid]
+        assert sum(p['samples'] for p in paths) == 400
+        assert sum(p['playoffs'] for p in paths) / 400 == team.p_playoffs
+        finals = [p for p in pairs if tid in (p['afc_id'], p['nfc_id'])]
+        assert sum(p['samples'] for p in finals) / 400 == team.p_conference_title
+        titles = sum(p['afc_wins'] if tid < 16 else p['samples'] - p['afc_wins'] for p in finals)
+        assert titles / 400 == team.p_championship

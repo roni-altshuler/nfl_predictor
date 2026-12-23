@@ -223,3 +223,23 @@ class TestSkewGuards:
         train/serve comparison. `turnover_diff` was exactly that."""
         train = np.array([[1.0, 0.0], [2.0, 0.0], [3.0, 0.0]])
         assert constant_features(train, ("alive", "dead")) == ["dead"]
+
+
+def test_validate_served_features_checks_each_value_even_on_a_short_slate():
+    from backend.services.prediction.feature_builder import validate_served_features
+
+    played = [_row("r", "2026-12-12T18:00Z", 1, 2, 17, 24)]
+    games = [_row("f", "2026-12-19T18:00Z", 2, 1, None, None, week=17),
+             _row("g", "2026-12-26T18:00Z", 1, 2, None, None, week=18)]
+    values = np.array([[1, 0, 0, 0, 0, 1.4, -.35, 1, 17/18],
+                       [-1, 0, 0, 0, 0, -1.4, -.35, 1, 1]])
+    args = (played, {1: 1500, 2: 1600}, {1: "East", 2: "East"}, 18)
+    validate_served_features(values, games, *args)
+    validate_served_features(values[:1], games[:1], *args)
+    for index, name in enumerate(FEATURE_NAMES):
+        corrupted = values.copy()
+        corrupted[1, index] += 1
+        with pytest.raises(ValueError, match=name):
+            validate_served_features(corrupted, games, *args)
+    with pytest.raises(ValueError, match="every fixture"):
+        validate_served_features(values[:1], games, *args)

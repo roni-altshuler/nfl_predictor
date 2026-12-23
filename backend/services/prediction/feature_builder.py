@@ -17,11 +17,9 @@ only the rating gap, against a 19-feature model — so eighteen features fell
 back to the intercept and the published expected total was 14.1 points in a
 sport that scores 110. **It was caught only because the number was absurd.**
 
-A football version of that bug would publish a total near 44 and a margin
-near 2 and look completely reasonable. So the guard here cannot be "somebody
-will notice": `dead_feature_blocks` compares the VARIANCE of each feature
-between training and serving, not the names, because the NBA project's
-version of this bug had matching names and differing values.
+The publication check reconstructs every expected value from the actual
+slate and completed scores. A short slate can legitimately have no byes,
+no neutral sites, or just one week left.
 
 Football-specific features
 --------------------------
@@ -207,7 +205,7 @@ class FeatureBuilder:
         **This is the serving path, and it populates exactly what `build`
         populates.** Nothing may be added here that the live path cannot
         compute, and nothing may be added to `build` that is not mirrored
-        here. `dead_feature_blocks` checks that claim numerically.
+        here. `validate_served_features` checks the published values.
         """
         home = self.states[home_team_id]
         away = self.states[away_team_id]
@@ -391,6 +389,68 @@ class FeatureBuilder:
         )
 
 
+def validate_served_features(
+    served: np.ndarray,
+    fixtures: Sequence[Any],
+    played: Sequence[Any],
+    ratings: Dict[int, float],
+    divisions: Dict[int, Optional[str]],
+    weeks_in_season: int,
+) -> None:
+    """Audit the actual prediction inputs, even for one remaining game.
+
+    Reconstruct form directly from scores and advance only the schedule
+    clock between fixtures. This is independent of the serving builder's
+    mutable state, so it catches skipped updates and dropped columns.
+    """
+    if served.shape != (len(fixtures), len(FEATURE_NAMES)):
+        raise ValueError("served matrix must cover every fixture and model feature")
+    scores = defaultdict(lambda: deque(maxlen=WINDOW))
+    last = {}
+    for row in played:
+        h, a = int(row["home_team_id"]), int(row["away_team_id"])
+        hs, away = float(row["home_score"]), float(row["away_score"])
+        scores[h].append((hs, hs - away))
+        scores[a].append((away, away - hs))
+        last[h] = last[a] = _parse(row["date_utc"])
+
+    def form(team):
+        if not scores[team]:
+            return 22.0, 0.0
+        return np.mean(scores[team], axis=0)
+
+    def rest(team, kickoff):
+        if team not in last:
+            return REST_DEFAULT
+        days = (kickoff - last[team]).total_seconds() / 86400
+        if days > OFFSEASON_GAP:
+            return REST_DEFAULT
+        return min(REST_MAX, max(REST_MIN, days))
+
+    for game, vector in zip(fixtures, served):
+        h, a = int(game["home_team_id"]), int(game["away_team_id"])
+        kickoff = _parse(game["date_utc"])
+        rh, ra = rest(h, kickoff), rest(a, kickoff)
+        ph, mh = form(h)
+        pa, ma = form(a)
+        expected = {
+            "elo_diff": (ratings[h] - ratings[a]) / 100,
+            "neutral_site": bool(game["neutral_site"]),
+            "rest_diff": (rh - ra) / 7,
+            "off_bye_home": rh >= BYE_THRESHOLD,
+            "off_bye_away": ra >= BYE_THRESHOLD,
+            "form_margin_diff": (mh - ma) / 10,
+            "form_total_diff": (ph + pa - 44.5) / 10,
+            "division_game": divisions[h] is not None and divisions[h] == divisions[a],
+            "week_progress": int(game["week"]) / max(weeks_in_season, 1),
+        }
+        matches = np.isclose(vector, [expected[name] for name in FEATURE_NAMES])
+        bad = [name for name, ok in zip(FEATURE_NAMES, matches & np.isfinite(vector)) if not ok]
+        if bad:
+            raise ValueError(f"incorrect serving inputs for {game['game_id']}: {bad}")
+        last[h] = last[a] = kickoff
+
+
 def dead_feature_blocks(
     train: np.ndarray,
     served: np.ndarray,
@@ -400,15 +460,7 @@ def dead_feature_blocks(
 ) -> List[str]:
     """Features whose served values carry no variance the training set had.
 
-    **Compares VARIANCE, not names.** The sibling project's train/serve skew
-    bug had perfectly matching feature names and completely different values,
-    so a name check would have passed it. A feature that varies across the
-    training corpus and is constant at serving time is a feature the serving
-    path cannot populate, whatever it is called — and it will silently fall
-    back to the intercept.
-
-    Returns the names of the offending features, so a publisher can refuse to
-    write rather than publish a forecast built on eleven-elevenths of a model.
+    Diagnostic only. Short slates can legitimately have constant columns.
     """
     train = np.atleast_2d(np.asarray(train, dtype=float))
     served = np.atleast_2d(np.asarray(served, dtype=float))

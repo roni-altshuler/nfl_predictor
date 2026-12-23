@@ -56,7 +56,7 @@ from __future__ import annotations
 import hashlib
 import logging
 import math
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
@@ -148,8 +148,15 @@ class SeasonSimulationResult:
     generated_at: str
     scenarios: List[Dict[str, Any]] = field(default_factory=list)
 
+    projected_seeds: Dict[str, List[int]] = field(default_factory=dict)
+    super_bowl_matchups: List[Dict[str, int]] = field(default_factory=list)
+    win_paths: Dict[int, List[Dict[str, int]]] = field(default_factory=dict)
+
     def as_dict(self) -> Dict:
         return {
+            "projected_seeds": self.projected_seeds,
+            "super_bowl_matchups": self.super_bowl_matchups,
+            "win_paths": self.win_paths,
             "season": self.season,
             "simulations": self.simulations,
             "games_played": self.games_played,
@@ -357,6 +364,9 @@ class SeasonSimulator:
 
         elo_of = {int(t["team_id"]): float(t.get("elo", 1500.0)) for t in teams}
 
+        fields = {conf: Counter() for conf in conferences}
+        matchups = Counter()
+        afc_wins = Counter()
         for sim in range(n_sims):
             sim_h2h = dict(h2h)
             for (a, b), points in pair_points.items():
@@ -383,6 +393,7 @@ class SeasonSimulator:
                 ordered = seed_conference(records, season, head_to_head=sim_h2h)
                 ids = [r.team_id for r in ordered]
                 seeded[conf] = ids
+                fields[conf][tuple(ids)] += 1
                 for seed_index, tid in enumerate(ids, start=1):
                     i = index_of[tid]
                     seed_counts[i, seed_index] += 1
@@ -412,6 +423,9 @@ class SeasonSimulator:
             champion, afc, nfc = simulate_postseason(
                 seeded[conferences[0]], seeded[conferences[1]], season, play, log=log
             )
+            matchups[afc, nfc] += 1
+            if champion == afc:
+                afc_wins[afc, nfc] += 1
             for game in log:
                 for tid in (game.home_team_id, game.away_team_id):
                     key = {
@@ -493,6 +507,27 @@ class SeasonSimulator:
             scenarios.append({"game_id": game_id, "home_team_id": fixture.home_team_id,
                               "away_team_id": fixture.away_team_id, "branches": branches})
 
+        # Select a field that actually occurred. Maximize the expected
+        # number of correctly placed seeds subject to that constraint.
+        projected_seeds = {}
+        for conf, counts in fields.items():
+            def score(order):
+                hits = sum(seed_counts[index_of[tid], seed] for seed, tid in enumerate(order, 1))
+                return hits, counts[order], order
+
+            projected_seeds[conf] = list(max(counts, key=score))
+
+        # All samples contribute, including ties. Group by final win count
+        # so a fan can explore a path without assuming independent games.
+        win_paths = {}
+        for tid, i in index_of.items():
+            samples = np.bincount(wins[:, i].astype(int))
+            qualified = np.bincount(wins[playoff_samples[:, i], i].astype(int), minlength=len(samples))
+            win_paths[tid] = [
+                dict(wins=w, samples=int(n), playoffs=int(qualified[w]))
+                for w, n in enumerate(samples) if n
+            ]
+
         projections.sort(key=lambda p: -p.p_championship)
         return SeasonSimulationResult(
             season=season,
@@ -502,4 +537,10 @@ class SeasonSimulator:
             games_remaining=len(remaining),
             generated_at=generated_at,
             scenarios=scenarios,
+            projected_seeds=projected_seeds,
+            win_paths=win_paths,
+            super_bowl_matchups=[
+                dict(afc_id=a, nfc_id=n, samples=count, afc_wins=afc_wins[a, n])
+                for (a, n), count in matchups.most_common()
+            ],
         )
