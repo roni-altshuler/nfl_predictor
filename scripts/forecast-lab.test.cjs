@@ -55,9 +55,35 @@ test('conditional playoff frequencies preserve the published simulation artifact
  for (const game of scenariosArtifact.games) assert.ok(scenariosModule.playoffSwing(game)>=0)
 })
 test('scenario cohorts reject stale, mismatched, incomplete and invalid branches',()=>{
- for (const mutate of [d=>d.baseline.forEach(t=>t.team_id+=1000),d=>d.baseline.forEach(t=>t.abbreviation='INVALID'),d=>d.generated_at='2000-01-01T00:00:00Z',...(scenariosArtifact.games.length ? [d=>d.games[0].home_team_id=999,d=>d.games.push(d.games[0]),d=>d.games[0].branches.home.samples++,d=>d.games[0].branches.home.teams.pop(),d=>d.games[0].branches.home.teams[0].p_playoffs=NaN,d=>d.games[0].branches.home.teams[0].playoff_mc_interval=[1,0]] : [])]) {
-  const copy=structuredClone(scenariosArtifact);mutate(copy)
-  assert.equal(scenariosModule.parseScenarios(copy,artifact),null)
+ const invalid = [
+   d => { d.baseline[0].team_id = d.baseline[1].team_id },
+   d => { d.baseline[0].abbreviation = 'INVALID' },
+   d => { d.generated_at = '2000-01-01T00:00:00Z' },
+ ]
+ if (scenariosArtifact.games.length) invalid.push(
+   d => d.baseline.forEach(t => t.team_id += 1000),
+   d => d.games.pop(),
+   d => { d.games[0].home_team_id = 999 },
+   d => d.games.push(d.games[0]),
+   d => d.games[0].branches.home.samples++,
+   d => d.games[0].branches.home.teams.pop(),
+   d => { d.games[0].branches.home.teams[0].p_playoffs = NaN },
+   d => { d.games[0].branches.home.teams[0].playoff_mc_interval = [1, 0] },
+ )
+ for (const mutate of invalid) {
+   const copy=structuredClone(scenariosArtifact)
+   mutate(copy)
+   assert.equal(scenariosModule.parseScenarios(copy,artifact),null)
  }
  assert.equal(scenariosModule.parseScenarios(null,artifact),null)
+})
+
+test('completed season keeps the final baseline without requiring another game', () => {
+  const final = {...scenariosArtifact, games: []}
+  const schedule = {...artifact, games: []}
+  assert.deepEqual(scenariosModule.parseScenarios(final, schedule), final)
+  const bad = structuredClone(final)
+  bad.baseline[0].abbreviation = bad.baseline[1].abbreviation
+  assert.equal(scenariosModule.parseScenarios(bad, schedule), null)
+  if (scenariosArtifact.games.length) assert.equal(scenariosModule.parseScenarios(final, artifact), null)
 })

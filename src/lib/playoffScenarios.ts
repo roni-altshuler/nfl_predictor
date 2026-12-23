@@ -44,10 +44,18 @@ export function parseScenarios(input: unknown, forecast: GameForecasts | null): 
   if (typeof input.forecast_sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(input.forecast_sha256) || !Number.isInteger(input.simulations) || Number(input.simulations)<1 || input.min_branch_samples !== 200) return null
   if (!Array.isArray(input.baseline) || input.baseline.length !== 32 || !input.baseline.every(t => team(t) && object(t) && typeof t.abbreviation === 'string' && typeof t.name === 'string')) return null
   const ids = new Set(input.baseline.map(t => t.team_id))
-  if (ids.size !== 32 || !Array.isArray(input.games)) return null
+  const codes = new Set(input.baseline.map(t => t.abbreviation))
+  if (ids.size !== 32 || codes.size !== 32 || !Array.isArray(input.games)) return null
+  if (input.baseline.some(t => t.team_id <= 0 || !/^[A-Z]{2,4}$/.test(t.abbreviation))) return null
+  // An empty schedule has no fixture IDs to validate the baseline against.
+  // On game days require exactly the next published week's fixtures.
+  const upcoming = forecast.games.filter(g => Date.parse(g.date_utc) > Date.parse(forecast.generated_at))
+    .sort((a,b) => Date.parse(a.date_utc) - Date.parse(b.date_utc))
+  const expected = new Set(upcoming.filter(g => g.week === upcoming[0]?.week).map(g => g.game_id))
+  if (input.games.length !== expected.size) return null
   const seen = new Set<string>()
   for (const g of input.games) {
-    if (!object(g) || typeof g.game_id !== 'string' || seen.has(g.game_id) || !object(g.branches)) return null
+    if (!object(g) || typeof g.game_id !== 'string' || !expected.has(g.game_id) || seen.has(g.game_id) || !object(g.branches)) return null
     seen.add(g.game_id)
     const fixture = forecast.games.find(f => f.game_id === g.game_id)
     if (!fixture || fixture.home_team_id !== g.home_team_id || fixture.away_team_id !== g.away_team_id) return null
