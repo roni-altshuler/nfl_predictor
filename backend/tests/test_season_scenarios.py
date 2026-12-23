@@ -105,3 +105,23 @@ def test_fields_pairings_and_win_paths_reconcile_to_each_projection():
         assert sum(p['samples'] for p in finals) / 400 == team.p_conference_title
         titles = sum(p['afc_wins'] if tid < 16 else p['samples'] - p['afc_wins'] for p in finals)
         assert titles / 400 == team.p_championship
+
+
+def test_postseason_keeps_actual_winners_and_leaves_regular_records_alone():
+    teams = [dict(team_id=i, abbreviation=str(i), conference='AFC' if i < 16 else 'NFC',
+                  division=str(i // 4)) for i in range(32)]
+    seeds = {'AFC': [0, 4, 8, 12, 1, 2, 3], 'NFC': [16, 20, 24, 28, 17, 18, 19]}
+    sim = SeasonSimulator(simulations=500)
+    result = sim.run(2027, teams, [], [], final_seeds=seeds, playoff_results=[game(4, 3, 7, 10)],
+                     playoff_fixtures=[Fixture(8, 2, .5, 0, game_id='next')], scenario_game_ids=['next'])
+    by_id = {t.team_id: t for t in result.teams}
+    assert result.games_remaining == result.games_played == 0
+    assert all(t.wins == t.losses == t.games_left == 0 for t in result.teams)
+    assert result.projected_seeds == seeds
+    assert by_id[4].p_divisional_round == by_id[4].p_championship == 0
+    assert by_id[3].p_divisional_round == 1
+    branches = result.scenarios[0]['branches']
+    assert branches['home']['samples'] + branches['away']['samples'] == 500
+    assert branches['tie']['samples'] == 0
+    with pytest.raises(ValueError, match="conflict"):
+        sim.run(2027, teams, [], [], final_seeds=seeds, playoff_results=[game(4, 5, 7, 10)])

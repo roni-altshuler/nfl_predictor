@@ -1,6 +1,15 @@
 # Gridiron
 
-NFL game and season probabilities, compared with historical market prices.
+Explore NFL forecasts, box scores and the road to the Super Bowl.
+
+- `/games` and `/lab` show pregame score estimates, margin distributions and conditional scenarios for the next available week.
+- `/results/<season>` covers preseason, regular season and playoffs from 2002 onward. Share a specific game with `?game=<id>` or filter by team, stage and week. Scores come from the archive. The daily job caches verified final summaries and retries missing ones. Older box scores and player lines depend on ESPN availability.
+- `/bracket?team=BUF#journey` links to a team’s remaining games, chances by round, and playoff frequency at different final win totals. The field is a simulated seeding with the highest expected number of correct placements among sampled fields. Finalists are counted together in each simulation. A leading pair can still be unlikely.
+- `/accuracy` grades saved first calls against outcomes. Historical backtests are labeled separately. The daily workflow preserves first publication bytes, comparison evidence, reviews and season projections at rollover.
+
+The model trains on competitive games. Exhibitions stay separate in `history/preseason_<year>.json`. Regenerate the preseason archive with `python -m backend.scripts.build_preseason --all`. New seasons use the NFL start year and require a complete regular schedule before publication. After the regular season, the simulator checks the ESPN seeds and locks completed playoff games. It rejects inconsistent fields and excludes ties from postseason forecasts. Deeper regular-season tiebreakers are approximate. These are published snapshots, with no live-game feed or claim of increased accuracy.
+
+## Earlier releases
 
 [October 12 homepage slate](docs/HOME_SLATE_2026-10-12.md) puts the published
 week's existing matchup cards first. The briefing and Forecast Lab are available

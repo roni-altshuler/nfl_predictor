@@ -60,6 +60,7 @@ export default async function SeasonGamesPage({
           {data.games.length} games over {weeks.length} weeks ·{' '}
           {scored.length} carry a retrodicted forecast
         </p>
+        <Link className="action-link" href={`/results/${season}`}>Filter by team & review box scores →</Link>
       </header>
 
       {scored.length ? (

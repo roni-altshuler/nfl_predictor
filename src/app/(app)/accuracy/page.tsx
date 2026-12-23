@@ -1,5 +1,6 @@
 import { SeasonRecord } from '@/components/record/SeasonRecord'
 import { ConditionalProbabilityRecord } from '@/components/record/ConditionalProbabilityRecord'
+import { existsSync } from 'node:fs'
 import { loadSeasonRecord } from '@/lib/server/record'
 import { getSeasonsIndex } from '@/lib/archive'
 import { ResearchLedger } from '@/components/evidence/ResearchLedger'
@@ -434,8 +435,12 @@ function Stat({
 export default function AccuracyPage() {
   const record = loadSeasonRecord()
   const seasons = [...new Set([...(record.season === null ? [] : [record.season]), ...(getSeasonsIndex()?.seasons.map(value => value.season) ?? [])])].sort((a, b) => b - a)
+  const archives = seasons.filter(year => year !== record.season &&
+    existsSync(`backend/data/history/${year}/forecast_log.json`))
+    .map(season => loadSeasonRecord({ season }))
+    .filter(archive => archive.meta.firstHashVerified && archive.availability === 'available')
   return <div className="space-y-10">
-    <SeasonRecord record={record} seasons={seasons} />
+    <SeasonRecord record={record} seasons={seasons} archives={archives} />
     <details id="probability-benchmarks" className="card p-4">
       <summary className="flex min-h-[44px] cursor-pointer items-center text-lg">Probability benchmarks · first versus latest</summary>
       <div className="mt-4 space-y-6"><p className="text-sm leading-relaxed text-[var(--text-secondary)]">These conditional binary probability scores exclude actual ties. First and latest cohorts remain separate; their descriptive difference is not a claim of improved accuracy.</p><ConditionalProbabilityRecord /><ForecastComparison comparison={getForecastComparison()} /></div>

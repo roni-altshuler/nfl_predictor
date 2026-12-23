@@ -1,3 +1,4 @@
+import { decidedRegular } from './audit_schedule.mjs'
 /** Chromium navigation and keyboard QA for separate publication cohorts. */
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
@@ -31,7 +32,7 @@ try {
     await page.goto(`${base}/games/${game.game_id}?marginBand=3`, { waitUntil: 'networkidle' })
     await page.getByRole('link', { name: 'Read the published-ahead record' }).click()
     await page.waitForURL('**/accuracy#published-record')
-    assert.match(await page.locator('#published-record').innerText(), new RegExp(`Decided games\\s+${first.n}`, 'i'))
+    assert.match(await page.locator('#published-record').innerText(), new RegExp(`Decided games\\s+${decidedRegular(first)}`, 'i'))
     await page.locator('#probability-benchmarks > summary').focus()
     await page.keyboard.press('Enter')
     await panel(page).scrollIntoViewIfNeeded()
@@ -45,7 +46,7 @@ try {
     } else {
       assert.ok(artifact)
       const text = await panel(page).innerText()
-      if (state === 'empty-latest') {
+      if (state === 'empty-latest' || !artifact.paired.n) {
         assert.match(text, /No shared decided games/)
         assert.match(text, /Paired Brier\s+—/i)
         assert.match(text, /no valid stored forecast under 24 hours/)

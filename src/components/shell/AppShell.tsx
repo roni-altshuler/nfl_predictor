@@ -1,6 +1,8 @@
 'use client'
 
 import Link from 'next/link'
+import { Activity, CalendarDays, ChartColumn, ChartNoAxesCombined, ChartSpline, ClipboardCheck, FlaskConical,
+  GitFork, History, Info, LayoutDashboard, Swords, Trophy, Zap } from 'lucide-react'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 
@@ -27,19 +29,20 @@ export interface ShellSeason {
 }
 
 const NAV = [
-  { href: '/', label: 'This week', short: 'Week' },
-  { href: '/lab', label: 'Forecast Lab', short: 'Lab' },
-  { href: '/preview', label: 'Season preview', short: 'Preview' },
-  { href: '/season', label: 'Season', short: 'Season' },
-  { href: '/games', label: 'Schedule', short: 'Games' },
-  { href: '/bracket', label: 'Road to the Super Bowl', short: 'Bracket' },
-  { href: '/playoffs', label: 'Playoff picture', short: 'Playoff' },
-  { href: '/predict', label: 'Head to head', short: 'H2H' },
-  { href: '/ratings', label: 'Power ratings', short: 'Ratings' },
-  { href: '/upsets', label: 'Upsets', short: 'Upsets' },
-  { href: '/seasons', label: 'Seasons', short: 'Past', menu: true },
-  { href: '/accuracy', label: 'Accuracy', short: 'Record' },
-  { href: '/about', label: 'How it works', short: 'About' },
+  { href: '/', label: 'This week', short: 'Week', Icon: LayoutDashboard },
+  { href: '/lab', label: 'Forecast Lab', short: 'Lab', Icon: FlaskConical },
+  { href: '/games', label: 'Schedule', short: 'Games', Icon: CalendarDays },
+  { href: '/results', label: 'Game reviews', short: 'Results', Icon: ClipboardCheck },
+  { href: '/bracket', label: 'Super Bowl race', short: 'Bracket', Icon: Trophy },
+  { href: '/playoffs', label: 'Playoff picture', short: 'Playoff', Icon: GitFork },
+  { href: '/season', label: 'Season', short: 'Season', Icon: ChartSpline },
+  { href: '/preview', label: 'Season preview', short: 'Preview', Icon: Activity },
+  { href: '/predict', label: 'Head to head', short: 'H2H', Icon: Swords },
+  { href: '/ratings', label: 'Power ratings', short: 'Ratings', Icon: ChartColumn },
+  { href: '/upsets', label: 'Upsets', short: 'Upsets', Icon: Zap },
+  { href: '/seasons', label: 'Seasons', short: 'Past', menu: true, Icon: History },
+  { href: '/accuracy', label: 'Accuracy', short: 'Record', Icon: ChartNoAxesCombined },
+  { href: '/about', label: 'How it works', short: 'About', Icon: Info },
 ]
 
 // The mobile bar shows five. The record is one of them deliberately: the
@@ -118,13 +121,13 @@ export function AppShell({
                 href={item.href}
                 aria-current={isActive(pathname, item.href) ? 'page' : undefined}
                 className={cn(
-                  'block rounded-md px-3 py-2 font-mono text-[12px] uppercase tracking-[0.12em] transition-colors',
+                  'rail-link',
                   isActive(pathname, item.href)
                     ? 'bg-[var(--card-hover)] text-[var(--text-primary)]'
                     : 'text-[var(--text-tertiary)] hover:bg-[var(--card-bg)] hover:text-[var(--text-secondary)]',
                 )}
               >
-                {item.label}
+                <item.Icon size={17} aria-hidden /> {item.label}
               </Link>
             ),
           )}
@@ -154,6 +157,9 @@ export function AppShell({
             Gridiron
           </span>
         </Link>
+        <Link href="/results" className="action-link" aria-current={pathname.startsWith('/results') ? 'page' : undefined}>
+          <ClipboardCheck size={16} aria-hidden /> Results
+        </Link>
       </header>
 
       <main
@@ -180,13 +186,13 @@ export function AppShell({
             href={item.href}
             aria-current={isActive(pathname, item.href) ? 'page' : undefined}
             className={cn(
-              'flex min-h-[52px] items-center justify-center py-3 text-center font-mono text-[10px] uppercase tracking-[0.1em] transition-colors',
+              'dock-link flex min-h-[56px] flex-col gap-1 items-center justify-center py-1 text-center font-mono text-[10px] uppercase tracking-[0.1em] transition-colors',
               isActive(pathname, item.href)
                 ? 'text-[var(--text-primary)]'
                 : 'text-[var(--text-tertiary)]',
             )}
           >
-            {item.short}
+            <item.Icon size={18} aria-hidden />{item.short}
           </Link>
         ))}
       </nav>
@@ -241,13 +247,13 @@ function SeasonsMenu({
           href={item.href}
           aria-current={inside ? 'page' : undefined}
           className={cn(
-            'flex-1 px-3 py-2 font-mono text-[12px] uppercase tracking-[0.12em] transition-colors',
+            'rail-link flex-1',
             inside
               ? 'text-[var(--text-primary)]'
               : 'text-[var(--text-tertiary)] hover:text-[var(--text-secondary)]',
           )}
         >
-          {item.label}
+          <History size={17} aria-hidden /> {item.label}
         </Link>
         <button
           type="button"

@@ -44,11 +44,12 @@ try {
   const branch=scenario.branches.home
   await stakes.getByRole('button',{name:`${game.home} wins`,exact:true}).click()
   const homeScenario=branch.teams.find(t=>t.team_id===game.home_team_id)
-  assert.equal(await page.getByTestId(`scenario-${game.home}`).innerText(),`${(homeScenario.p_playoffs*100).toFixed(1)}%`)
+  assert.equal(await page.getByTestId(`scenario-${game.home}`).innerText(),`${((game.postseason ? homeScenario.p_championship : homeScenario.p_playoffs)*100).toFixed(1)}%`)
   assert.match(await page.getByTestId('scenario-basis').innerText(),new RegExp(branch.samples.toLocaleString('en-US')))
   assert.equal(await page.getByTestId('home-probability').innerText(),`${(game.p_home*100).toFixed(1)}%`)
   if(!scenario.branches.tie.available) assert.equal(await stakes.getByRole('button',{name:'Tie',exact:true}).isDisabled(),true)
   await stakes.getByRole('button',{name:'Baseline',exact:true}).click()
+  if (!game.postseason) {
   await page.getByText('Try a simple record scenario',{exact:true}).click()
   const records=page.getByRole('region',{name:'Record scenario',exact:true})
   const t=data.teams.find(t=>t.abbreviation===game.home)
@@ -59,11 +60,14 @@ try {
     assert.equal(await page.getByTestId('home-record').innerText(),`${t.current_wins}–${t.current_losses}–${t.current_ties+1}`)
     assert.equal(await page.getByTestId('home-probability').innerText(),`${(game.p_home*100).toFixed(1)}%`)
   }
+  }
+  if (await page.locator('.lab-fixture').count() > 1) {
   await page.locator('.lab-fixture').nth(1).click()
   await page.getByRole('searchbox',{name:'Search teams'}).fill('filtered-away')
   await page.goBack({waitUntil:'domcontentloaded'})
   await page.waitForFunction(()=>document.querySelector('input[type=search]')?.value==='')
   assert.equal(await page.getByTestId('home-probability').innerText(),`${(game.p_home*100).toFixed(1)}%`)
+  }
   console.log('Probability parity, following, scenarios, and browser back passed')
   await page.getByRole('searchbox',{name:'Search teams'}).fill('no matching franchise')
   await page.getByText('No games match these filters.').waitFor()

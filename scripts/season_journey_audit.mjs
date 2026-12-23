@@ -1,0 +1,122 @@
+/** Season-wide regression checks that also run between rounds and after the final. */
+import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
+import path from 'node:path'
+
+const require = createRequire(path.join(process.env.BROWSER_TEST_MODULE_ROOT || process.cwd(), 'package.json'))
+const { chromium } = require('playwright')
+const data = name => require(path.resolve('backend/data', name + '.json'))
+const forecast = data('predictions/game_forecasts')
+const projection = data('predictions/season_projections')
+const { seasons } = data('history/seasons')
+const base = process.env.BASE_URL || 'http://127.0.0.1:3012'
+const { season, teams, super_bowl_matchups: pairs } = projection
+assert.equal(season, forecast.season)
+assert.equal(projection.generated_at, forecast.generated_at)
+assert.equal(projection.games_remaining, forecast.games.filter(g => !g.postseason).length)
+assert.equal(projection.games_played, seasons.find(s => s.season === season).regular_season_games)
+assert.equal(pairs.reduce((sum, p) => sum + p.samples, 0), projection.simulations)
+assert.equal(new Set(Object.values(projection.projected_seeds).flat()).size, 14)
+const archived = seasons.find(s => s.champion && s.season < season)
+const bowl = data('history/season_' + archived.season).games.find(g => g.round === 'super-bowl')
+const recent = data('history/season_' + season).games.at(-1)
+const errors = []
+const browser = await chromium.launch({ headless: true,
+  ...(process.env.BROWSER_EXECUTABLE_PATH ? { executablePath: process.env.BROWSER_EXECUTABLE_PATH } : {}) })
+
+async function check(page) {
+  await page.addScriptTag({path: require.resolve('axe-core/axe.min.js')})
+  const problems = await page.evaluate(async () => {
+    const audit = await window.axe.run('#main', {runOnly: {type: 'tag', values: ['wcag2a','wcag2aa','wcag21aa']}})
+    const issues = audit.violations.map(v => [v.id, v.nodes[0].target, v.nodes[0].failureSummary])
+    if (document.documentElement.scrollWidth > innerWidth) issues.push('horizontal overflow')
+    return issues
+  })
+  assert.deepEqual(problems, [], page.url() + ' ' + JSON.stringify(problems))
+  assert.deepEqual(errors, [])
+}
+
+try {
+  for (const width of [320, 1440]) {
+    const page = await browser.newPage({viewport:{width, height:980}, reducedMotion:'reduce'})
+    await page.route(url => url.protocol === 'https:' && url.origin !== new URL(base).origin, route => route.abort())
+    page.on('pageerror', error => errors.push(error.message))
+    page.on('console', msg => { if (msg.type() === 'error' && !/Failed to load resource|net::ERR_/i.test(msg.text())) errors.push(msg.text()) })
+    if (process.env.AUDIT_USE_PUBLICATION_TIME === '1') await page.clock.setFixedTime(new Date(forecast.generated_at))
+    const open = async url => assert.equal((await page.goto(base + url, {waitUntil:'domcontentloaded'})).status(), 200, url)
+    const select = name => page.getByRole('combobox', {name, exact:true})
+    const review = async g => {
+      await page.locator('.scores-ribbon button[aria-pressed=true][aria-label="Review '+g.away+' '+g.away_score+' at '+g.home+' '+g.home_score+'"]').waitFor()
+      assert.equal((await page.locator('.scoreline h2').innerText()).replace(/\s+/g, ' '), g.away+' '+g.away_score+' – '+g.home_score+' '+g.home)
+    }
+    await open('/')
+    await page.locator('.pulse-bowl').waitFor()
+    if (recent) {
+      await page.locator('.pulse-final').first().click()
+      await review(recent)
+      const box = data('predictions/game_reviews').games[recent.game_id]
+      if (box?.home_periods && box.away_periods) await page.getByRole('table',{name:'Scoring by quarter'}).waitFor()
+      if (data('predictions/forecast_log').games.some(g => g.game_id === recent.game_id)) {
+        await page.getByText('First published prediction', {exact:true}).waitFor()
+      }
+      await check(page)
+      await select('Team').selectOption(recent.home)
+      await page.reload()
+      await page.waitForFunction(code => document.querySelector('.review-filters label:nth-child(2) select')?.value === code, recent.home)
+      await review(recent)
+      await select('Team').selectOption('')
+    } else await open('/results/' + season)
+
+    await select('Season').selectOption(String(archived.season))
+    await page.waitForURL('**/results/' + archived.season)
+    await select('Competition').selectOption('Playoffs')
+    await review(bowl)
+    await select('Week or round').selectOption('Wild Card')
+    await page.getByText('Wild Card · Final', {exact:true}).waitFor()
+    await page.goBack()
+    await review(bowl)
+    await select('Competition').selectOption('Preseason')
+    await page.getByText(/Preseason exhibition/).waitFor()
+    await select('Competition').selectOption('Regular season')
+    await select('Week or round').selectOption('Week 1')
+    await page.getByText('Week 1 · Final', {exact:true}).waitFor()
+    assert.equal((await page.request.get(base+'/api/reviews/'+season+'/0')).status(), 404)
+    const oldest = data('history/season_'+seasons.at(-1).season).games[0]
+    await open('/games/'+oldest.game_id)
+    await page.locator('#main h1').first().waitFor()
+    const team = teams.at(-1)
+    await open('/bracket?team='+team.abbreviation+'#journey')
+    const chosen = code => page.waitForFunction(value => document.querySelector('#journey select')?.value === value, code)
+    await chosen(team.abbreviation)
+    await page.reload()
+    await chosen(team.abbreviation)
+    assert.equal(await page.locator('button.field-row').count(), 14)
+    await page.getByRole('button',{name:/Show all 32 teams/}).click()
+    assert.equal(await page.locator('button.field-row').count(), 32)
+    const other = teams[0]
+    await page.getByRole('button',{name:'Explore '+other.name+' playoff path'}).click()
+    await chosen(other.abbreviation)
+    assert.equal(await page.locator('#journey .remaining').count(), forecast.games.filter(g => [g.home,g.away].includes(other.abbreviation)).length)
+    const options = page.locator('.win-options button[aria-pressed=false]')
+    if (await options.count()) {
+      const wins = await options.first().innerText()
+      await options.first().click()
+      await page.locator('#journey [aria-live=polite]').getByText(new RegExp('^'+wins+' wins')).waitFor()
+    }
+    await page.goBack()
+    await chosen(team.abbreviation)
+    if (pairs.length > 1) {
+      await page.locator('.pair-options button').nth(1).click()
+      await page.locator('.final-hero [aria-live]').getByText(new RegExp('in '+pairs[1].samples.toLocaleString('en-US')+' of')).waitFor()
+    }
+    await check(page)
+    const upcoming = forecast.games.find(g => Date.parse(g.date_utc) > Date.parse(forecast.generated_at))
+    await open('/lab' + (upcoming ? '?game='+upcoming.game_id : ''))
+    await page.locator('#main h1').waitFor()
+    if (upcoming) assert.equal(await page.getByTestId('home-probability').innerText(), (100*upcoming.p_home).toFixed(1)+'%')
+    else assert.equal(await page.locator('.lab-fixture').count(),0)
+    assert.deepEqual(errors, [])
+    console.log(width, 'Season reviews, playoff paths, share links, matchup counts and layout passed')
+    await page.close()
+  }
+} finally { await browser.close() }

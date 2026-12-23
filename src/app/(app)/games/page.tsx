@@ -1,16 +1,20 @@
 import Link from 'next/link'
 import { WeekBrowser } from '@/components/schedule/WeekBrowser'
 import { currentWeek, getGameForecasts } from '@/lib/artifacts'
-import { forecastStamp } from '@/lib/format'
+import { forecastStamp, kickoff } from '@/lib/format'
 import { loadSeasonRecord } from '@/lib/server/record'
-import { getSeasonsIndex } from '@/lib/archive'
+import { getSeasonsIndex, getPreseason } from '@/lib/archive'
 
 export const dynamic = 'force-static'
 export const metadata = { title: 'Schedule' }
 
 /** Published forecasts and recorded season results stay separate. */
 export default function GamesPage() {
-  const forecasts = getGameForecasts()
+  const source = getGameForecasts()
+  // Keep ESPN's round-local week numbers out of the regular-season week selector.
+  const forecasts = source && { ...source, games: source.games.map(game => game.postseason
+    ? { ...game, week: source.weeks_in_season + game.week } : game) }
+  const preseason = source && getPreseason(source.season)
   const record = loadSeasonRecord()
   if ((!forecasts || !forecasts.games.length) && record.availability === 'unavailable') {
     return <section className="card p-6">
@@ -31,7 +35,15 @@ export default function GamesPage() {
         <div><dt className="text-[var(--text-tertiary)]">Results used through</dt><dd className="mt-1 font-mono">{forecastStamp(forecasts?.trained_through)}</dd></div>
       </dl>
       <p className="mt-3 text-sm text-[var(--text-secondary)]">Pick a week. Find your teams. Open the matchup behind every probability.</p>
+      <Link href="/results" className="action-link">Final scores & team stats →</Link>
     </header>
+    {!!preseason?.scheduled.length && <section className="card panel">
+      <h2 className="feature-title">Preseason schedule</h2>
+      <p className="muted">Exhibitions are excluded from season projections.</p>
+      {preseason.scheduled.map(game => <p key={game.game_id} className="py-2 text-sm">
+        {game.away} at {game.home} · {game.kickoff && kickoff(game.kickoff)}
+      </p>)}
+    </section>}
     <WeekBrowser forecasts={forecasts} initialWeek={currentWeek(forecasts) ?? record.weeks[record.weeks.length - 1] ?? weeks[0] ?? 1} archiveSeasons={archiveSeasons} record={record} />
   </div>
 }

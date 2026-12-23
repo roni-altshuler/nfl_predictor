@@ -37,7 +37,7 @@ export function ForecastContext({
         </div>
       </dl>
       <p className="text-[var(--text-secondary)]">
-        Published pre-game probabilities, not a live schedule. Open a matchup for the outlook and evidence.
+        Published pre-game probabilities, not a live schedule.
       </p>
       {stale ? <p className="lab-notice">Forecasts are more than 48 hours old. Check their publication date before using them.</p> : null}
       {withheld > 0 ? <p className="lab-notice">Forecast Lab: {withheld} invalid or duplicate forecasts withheld.</p> : null}

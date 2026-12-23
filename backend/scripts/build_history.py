@@ -303,7 +303,8 @@ def build_season(
     postseason = list(warehouse.iter_games(
         seasons=[season], season_types=(SEASON_TYPE_POSTSEASON,)
     ))
-    if not regular:
+    if not regular and not any(warehouse.iter_scheduled(
+            seasons=[season], season_types=(SEASON_TYPE_REGULAR,))):
         return None
 
     standings = build_standings(regular, teams)
@@ -393,6 +394,11 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
         logger.error("empty warehouse")
         return 1
 
+    # A newly released schedule can precede the first result by months.
+    scheduled = warehouse.conn.execute(
+        "SELECT MAX(season) FROM scheduled_games WHERE season_type = ?", (SEASON_TYPE_REGULAR,)
+    ).fetchone()[0]
+    last = max(last, scheduled or last)
     index: List[Dict[str, Any]] = []
     for season in range(int(first), int(last) + 1):
         # The INDEX is rebuilt over every season regardless of --from-season.
@@ -420,7 +426,7 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
         best = max(
             payload["standings"],
             key=lambda e: (e["wins"] + 0.5 * e["ties"], e["point_diff"]),
-        ) if payload["standings"] else None
+        ) if payload["standings"] and payload["regular_season_games"] else None
         index.append({
             "season": season,
             "regular_season_games": payload["regular_season_games"],

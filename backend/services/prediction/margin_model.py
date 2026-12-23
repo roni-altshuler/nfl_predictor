@@ -182,6 +182,18 @@ class GameForecast:
 
     # ------------------------------------------------------------ spread
 
+    def require_winner(self) -> None:
+        """Condition the whole margin distribution on a decided game."""
+        pmf = self.lattice_pmf.copy()
+        pmf[self.lattice == 0] = 0
+        self.lattice_pmf = pmf / pmf.sum()
+        self.p_home = float(self.lattice_pmf[self.lattice > 0].sum())
+        self.p_tie = 0.0
+        self.p_away = 1.0 - self.p_home
+        self.exp_margin = float(self.lattice @ self.lattice_pmf)
+        self.exp_home_score = (self.exp_total + self.exp_margin) / 2
+        self.exp_away_score = (self.exp_total - self.exp_margin) / 2
+
     def cover_probabilities(
         self, spread_home: float
     ) -> Tuple[float, float, float]:

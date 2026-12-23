@@ -1,3 +1,4 @@
+import { scheduleWeek, slateLabel } from './audit_schedule.mjs'
 /** Production week/detail audit using committed forecasts and controlled logo responses. */
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
@@ -10,10 +11,11 @@ const axePath = require.resolve('axe-core/axe.min.js')
 const base = process.env.BASE_URL || 'http://127.0.0.1:3012'
 const output = process.env.WEEK_AUDIT_OUTPUT || '/tmp/nfl-week-browser-audit'
 const forecast = JSON.parse(await fs.readFile('backend/data/predictions/game_forecasts.json', 'utf8'))
+for (const game of forecast.games) game.week = scheduleWeek(game, forecast)
 const weeks = [...new Set(forecast.games.map(game => game.week))].sort((a, b) => a - b)
 const history = JSON.parse(await fs.readFile(`backend/data/history/season_${forecast.season}.json`, 'utf8'))
 const seasonWeeks = [...new Set([...weeks, ...history.games.filter(game => game.postseason === false).map(game => game.week)])].sort((a, b) => a - b)
-assert.ok(weeks.length > 1, 'Need at least two published weeks')
+assert.ok(weeks.length && seasonWeeks.length > 1, 'Need a forecast and a previous week')
 const game = forecast.games.find(game => game.week === weeks[0])
 const gameUrl = `${base}/games/${game.game_id}`
 const slateUrl = `${base}/games?week=${game.week}&team=${game.away}`
@@ -138,11 +140,11 @@ try {
   await week.selectOption(String(weeks.at(-1)))
   assert.equal(await slate.getByRole('button', { name: 'Next week →', exact: true }).isDisabled(), true)
   await slate.getByRole('button', { name: '← Previous week', exact: true }).click()
-  assert.equal(await week.inputValue(), String(weeks.at(-2)))
+  assert.equal(await week.inputValue(), String(seasonWeeks.at(-2)))
   await page.goBack()
   assert.equal(await week.inputValue(), String(weeks.at(-1)), 'Back restores a week selection')
   await page.goForward()
-  assert.equal(await week.inputValue(), String(weeks.at(-2)), 'Forward restores a week selection')
+  assert.equal(await week.inputValue(), String(seasonWeeks.at(-2)), 'Forward restores a week selection')
   await page.goto(slateUrl)
   await ready()
   assert.equal(await slate.getByRole('button', { name: '← Previous week', exact: true }).isDisabled(), game.week === seasonWeeks[0], 'Previous week remains available when recorded earlier weeks exist')
@@ -221,7 +223,7 @@ try {
   const directPage = await directContext.newPage()
   directPage.on('pageerror', error => errors.push(error.message))
   await directPage.goto(gameUrl)
-  assert.equal(await directPage.getByRole('link', { name: new RegExp(`^Week ${game.week} slate$`, 'i') }).getAttribute('href'), `/games?week=${game.week}`)
+  assert.equal(await directPage.getByRole('link', { name: slateLabel(game), exact: true }).getAttribute('href'), `/games?week=${game.week}`)
   await directContext.close()
   const staticContext = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } })
   const staticPage = await staticContext.newPage()

@@ -1,3 +1,4 @@
+import { scheduleWeek, archivedEvent } from './audit_schedule.mjs'
 /** Production browser check. Fixture mode requires the explicit local fetch preloader. */
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
@@ -10,12 +11,12 @@ const forecast = JSON.parse(await fs.readFile('backend/data/predictions/game_for
 const fixture = JSON.parse(await fs.readFile('scripts/fixtures/espn-player-summary.json', 'utf8'))
 const archiveFixture = JSON.parse(await fs.readFile('scripts/fixtures/espn-archived-summary.json', 'utf8'))
 const meetingIndex = JSON.parse(await fs.readFile('backend/data/predictions/game_context.json', 'utf8'))
-const archiveGame = Object.values(meetingIndex.meetings).flat().find(row => row.game_id === archiveFixture.header.id)
+const archiveGame = Object.values(meetingIndex.meetings).flat().find(row => row.game_id === archiveFixture.header.id) ?? archivedEvent(archiveFixture.header.id)
 const capturedForecast = forecast.games.find(game => game.game_id === fixture.header.id)
-const profileGame = capturedForecast ?? Object.values(meetingIndex.meetings).flat().find(row => row.game_id === fixture.header.id)
+const profileGame = capturedForecast ?? Object.values(meetingIndex.meetings).flat().find(row => row.game_id === fixture.header.id) ?? archivedEvent(fixture.header.id)
 assert.ok(profileGame, 'Captured response must still refer to an already-published event')
 const game = capturedForecast ?? forecast.games[0]
-const otherGame = forecast.games.find(row => row.game_id !== game.game_id)
+const otherGame = forecast.games.find(row => row.game_id !== game.game_id) ?? archiveGame
 const base = process.env.BASE_URL || 'http://127.0.0.1:3012'
 const output = process.env.PLAYER_AUDIT_OUTPUT || '/tmp/nfl-player-profile-audit'
 const controlled = process.env.PLAYER_AUDIT_EXPECT_FIXTURE === '1'
@@ -171,7 +172,7 @@ try {
     await page.goto(`${base}/games`)
     await page.locator('[data-ready="true"]').waitFor()
     await page.getByRole('checkbox', { name: 'Following only (1)', exact: true }).waitFor()
-    await page.getByRole('combobox', { name: 'Week', exact: true }).selectOption(String(game.week))
+    await page.getByRole('combobox', { name: 'Week', exact: true }).selectOption(String(scheduleWeek(game, forecast)))
     await page.getByRole('combobox', { name: 'Team', exact: true }).selectOption(game.away)
     await page.getByRole('checkbox').check()
     const filteredUrl = page.url()
@@ -212,7 +213,7 @@ try {
     await page.getByRole('button', { name: 'Back', exact: true }).click()
     await page.waitForURL(filteredUrl)
     await page.locator('[data-ready="true"]').waitFor()
-    assert.equal(await page.getByRole('combobox', { name: 'Week', exact: true }).inputValue(), String(game.week))
+    assert.equal(await page.getByRole('combobox', { name: 'Week', exact: true }).inputValue(), String(scheduleWeek(game, forecast)))
     assert.equal(await page.getByRole('combobox', { name: 'Team', exact: true }).inputValue(), game.away)
     assert.equal(await page.getByRole('checkbox').isChecked(), true)
     assert.deepEqual(await page.locator('[aria-label="Weekly slate"] li a').evaluateAll(links => links.map(a => a.getAttribute('href'))), fixtureLinks)

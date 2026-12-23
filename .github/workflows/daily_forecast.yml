@@ -79,7 +79,7 @@ jobs:
         # them happily.
         run: |
           python -m backend.scripts.build_warehouse --all
-          python -m backend.scripts.backfill_odds --seasons 2011-2026 --missing-only
+          python -m backend.scripts.backfill_odds --seasons "2011-$(python -c 'from backend.services.espn.client import current_season; print(current_season())')" --missing-only
 
       - name: Refresh the current season
         # A failed ingest must not receive a fresh publication timestamp.
@@ -97,6 +97,9 @@ jobs:
         # deleting seven Super Bowls, by knowing that a single-elimination
         # field of N teams plays exactly N-1 games.
         run: python -m backend.scripts.validate_warehouse_integrity
+
+      - name: Preserve the outgoing season before rollover
+        run: python -m backend.scripts.preserve_season
 
       - name: Publish the forecast
         run: |
@@ -144,6 +147,9 @@ jobs:
         run: |
           python -m backend.scripts.build_history \
             --from-season "$(python -c 'from backend.services.espn.client import current_season; print(current_season())')"
+
+      - name: Refresh preseason games separately from the model
+        run: python -m backend.scripts.build_preseason
 
       - name: Collect verified final box scores
         run: python -m backend.scripts.build_game_reviews

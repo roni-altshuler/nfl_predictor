@@ -1,0 +1,174 @@
+{
+  "game_id": "401873140",
+  "season": 2026,
+  "week": 16,
+  "date_utc": "2026-12-25T01:15:00+00:00",
+  "home_team_id": 26,
+  "away_team_id": 13,
+  "home": "PHI",
+  "away": "HOU",
+  "home_name": "Philadelphia Eagles",
+  "away_name": "Houston Texans",
+  "neutral_site": false,
+  "venue": "Lincoln Financial Field",
+  "p_home": 0.396452,
+  "p_tie": 0.003918,
+  "p_away": 0.59963,
+  "exp_margin": -3.564,
+  "exp_total": 43.77,
+  "exp_home_score": 20.1,
+  "exp_away_score": 23.67,
+  "margin_sd": 13.436,
+  "total_sd": 13.736,
+  "margin_distribution": {
+    "low": -28,
+    "high": 28,
+    "p": [
+      0.00976,
+      0.00671,
+      0.00473,
+      0.0079,
+      0.01427,
+      0.0097,
+      0.00773,
+      0.01737,
+      0.01282,
+      0.00869,
+      0.0155,
+      0.02358,
+      0.01553,
+      0.01137,
+      0.03262,
+      0.01632,
+      0.01008,
+      0.01583,
+      0.0307,
+      0.00937,
+      0.02315,
+      0.05198,
+      0.03573,
+      0.02184,
+      0.03151,
+      0.07774,
+      0.02246,
+      0.02252,
+      0.00392,
+      0.0217,
+      0.0218,
+      0.0739,
+      0.02201,
+      0.01751,
+      0.02898,
+      0.03791,
+      0.01732,
+      0.00779,
+      0.02386,
+      0.0094,
+      0.00796,
+      0.00996,
+      0.01739,
+      0.00585,
+      0.00655,
+      0.01097,
+      0.00714,
+      0.00366,
+      0.0065,
+      0.00738,
+      0.00329,
+      0.00322,
+      0.00503,
+      0.00279,
+      0.00216,
+      0.00248,
+      0.00299
+    ],
+    "outside": 0.04105
+  },
+  "spread_surface": [
+    {
+      "line": -14.0,
+      "home_cover": 0.07895,
+      "push": 0.01739,
+      "away_cover": 0.90366
+    },
+    {
+      "line": -10.0,
+      "home_cover": 0.12366,
+      "push": 0.02386,
+      "away_cover": 0.85249
+    },
+    {
+      "line": -7.0,
+      "home_cover": 0.17263,
+      "push": 0.03791,
+      "away_cover": 0.78946
+    },
+    {
+      "line": -6.0,
+      "home_cover": 0.21054,
+      "push": 0.02898,
+      "away_cover": 0.76048
+    },
+    {
+      "line": -4.0,
+      "home_cover": 0.25704,
+      "push": 0.02201,
+      "away_cover": 0.72096
+    },
+    {
+      "line": -3.0,
+      "home_cover": 0.27904,
+      "push": 0.0739,
+      "away_cover": 0.64705
+    },
+    {
+      "line": 0.0,
+      "home_cover": 0.39645,
+      "push": 0.00392,
+      "away_cover": 0.59963
+    },
+    {
+      "line": 3.0,
+      "home_cover": 0.44535,
+      "push": 0.07774,
+      "away_cover": 0.47691
+    },
+    {
+      "line": 4.0,
+      "home_cover": 0.52309,
+      "push": 0.03151,
+      "away_cover": 0.44541
+    },
+    {
+      "line": 6.0,
+      "home_cover": 0.57643,
+      "push": 0.03573,
+      "away_cover": 0.38783
+    },
+    {
+      "line": 7.0,
+      "home_cover": 0.61217,
+      "push": 0.05198,
+      "away_cover": 0.33585
+    },
+    {
+      "line": 10.0,
+      "home_cover": 0.69666,
+      "push": 0.0307,
+      "away_cover": 0.27264
+    },
+    {
+      "line": 14.0,
+      "home_cover": 0.76959,
+      "push": 0.03262,
+      "away_cover": 0.1978
+    }
+  ],
+  "market": {
+    "ml_home": 292.0,
+    "ml_away": -365.0,
+    "spread_home": 7.0,
+    "total_points": 36.5,
+    "provider": "Draft Kings"
+  }
+}

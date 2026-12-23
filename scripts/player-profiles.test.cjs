@@ -133,9 +133,12 @@ test('archived profiles preserve published date precision across Eastern dayligh
     assert.equal(playerMatchDate(game.date, game.datePrecision), `${label} · Kickoff time unavailable`)
   }
   const publishedForecasts = require('../backend/data/predictions/game_forecasts.json')
-  const upcoming = playerGameContext(publishedForecasts.games[0].game_id)
-  assert.equal(upcoming.datePrecision, 'instant')
-  assert.equal(playerMatchDate(upcoming.date, upcoming.datePrecision), kickoff(upcoming.date))
+  for (const game of publishedForecasts.games.slice(0, 1)) {
+    const upcoming = playerGameContext(game.game_id)
+    assert.equal(upcoming.datePrecision, 'instant')
+    assert.equal(playerMatchDate(upcoming.date, upcoming.datePrecision), kickoff(upcoming.date))
+  }
+  assert.equal(playerGameContext('0'), null)
   for (const invalid of ['2023-02-30', '2023-13-17', '', '2023-09-17T20:00:00Z'])
     assert.equal(playerMatchDate(invalid, 'day'), 'Date unavailable · Kickoff time unavailable')
 })

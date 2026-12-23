@@ -71,6 +71,7 @@ export interface SummarySource {
 }
 
 export interface GameDetail {
+  completed?: boolean
   source: SummarySource
   teamStats: TeamStat[]
   linescores: Linescore[]
@@ -89,7 +90,7 @@ export interface GameDetail {
  * the turnover block, with different values. Building a dict over the array
  * keeps whichever came last and nothing reports the collision.
  */
-const TEAM_STATS: { key: string; label: string }[] = [
+export const TEAM_STATS: { key: string; label: string }[] = [
   { key: 'firstDowns', label: 'First downs' },
   { key: 'totalYards', label: 'Total yards' },
   { key: 'netPassingYards', label: 'Passing yards' },
@@ -108,6 +109,7 @@ async function fetchSummary(gameId: string): Promise<{ summary: any | null; resp
   try {
     const response = await fetch(`${SUMMARY}?event=${encodeURIComponent(gameId)}`, {
       next: { revalidate: REVALIDATE },
+      signal: AbortSignal.timeout(6000),
       headers: { Accept: 'application/json' },
     })
     if (!response.ok) return { summary: null, responseAt: null }
@@ -200,8 +202,8 @@ export function normalizeGameSummary(summary: any | null, gameId: string, homeAb
   const linescores: Linescore[] = competitors
     .map((competitor) => ({
       team: summaryTeam(competitor?.team, [homeAbbr, awayAbbr]) ?? '',
-      periods: list(competitor?.linescores).map((l: any) => Number(l?.displayValue ?? l?.value ?? 0)),
-      total: Number(competitor?.score ?? 0),
+      periods: list(competitor?.linescores).map((l: any) => Number(l?.displayValue ?? l?.value ?? NaN)),
+      total: Number(competitor?.score ?? NaN),
     }))
     .filter((l) => l.team)
     // Away first, matching how every scoreboard in the sport is written.
@@ -260,6 +262,7 @@ export function normalizeGameSummary(summary: any | null, gameId: string, homeAb
   const info = summary?.gameInfo ?? {}
   return {
     source,
+    completed: summary.header.competitions[0].status?.type?.completed === true,
     teamStats,
     linescores,
     leaders,

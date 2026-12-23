@@ -202,6 +202,9 @@ class SeasonSimulator:
         head_to_head: Optional[Dict[Tuple[int, int], float]] = None,
         generated_at: str = "",
         scenario_game_ids: Sequence[str] = (),
+        final_seeds: Optional[Dict[str, List[int]]] = None,
+        playoff_results: Sequence[Dict[str, Any]] = (),
+        playoff_fixtures: Sequence[Fixture] = (),
     ) -> SeasonSimulationResult:
         """Project a season.
 
@@ -217,7 +220,7 @@ class SeasonSimulator:
         fixture_ids = [f.game_id for f in remaining if f.game_id]
         if len(fixture_ids) != len(set(fixture_ids)):
             raise ValueError("duplicate fixture identity")
-        for f in remaining:
+        for f in [*remaining, *playoff_fixtures]:
             if not (math.isfinite(f.p_home) and math.isfinite(f.p_tie) and 0 <= f.p_home <= 1 and 0 <= f.p_tie <= 1 and f.p_home + f.p_tie <= 1):
                 raise ValueError("invalid fixture probabilities")
             if f.home_team_id == f.away_team_id or any(t not in {int(x["team_id"]) for x in teams} for t in (f.home_team_id, f.away_team_id)):
@@ -364,6 +367,30 @@ class SeasonSimulator:
 
         elo_of = {int(t["team_id"]): float(t.get("elo", 1500.0)) for t in teams}
 
+        if (playoff_results or playoff_fixtures) and not final_seeds:
+            raise ValueError("official playoff field required")
+        if final_seeds:
+            if remaining or set(final_seeds) != set(conferences):
+                raise ValueError("final seeds require a complete regular season")
+            for conf, order in final_seeds.items():
+                if (len(order) != n_seeds or len(set(order)) != n_seeds
+                        or not set(order).issubset(by_conference[conf])
+                        or len({division_of[t] for t in order[:4]}) != 4):
+                    raise ValueError("invalid playoff seeds")
+        settled = {}
+        for game in playoff_results:
+            h, a = int(game["home_team_id"]), int(game["away_team_id"])
+            hs, away = int(game["home_score"]), int(game["away_score"])
+            if hs == away:
+                raise ValueError("tied playoff result")
+            settled[frozenset((h, a))] = h if hs > away else a
+        scheduled = {frozenset((f.home_team_id, f.away_team_id)): f for f in playoff_fixtures}
+        if len(set(settled) | set(scheduled)) != len(playoff_results) + len(playoff_fixtures):
+            raise ValueError("duplicate postseason matchup")
+        for f in playoff_fixtures:
+            if f.game_id in scenario_ids:
+                outcomes[f.game_id] = (f, np.zeros(n_sims, dtype=int))
+
         fields = {conf: Counter() for conf in conferences}
         matchups = Counter()
         afc_wins = Counter()
@@ -375,23 +402,26 @@ class SeasonSimulator:
                 sim_h2h[(b, a)] = 1.0 - fraction
             seeded: Dict[str, List[int]] = {}
             for conf, members in by_conference.items():
-                records = [
-                    TeamRecord(
-                        team_id=tid,
-                        wins=float(wins[sim, index_of[tid]]),
-                        losses=float(losses[sim, index_of[tid]]),
-                        ties=float(ties[sim, index_of[tid]]),
-                        division=division_of[tid],
-                        conference=conf,
-                        division_wins=float(div_w[sim, index_of[tid]]),
-                        division_games=float(div_g[sim, index_of[tid]]),
-                        conference_wins=float(conf_w[sim, index_of[tid]]),
-                        conference_games=float(conf_g[sim, index_of[tid]]),
-                    )
-                    for tid in members
-                ]
-                ordered = seed_conference(records, season, head_to_head=sim_h2h)
-                ids = [r.team_id for r in ordered]
+                if final_seeds:
+                    ids = final_seeds[conf]
+                else:
+                    records = [
+                        TeamRecord(
+                            team_id=tid,
+                            wins=float(wins[sim, index_of[tid]]),
+                            losses=float(losses[sim, index_of[tid]]),
+                            ties=float(ties[sim, index_of[tid]]),
+                            division=division_of[tid],
+                            conference=conf,
+                            division_wins=float(div_w[sim, index_of[tid]]),
+                            division_games=float(div_g[sim, index_of[tid]]),
+                            conference_wins=float(conf_w[sim, index_of[tid]]),
+                            conference_games=float(conf_g[sim, index_of[tid]]),
+                        )
+                        for tid in members
+                    ]
+                    ordered = seed_conference(records, season, head_to_head=sim_h2h)
+                    ids = [r.team_id for r in ordered]
                 seeded[conf] = ids
                 fields[conf][tuple(ids)] += 1
                 for seed_index, tid in enumerate(ids, start=1):
@@ -409,8 +439,21 @@ class SeasonSimulator:
             if len(conferences) < 2:
                 continue
 
+            observed = set()
+
             def play(home: int, away: int, neutral: bool) -> int:
                 """One postseason game, priced off Elo plus the shock."""
+                if settled or scheduled:
+                    matchup = frozenset((home, away))
+                    observed.add(matchup)
+                    if matchup in settled:
+                        return settled[matchup]
+                    if matchup in scheduled:
+                        game = scheduled[matchup]
+                        won = rng.random() < game.p_home
+                        if game.game_id in outcomes:
+                            outcomes[game.game_id][1][sim] = 1 if won else -1
+                        return game.home_team_id if won else game.away_team_id
                 edge = 0.0 if neutral else 48.0
                 diff = (
                     (elo_of.get(home, 1500.0) + edge) - elo_of.get(away, 1500.0)
@@ -423,6 +466,8 @@ class SeasonSimulator:
             champion, afc, nfc = simulate_postseason(
                 seeded[conferences[0]], seeded[conferences[1]], season, play, log=log
             )
+            if not observed.issuperset(settled) or not observed.issuperset(scheduled):
+                raise ValueError("playoff results or fixtures conflict with seeded bracket")
             matchups[afc, nfc] += 1
             if champion == afc:
                 afc_wins[afc, nfc] += 1

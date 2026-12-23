@@ -170,3 +170,16 @@ class TestRoundTrip:
         assert np.allclose(restored.key_weights, model.key_weights)
         assert after.p_home == pytest.approx(before.p_home, abs=1e-12)
         assert after.p_tie == pytest.approx(before.p_tie, abs=1e-12)
+
+
+def test_playoff_forecast_conditions_the_lattice_and_prices_on_a_winner():
+    model = MarginModel()
+    model.fit_key_numbers(_football_margins())
+    forecast = model.forecast_from(4.5, 44)
+    conditional = forecast.p_home / (1 - forecast.p_tie)
+    forecast.require_winner()
+    assert forecast.p_home == pytest.approx(conditional)
+    assert forecast.p_tie == 0
+    assert forecast.p_home + forecast.p_away == pytest.approx(1)
+    assert forecast.cover_probabilities(0)[1] == 0
+    assert forecast.lattice_pmf.sum() == pytest.approx(1)

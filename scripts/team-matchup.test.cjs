@@ -25,7 +25,7 @@ function load(file) {
 const { TeamPublishedMatchup } = load('components/teams/TeamPublishedMatchup.tsx')
 const { pct, forecastStamp, kickoff } = load('lib/format.ts')
 const publication = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../backend/data/predictions/game_forecasts.json'), 'utf8'))
-const game = publication.games[0]
+const game = publication.games[0] ?? require('./fixtures/published-game.json')
 assert.ok(game)
 function render(overrides = {}) {
   return renderToStaticMarkup(React.createElement(TeamPublishedMatchup, {

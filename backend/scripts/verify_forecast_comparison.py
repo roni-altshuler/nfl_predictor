@@ -105,7 +105,7 @@ def audit(artifact, first, db=None):
         with sqlite3.connect(f"{db.resolve().as_uri()}?mode=ro", uri=True) as conn:
             conn.row_factory = sqlite3.Row
             stored = list(conn.execute("SELECT * FROM prediction_snapshots WHERE season=?", (artifact["season"],)))
-            results = {r["game_id"]: r for r in conn.execute("SELECT g.*,h.abbreviation AS home,a.abbreviation AS away FROM games g JOIN teams h ON h.team_id=g.home_team_id JOIN teams a ON a.team_id=g.away_team_id WHERE g.season=? AND g.competition_id='nfl'", (artifact["season"],))}
+            results = {r["game_id"]: r for r in conn.execute("SELECT g.*,h.abbreviation AS home,a.abbreviation AS away FROM games g JOIN teams h ON h.team_id=g.home_team_id JOIN teams a ON a.team_id=g.away_team_id WHERE g.season=? AND g.competition_id IN ('nfl','nfl.playoffs') AND g.season_type IN (2,3)", (artifact["season"],))}
         assert len(stored) == artifact["sources"]["snapshots"]
         assert len(results) == artifact["settled_games"]
         assert sum(r["home_score"] != r["away_score"] for r in results.values()) == artifact["settled_decided"]

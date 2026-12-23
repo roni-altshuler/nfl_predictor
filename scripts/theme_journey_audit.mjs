@@ -1,3 +1,4 @@
+import { scheduleWeek } from './audit_schedule.mjs'
 /** Production journey: static backgrounds, both system schemes and preserved interactions. */
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
@@ -169,7 +170,7 @@ try {
     await page.locator('[data-ready="true"]').waitFor(); await audit(page, 'schedule', width, scheme)
     const week = page.getByRole('combobox', { name: 'Week', exact: true })
     const team = page.getByRole('combobox', { name: 'Team', exact: true })
-    await week.selectOption(String(game.week)); await team.selectOption(game.away)
+    await week.selectOption(String(scheduleWeek(game, forecast))); await team.selectOption(game.away)
     await page.getByRole('checkbox').check()
     await page.getByRole('heading', { name: 'No games match these filters', exact: true }).waitFor()
     await audit(page, 'schedule-empty', width, scheme)
@@ -183,9 +184,9 @@ try {
     await margin.selectOption('3')
     await page.locator('#paths').screenshot({ path: path.join(output, `paths-${width}-${scheme}.png`) })
     await audit(page, 'paths', width, scheme)
-    await page.goBack(); await page.waitForURL(`**/games?week=${game.week}&team=${game.away}`)
+    await page.goBack(); await page.waitForURL(`**/games?week=${scheduleWeek(game, forecast)}&team=${game.away}`)
     await page.locator('[data-ready="true"]').waitFor()
-    assert.equal(await week.inputValue(), String(game.week)); assert.equal(await team.inputValue(), game.away)
+    assert.equal(await week.inputValue(), String(scheduleWeek(game, forecast))); assert.equal(await team.inputValue(), game.away)
     await audit(page, 'schedule-back', width, scheme)
     await page.goForward(); await page.waitForURL(`**/games/${game.game_id}?marginBand=3#paths`)
     await margin.waitFor(); assert.equal(await margin.inputValue(), '3')

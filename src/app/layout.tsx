@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from 'next'
 
+import '@fontsource-variable/dm-sans'
+import '@fontsource/barlow-condensed/latin-700.css'
 import './globals.css'
+import './gridiron.css'
 
 /**
  * The absolute origin, which `metadataBase` needs so `og:image` resolves to

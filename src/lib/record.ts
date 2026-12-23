@@ -21,7 +21,7 @@ export interface RecordCounts {
 }
 export interface BinaryCounts { eligible: number; correct: number; accuracy: number | null; tiesExcluded: number }
 export interface RecordInput {
-  season?: number; first: unknown; comparison: unknown; history: unknown; current: unknown
+  includePostseason?: boolean; season?: number; first: unknown; comparison: unknown; history: unknown; current: unknown
   firstHashVerified: boolean; sourceHashes?: Record<string, string | null>
 }
 export interface SeasonRecord {
@@ -115,8 +115,8 @@ export function buildSeasonRecord(input: RecordInput): SeasonRecord {
   const currentAvailable = season !== null && current?.season === season && Array.isArray(current.games) && currentRows.every(row => fixtureShape(row, season)) && index(currentRows).size === currentRows.length
   const firsts = index(firstAvailable ? first!.games as unknown[] : [])
   const sources = index(comparisonAvailable ? comparison!.games as unknown[] : [])
-  const outcomes = index(historyAvailable ? (history!.games as unknown[]).filter(value => object(value)?.postseason === false) : [])
-  const postseason = historyAvailable ? (history!.games as unknown[]).filter(value => object(value)?.postseason === true) : []
+  const outcomes = index(historyAvailable ? (history!.games as unknown[]).filter(value => input.includePostseason || object(value)?.postseason === false) : [])
+  const postseason = historyAvailable && !input.includePostseason ? (history!.games as unknown[]).filter(value => object(value)?.postseason === true) : []
   const postseasonIds = new Set(postseason.map(value => object(value)!.game_id as string))
   for (const value of postseason) { const row = object(value)!; if (outcomes.has(row.game_id as string)) outcomes.get(row.game_id as string)!.push(row) }
   const fixtures = index(currentAvailable ? currentRows : [])

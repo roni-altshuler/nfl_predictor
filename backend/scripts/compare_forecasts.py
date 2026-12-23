@@ -158,7 +158,7 @@ def read_inputs(db, season):
             "SELECT g.game_id,g.week,g.date_utc AS actual_kickoff_utc,g.home_score,g.away_score,"
             "g.source,g.fetched_at,h.abbreviation AS home,a.abbreviation AS away FROM games g "
             "JOIN teams h ON h.team_id=g.home_team_id JOIN teams a ON a.team_id=g.away_team_id "
-            "WHERE g.season=? AND g.competition_id='nfl'", (season,))]
+            "WHERE g.season=? AND g.competition_id IN ('nfl','nfl.playoffs') AND g.season_type IN (2,3)", (season,))]
         snapshots = [dict(r) for r in conn.execute(
             "SELECT *,home_team AS home,away_team AS away FROM prediction_snapshots WHERE season=?", (season,))]
     return results, snapshots

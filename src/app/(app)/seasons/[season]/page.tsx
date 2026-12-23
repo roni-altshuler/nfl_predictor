@@ -111,6 +111,7 @@ export default async function SeasonPage({
             </Link>
           ) : null}
         </nav>
+        <Link href={`/results/${season}`} className="action-link">Review scores and box stats →</Link>
       </header>
 
       {/* ---------------------------------------------------------- bracket */}

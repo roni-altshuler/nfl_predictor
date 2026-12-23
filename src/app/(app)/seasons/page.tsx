@@ -41,9 +41,9 @@ export default function SeasonsPage() {
           Seasons
         </h1>
         <p className="mt-2 max-w-2xl font-mono text-[11px] leading-relaxed text-[var(--text-tertiary)]">
-          Every completed season since the league realigned to 32 teams —
-          earlier seasons play by different rules and are deliberately out.
+          Browse regular seasons, playoff brackets and Super Bowl winners. Open game reviews for preseason results and team statistics.
         </p>
+        <Link href="/results" className="action-link">Explore scores by season, team and round →</Link>
       </header>
 
       <div className="overflow-x-auto rounded-[var(--radius)] border border-[var(--border-color)] bg-[var(--card-bg)]">

@@ -16,7 +16,7 @@ const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-1
 function analyticalGame() {
   const p = Array(17).fill(0)
   for (const [margin, mass] of [[-8, .1], [-3, .15], [-1, .1], [0, .05], [1, .2], [3, .1], [8, .1]]) p[margin + 8] = mass
-  return { ...structuredClone(artifact.games[0]), p_home: .5, p_away: .45, p_tie: .05,
+  return { ...structuredClone(require('./fixtures/published-game.json')), p_home: .5, p_away: .45, p_tie: .05,
     margin_distribution: { low: -8, high: 8, p, outside: .2 } }
 }
 test('known finite distribution separates home/away signs, boundaries, ties and unlabeled tails', () => {

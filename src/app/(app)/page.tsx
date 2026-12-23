@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import { SeasonPulse } from '@/components/forecast/SeasonPulse'
+import { stage } from '@/lib/results'
 import { playoffSwing } from '@/lib/playoffScenarios'
 import { WeekBriefing } from '@/components/forecast/WeekBriefing'
 import { ForecastLab } from '@/components/forecast/ForecastLab'
@@ -82,21 +84,17 @@ export default function HomePage() {
   }
 
   return (
-    <div className="space-y-10">
-      <header>
-        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--text-tertiary)]">
-          {forecasts ? `${forecasts.season} season` : 'no forecast published'}
-        </p>
-        <h1 className="mt-2 text-3xl font-semibold uppercase tracking-[0.1em] text-[var(--text-primary)]">
-          {week === null ? 'Gridiron' : `Week ${week}`}
-        </h1>
-        {forecasts ? (
-          <p className="mt-2 font-mono text-[11px] text-[var(--text-tertiary)]">
-            {slate.length} games · model {forecasts.model_version}
-          </p>
-        ) : null}
-        {forecasts ? <ForecastContext publishedAt={forecasts.generated_at} resultsThrough={forecasts.trained_through} asOf={lab.asOf} withheld={lab.withheld} /> : null}
-      </header>
+    <div className="space-y-5">
+      <div>
+        <header className="week-header">
+          <div>
+            <p className="kicker">{forecasts ? `${forecasts.season} NFL · ${slate.length} forecasts` : 'NFL forecast'}</p>
+            <h1 className="week-title">{slate[0] ? stage(slate[0]) : 'Gridiron'}</h1>
+          </div>
+          {forecasts ? <ForecastContext publishedAt={forecasts.generated_at} resultsThrough={forecasts.trained_through} asOf={lab.asOf} withheld={lab.withheld} /> : null}
+        </header>
+        <SeasonPulse data={projections} />
+      </div>
 
       {preseason ? (
         // One line, not a paragraph. The honesty label stays: everything on
@@ -116,13 +114,13 @@ export default function HomePage() {
 
       {/* ------------------------------------------------------- the slate */}
       <section aria-label="Published slate">
-        <div className="mb-4 flex items-baseline justify-between">
-          <h2 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-tertiary)]">
+        <div className="mb-2 flex items-center justify-between">
+          <h2 className="sports-type text-2xl">
             The slate
           </h2>
           <Link
             href="/games"
-            className="font-mono text-[11px] text-[var(--accent-info)] hover:underline"
+            className="action-link"
           >
             full schedule
           </Link>
@@ -141,7 +139,7 @@ export default function HomePage() {
           Week outlook &amp; tools
         </summary>
         <div className="mt-4 space-y-8">
-          <WeekBriefing games={(lab.forecast?.games ?? []).map(({game_id,date_utc,week,home,away,home_name,away_name,p_home,p_away}) => ({game_id,date_utc,week,home,away,home_name,away_name,p_home,p_away}))} stakes={(lab.scenarios?.games ?? []).map(g=>({game_id:g.game_id,swing:playoffSwing(g)}))} asOf={lab.asOf} />
+          <WeekBriefing games={(lab.forecast?.games ?? []).map(({game_id,date_utc,week,home,away,home_name,away_name,p_home,p_away,postseason,round}) => ({game_id,date_utc,week,home,away,home_name,away_name,p_home,p_away,postseason,round}))} stakes={(lab.scenarios?.games ?? []).map(g=>({game_id:g.game_id,swing:playoffSwing(g)}))} asOf={lab.asOf} />
           <ForecastLab initial={{...lab,scenarios:null}} compact />
         </div>
       </details>

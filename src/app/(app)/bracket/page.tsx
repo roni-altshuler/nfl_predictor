@@ -1,8 +1,10 @@
 import Link from 'next/link'
+import { Suspense } from 'react'
+import { PlayoffExplorer } from '@/components/playoffs/PlayoffExplorer'
 
 import { ProjectedBracket } from '@/components/playoffs/ProjectedBracket'
 import { TeamLabel } from '@/components/primitives/TeamLogo'
-import { getSeasonProjections } from '@/lib/artifacts'
+import { getGameForecasts, getSeasonProjections } from '@/lib/artifacts'
 import { longshot, record, stamp } from '@/lib/format'
 import { getSeasonsIndex } from '@/lib/archive'
 
@@ -29,39 +31,40 @@ export default function BracketPage() {
     )
   }
 
+  const forecasts = getGameForecasts()
+  const schedule = forecasts?.generated_at === projections.generated_at && forecasts.season === projections.season
+    ? forecasts.games.map(({ home, away, week, game_id, p_home, p_away, date_utc, postseason, round }) =>
+        ({ home, away, week, game_id, p_home, p_away, date_utc, postseason, round })) : []
   const byes = projections.season >= 2020 ? 1 : 2
   const conferences = [...new Set(projections.teams.map((t) => t.conference))].sort()
 
   return (
-    <div className="space-y-8">
-      <header>
-        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--text-tertiary)]">
-          {projections.season} · {projections.simulations.toLocaleString()}{' '}
-          simulated seasons
-        </p>
-        <h1 className="mt-2 text-3xl font-semibold uppercase tracking-[0.1em]">
-          Road to the Super Bowl
-        </h1>
-        <p className="mt-2 font-mono text-[11px] text-[var(--text-tertiary)]">
-          {projections.seeds_per_conference} seeds per conference ·{' '}
-          {byes === 1 ? 'one bye' : 'two byes'} · published{' '}
-          {stamp(projections.generated_at)}
-        </p>
+    <div className="hub">
+      <header className="hub-heading">
+        <div>
+          <p className="kicker">{projections.season} · {projections.simulations.toLocaleString('en-US')} simulated seasons</p>
+          <h1>Road to the Super Bowl</h1>
+        </div>
+        <p className="muted">Published {stamp(projections.generated_at)}</p>
       </header>
+      <Suspense fallback={<p role="status">Loading playoff paths…</p>}>
+        <PlayoffExplorer data={projections} games={schedule} />
+      </Suspense>
 
-      <section className="card p-4">
+      <details className="card panel">
+        <summary className="action-link cursor-pointer">Full bracket & round probabilities</summary>
         <ProjectedBracket
+          projectedSeeds={projections.projected_seeds}
           teams={projections.teams}
           seedsPerConference={projections.seeds_per_conference}
           byesPerConference={byes}
         />
-      </section>
 
       {conferences.map((conference) => {
         const teams = [...projections.teams]
           .filter((t) => t.conference === conference)
           .sort((a, b) => b.p_conference_title - a.p_conference_title)
-          .slice(0, 10)
+
         return (
           <section key={conference}>
             <h2 className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-tertiary)]">
@@ -132,13 +135,15 @@ export default function BracketPage() {
         )
       })}
 
+      </details>
+
       {archive?.seasons?.length ? (
         <section>
           <h2 className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-tertiary)]">
             Brackets that were played
           </h2>
           <div className="flex flex-wrap gap-2">
-            {archive.seasons.slice(0, 12).map((season) => (
+            {archive.seasons.filter(s => s.champion).slice(0, 12).map((season) => (
               <Link
                 key={season.season}
                 href={`/seasons/${season.season}`}

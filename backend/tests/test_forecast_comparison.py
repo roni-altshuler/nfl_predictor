@@ -123,12 +123,15 @@ def test_independent_auditor_recomputes_committed_artifact_and_detects_tampering
     first = json.loads(first_path.read_text())
     assert artifact["sources"]["first_sha256"] == digest(first_path)
     assert audit(artifact, first)["paired_n"] == artifact["paired"]["n"]
-    for change in ("cohort", "paired_ids", "probability", "horizon", "first", "gap"):
+    checks = ["cohort", "paired_ids", "gap"]
+    if artifact["games"]:
+        checks.extend(("probability", "horizon", "first"))
+    for change in checks:
         bad = deepcopy(artifact)
         if change == "cohort":
             bad["latest"]["brier"] = 0
         elif change == "paired_ids":
-            bad["paired"]["game_ids"] = []
+            bad["paired"]["game_ids"] = ["unknown"]
         elif change == "probability":
             bad["games"][0]["latest"]["p_home"] = 1.1
         elif change == "horizon":

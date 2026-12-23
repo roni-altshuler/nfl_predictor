@@ -22,3 +22,40 @@ def test_reviews_verify_both_finals_and_reject_incomplete_quarters():
     status["completed"] = False
     assert not normalize(game, summary)
     assert not normalize(game, None)
+
+
+def test_rollover_keeps_bound_evidence_byte_for_byte(tmp_path):
+    from backend.scripts.preserve_season import preserve
+
+    source = tmp_path / "predictions"
+    source.mkdir()
+    for name in ["forecast_log.json", "forecast_comparison.json", "game_reviews.json"]:
+        (source / name).write_bytes(b'{ "season": 2029 }\n')
+    preserve(tmp_path, 2029)
+    assert not (tmp_path / "history").exists()
+    preserve(tmp_path, 2030)
+    preserve(tmp_path, 2030)
+    for file in source.iterdir():
+        assert (tmp_path / "history/2029" / file.name).read_bytes() == file.read_bytes()
+
+
+def test_preseason_stage_and_final_are_explicit():
+    from backend.scripts.build_preseason import parse
+
+    teams = {"2": "BUF", "1": "SF"}
+    status = dict(completed=False, state="pre", name="STATUS_SCHEDULED")
+    sides = [dict(team=dict(id="1"), homeAway="away", score="10"),
+             dict(team=dict(id="2"), homeAway="home", score="7")]
+    game = dict(status=dict(type=status), competitors=sides)
+    event = dict(id="42", season=dict(year=2029, type=1), week=dict(number=2),
+                 date="2029-08-13T00:00:00Z", competitions=[game])
+    assert "home_score" not in parse(event, 2029, teams)
+    status.update(state="in", name="STATUS_IN_PROGRESS")
+    assert not parse(event, 2029, teams)
+    status.update(completed=True, state="post", name="STATUS_FINAL")
+    row = parse(event, 2029, teams)
+    assert row["home_score"] == 7 and row["preseason"] and not row["postseason"]
+    assert not parse(event, 2028, teams)
+    assert not parse(dict(event, season=dict(year=2029, type=2)), 2029, teams)
+    sides[0]["score"] = "-1"
+    assert not parse(event, 2029, teams)

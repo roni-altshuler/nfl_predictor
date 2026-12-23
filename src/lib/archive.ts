@@ -84,6 +84,8 @@ export interface Bracket {
 }
 
 export interface ArchivedGame {
+  preseason?: boolean
+  kickoff?: string
   game_id: string
   date: string
   week: number
@@ -128,6 +130,17 @@ export function getSeasonsIndex(): SeasonsIndex | null {
 
 export function getArchivedSeason(season: number): ArchivedSeason | null {
   return readJson<ArchivedSeason>(`season_${season}.json`)
+}
+
+export interface Preseason {
+  season: number
+  games: ArchivedGame[]
+  scheduled: Pick<ArchivedGame, 'game_id' | 'home' | 'away' | 'kickoff' | 'week'>[]
+}
+
+export function getPreseason(season: number): Preseason | null {
+  const data = readJson<Preseason>(`preseason_${season}.json`)
+  return data?.season === season ? data : null
 }
 
 /** Standings grouped conference → division, in seed-agnostic record order. */

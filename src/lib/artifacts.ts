@@ -48,6 +48,11 @@ export interface TeamProjection {
 }
 
 export interface SeasonProjections {
+  seeds_final?: boolean
+  postseason_games_played?: number
+  projected_seeds?: Record<string, number[]>
+  super_bowl_matchups?: { afc_id: number; nfc_id: number; samples: number; afc_wins: number }[]
+  win_paths?: Record<string, { wins: number; samples: number; playoffs: number }[]>
   simulation_version?: string
   season: number
   simulations: number
@@ -74,6 +79,8 @@ export interface MarginDistributionData {
 }
 
 export interface GameForecast {
+  postseason?: boolean
+  round?: string | null
   game_id: string
   season: number
   week: number

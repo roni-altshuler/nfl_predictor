@@ -10,6 +10,7 @@ import type { GameForecasts } from '@/lib/artifacts'
 import { TeamLogo } from '@/components/primitives/TeamLogo'
 import { kickoff, pct, spread } from '@/lib/format'
 import { useWatchlist } from '@/lib/watchlist'
+import { stage } from '@/lib/results'
 import { publishedWeek, weekDays } from '@/lib/weekBrowser'
 
 const control = 'min-h-[44px] rounded-sm border border-[var(--border-color)] bg-[var(--card-bg)] px-3 font-mono text-xs text-[var(--text-secondary)] hover:border-[var(--border-hover)] disabled:cursor-not-allowed disabled:opacity-40'
@@ -56,6 +57,7 @@ export function WeekBrowser({ forecasts, initialWeek, archiveSeasons, record }: 
     window.history.pushState(null, '', url)
     setSelection(next)
   }
+  const weekLabel = (week: number) => stage(forecastRows.find(g => g.week === week) ?? { week })
   const allResults = recorded.filter(row => row.week === selection.week)
   const visibleResults = allResults.filter(row => (!selection.team || [row.home, row.away].includes(selection.team)) && (!selection.following || [row.home, row.away].some(team => watchlist.includes(team))))
   const all = forecastRows.filter(game => game.week === selection.week && !recorded.some(row => row.gameId === game.game_id))
@@ -79,7 +81,7 @@ export function WeekBrowser({ forecasts, initialWeek, archiveSeasons, record }: 
         <label className="flex min-w-0 flex-col gap-2"><span className="eyebrow">Week</span>
           <select aria-label="Week" className={control} value={selection.week}
             onChange={event => select({ ...selection, week: Number(event.target.value) })}>
-            {[...new Set([...weeks, selection.week])].sort((a, b) => a - b).map(week => <option key={week} value={week}>Week {week}</option>)}
+            {[...new Set([...weeks, selection.week])].sort((a, b) => a - b).map(week => <option key={week} value={week}>{weekLabel(week)}</option>)}
           </select>
         </label>
         <label className="flex min-w-0 flex-col gap-2"><span className="eyebrow">Team</span>
@@ -103,7 +105,7 @@ export function WeekBrowser({ forecasts, initialWeek, archiveSeasons, record }: 
     </div>
 
     <div className="my-5 flex flex-wrap items-baseline justify-between gap-2" aria-live="polite" aria-atomic="true">
-      <h2 className="text-xl">Week {selection.week}</h2>
+      <h2 className="text-xl">{weekLabel(selection.week)}</h2>
       <p className="font-mono text-xs text-[var(--text-secondary)]">{visible.length + visibleResults.length} of {all.length + allResults.length} games · {visibleResults.length} recorded results · forecast times in ET</p>
     </div>
     {record?.availability === 'unavailable' ? <p className="lab-notice mb-4">Recorded result coverage is unavailable. A week without forecast cards does not establish that it had no games.</p> : null}

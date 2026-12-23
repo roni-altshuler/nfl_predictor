@@ -64,13 +64,16 @@ def run(argv=None):
     if len(by_abbr) != 32:
         raise ValueError('32 unique franchises required')
     played = []
+    playoffs = []
     records = {t['team_id']: [0, 0, 0] for t in teams}
     for g in archive['games']:
-        if g['postseason']:
-            continue
         h, a = by_abbr[g['home']]['team_id'], by_abbr[g['away']]['team_id']
         hs, aw = g['home_score'], g['away_score']
-        played.append(dict(home_team_id=h, away_team_id=a, home_score=hs, away_score=aw))
+        game = dict(home_team_id=h, away_team_id=a, home_score=hs, away_score=aw)
+        if g['postseason']:
+            playoffs.append(game)
+            continue
+        played.append(game)
         records[h][2 if hs == aw else 0 if hs > aw else 1] += 1
         records[a][2 if hs == aw else 0 if aw > hs else 1] += 1
     if len(played) != projection['games_played']:
@@ -78,10 +81,14 @@ def run(argv=None):
     for t in projection['teams']:
         if records[t['team_id']] != [t['current_wins'], t['current_losses'], t['current_ties']]:
             raise ValueError('archive team record differs from the forecast snapshot')
-    fixtures = [Fixture(g['home_team_id'], g['away_team_id'], g['p_home'], g['p_tie'], g['neutral_site'], g['game_id']) for g in forecast['games']]
+    remaining = [Fixture(g['home_team_id'], g['away_team_id'], g['p_home'], g['p_tie'], g['neutral_site'], g['game_id']) for g in forecast['games']]
+    fixtures = [f for f,g in zip(remaining, forecast['games']) if not g.get('postseason')]
+    post = [f for f,g in zip(remaining, forecast['games']) if g.get('postseason')]
     if len(fixtures) != projection['games_remaining']:
         raise ValueError('remaining schedule differs from the published projection')
     result = SeasonSimulator(simulations=args.sims).run(forecast['season'], teams, played, fixtures,
+        final_seeds=projection['projected_seeds'] if projection.get('seeds_final') else None,
+        playoff_results=playoffs, playoff_fixtures=post,
         generated_at=forecast['generated_at'], scenario_game_ids=scenario_ids(forecast))
     out = args.output or root / 'playoff_scenarios.json'
     out.parent.mkdir(parents=True, exist_ok=True)

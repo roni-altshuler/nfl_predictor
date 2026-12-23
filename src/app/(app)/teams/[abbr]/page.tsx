@@ -100,6 +100,10 @@ export default async function TeamPage({
           </div>
           <FollowButton abbr={team.abbreviation} />
         </div>
+        <div className="flex flex-wrap gap-x-6">
+          <Link href={`/bracket?team=${team.abbreviation}#journey`} className="action-link">Playoff path →</Link>
+          {forecasts && <Link href={`/results/${forecasts.season}?team=${team.abbreviation}`} className="action-link">Game reviews →</Link>}
+        </div>
       </header>
 
       <TeamPublishedMatchup game={fixtures[0]} teamAbbreviation={team.abbreviation} publishedAt={forecasts?.generated_at} resultsThrough={forecasts?.trained_through} />

@@ -37,6 +37,7 @@ Two things here are easy to get wrong and expensive to get wrong
 from __future__ import annotations
 
 import argparse
+import asyncio
 import json
 import logging
 import sys
@@ -52,7 +53,7 @@ from backend.services.data.warehouse import (
     Warehouse,
     get_warehouse,
 )
-from backend.services.espn.client import current_season, regular_season_weeks
+from backend.services.espn.client import ESPNClient, current_season, regular_season_weeks
 from backend.services.playoffs.bracket import seeds_per_conference
 from backend.services.prediction.feature_builder import (
     FEATURE_NAMES,
@@ -81,6 +82,32 @@ def _write(path: Path, payload: Any) -> None:
     tmp.write_text(json.dumps(payload, indent=2))
     tmp.replace(path)
     logger.info("wrote %s", path.name)
+
+
+async def postseason_seeds(season, franchises):
+    """Use the league standings once the regular schedule is settled."""
+    client = ESPNClient()
+    try:
+        standings = await client.get_standings(season=season, level=3)
+    finally:
+        await client.close()
+    ranks = {}
+    for conference in (standings or {}).get("children", []):
+        for division in conference["children"]:
+            for entry in division["standings"]["entries"]:
+                for stat in entry["stats"]:
+                    if stat["name"] == "playoffSeed":
+                        ranks[str(entry["team"]["id"])] = int(stat["value"])
+    fields = {}
+    for team in franchises:
+        rank = ranks.get(str(team["espn_id"]))
+        if rank is None or rank < 1:
+            raise ValueError("missing postseason standings")
+        fields.setdefault(team["conference"], {})[rank] = int(team["team_id"])
+    if len(fields) != 2 or any(set(r) != set(range(1, 17)) for r in fields.values()):
+        raise ValueError("incomplete playoff standings")
+    return {conf: [order[i] for i in range(1, seeds_per_conference(season)+1)]
+            for conf, order in fields.items()}
 
 
 def run(argv: Optional[Sequence[str]] = None) -> int:
@@ -133,12 +160,15 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
         )
 
     # ---- 3. price every remaining fixture, through the SERVING path
-    fixtures = list(warehouse.iter_scheduled(seasons=(season,)))
+    fixtures = list(warehouse.iter_scheduled(
+        seasons=(season,), season_types=(SEASON_TYPE_REGULAR, SEASON_TYPE_POSTSEASON)
+    ))
     logger.info("pricing %d remaining fixtures", len(fixtures))
 
     served_vectors: List[np.ndarray] = []
     forecasts: List[Dict[str, Any]] = []
     sim_fixtures: List[Fixture] = []
+    playoff_fixtures: List[Fixture] = []
 
     team_rows = {int(t["team_id"]): t for t in franchises}
 
@@ -160,6 +190,10 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
         served_vectors.append(vector)
         forecast = model.predict(vector[None, :])[0]
 
+        postseason = int(row["season_type"]) == SEASON_TYPE_POSTSEASON
+        if postseason:
+            forecast.require_winner()
+
         # The spread surface is published at the KEY NUMBERS plus the
         # market's own line. Football's margin lattice makes -3 and -7
         # qualitatively different from -4 and -8, so a page that shows only
@@ -172,6 +206,9 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
 
         forecasts.append({
             "game_id": row["game_id"],
+            "competition_id": row["competition_id"],
+            "postseason": postseason,
+            "round": row["postseason_round"],
             "season": season,
             "week": int(row["week"]),
             "date_utc": row["date_utc"],
@@ -194,7 +231,7 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
                 "provider": row["odds_provider"],
             },
         })
-        sim_fixtures.append(Fixture(
+        (playoff_fixtures if postseason else sim_fixtures).append(Fixture(
             home_team_id=home_id,
             away_team_id=away_id,
             p_home=forecast.p_home,
@@ -237,10 +274,15 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
         for t in franchises
     ]
 
+    playoffs = list(warehouse.iter_games(seasons=(season,), season_types=(SEASON_TYPE_POSTSEASON,)))
+    final_seeds = asyncio.run(postseason_seeds(season, franchises)) if played and not sim_fixtures else None
     simulator = SeasonSimulator(simulations=args.sims)
     result = simulator.run(
         season, teams_payload, played,
-        [f for f in sim_fixtures],
+        sim_fixtures,
+        final_seeds=final_seeds,
+        playoff_results=playoffs,
+        playoff_fixtures=playoff_fixtures,
         generated_at=generated_at,
         scenario_game_ids=scenario_ids({"games": forecasts, "generated_at": generated_at}),
     )
@@ -265,6 +307,8 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
 
     _write(OUT_DIR / "season_projections.json", {
         **result.as_dict(),
+        "seeds_final": final_seeds is not None,
+        "postseason_games_played": len(playoffs),
         "simulation_version": SIMULATION_VERSION,
         "model_version": MODEL_VERSION,
         "seeds_per_conference": seeds_per_conference(season),
@@ -330,7 +374,7 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
             "fixture_uid": f["game_id"],
             "generated_at": generated_at,
             "model_version": MODEL_VERSION,
-            "competition_id": "nfl",
+            "competition_id": f["competition_id"],
             "season": season,
             "week": f["week"],
             "kickoff_utc": f["date_utc"],

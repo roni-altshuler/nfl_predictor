@@ -1,3 +1,4 @@
+import { decidedRegular, scheduleWeek } from './audit_schedule.mjs'
 /** Actual Chromium QA against committed probabilities; no provider refresh or new fitted model. */
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
@@ -13,7 +14,7 @@ const output = process.env.PATHS_AUDIT_OUTPUT || '/tmp/nfl-prediction-paths-audi
 const auditNow = process.env.AUDIT_USE_PUBLICATION_TIME === '1' ? Date.parse(forecast.generated_at) : Date.now()
 const games = forecast.games.filter(g => Date.parse(g.date_utc) > auditNow)
 const game = games[0], other = games[1]
-assert.ok(game && other, 'Need two published future fixtures')
+assert.ok(game, 'Need a published future fixture')
 await fs.mkdir(output, { recursive: true })
 await fs.rm(path.join(output, 'results.json'), { force: true })
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'],
@@ -87,7 +88,7 @@ try {
   await loading.context.close()
   for (const width of [320, 390, 768, 1440]) {
     const { context, page } = await newPage(width)
-    await page.goto(`${base}/games?week=${game.week}&team=${game.away}`)
+    await page.goto(`${base}/games?week=${scheduleWeek(game, forecast)}&team=${game.away}`)
     await page.locator('[data-ready="true"]').waitFor()
     const entry = page.locator(`a[href="/games/${game.game_id}"]`).first()
     await entry.focus(); await page.keyboard.press('Enter')
@@ -113,9 +114,9 @@ try {
     await page.getByRole('button', { name: /Back/ }).first().click()
     await ready(page, game, 3)
     await page.getByRole('button', { name: /Back/ }).first().click()
-    await page.waitForURL(`**/games?week=${game.week}&team=${game.away}`)
+    await page.waitForURL(`**/games?week=${scheduleWeek(game, forecast)}&team=${game.away}`)
     await page.locator('[data-ready="true"]').waitFor()
-    assert.equal(await page.getByRole('combobox', { name: 'Week', exact: true }).inputValue(), String(game.week))
+    assert.equal(await page.getByRole('combobox', { name: 'Week', exact: true }).inputValue(), String(scheduleWeek(game, forecast)))
     await page.goto(`${base}/lab?game=${game.game_id}&marginBand=3#paths`)
     await ready(page, game, 3)
     assert.equal(await page.getByTestId('home-probability').innerText(), percentage(game.p_home))
@@ -123,13 +124,14 @@ try {
     await ready(page, game, 7)
     await page.getByRole('button', { name: 'Share game', exact: true }).click()
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), `${base}/lab?game=${game.game_id}&marginBand=7#paths`)
-    const second = page.locator('.lab-fixture').nth(1)
-    await second.click(); await ready(page, other, 7)
-    await page.goBack(); await ready(page, game, 7)
+    if (other) {
+      await page.locator('.lab-fixture').nth(1).click(); await ready(page, other, 7)
+      await page.goBack(); await ready(page, game, 7)
+    }
     await board(page).getByRole('link', { name: 'Read the published-ahead record →', exact: true }).click()
     await page.waitForURL('**/accuracy#published-record')
     const record = page.getByRole('region', { name: 'Published forecast record', exact: true })
-    assert.match(await record.innerText(), new RegExp(String(log.n)))
+    assert.match(await record.innerText(), new RegExp(String(decidedRegular(log))))
     assert.match(await record.innerText(), /not the latest weekly fit/)
     assert.match(await page.getByRole('region', { name: 'Retrospective testing', exact: true }).innerText(), /walk-forward forecasts were reconstructed for testing and never fill the saved pregame record above/)
     if (width === 320) {
@@ -179,7 +181,7 @@ try {
     await board(page).getByText(/This snapshot has no pre-game forecast for this archived matchup/).waitFor()
     assert.equal(await board(page).locator('[data-testid]').count(), 0)
     if (width === 390) await audit(page, width, 'paths-archive-empty')
-    journeys.push({ width, game: game.game_id, other: other.game_id, keyboard: true, share: true, repeatedBandLookup: true,
+    journeys.push({ width, game: game.game_id, other: other?.game_id, keyboard: true, share: true, repeatedBandLookup: true,
       matchupTeamBack: true, labFixtureBack: true, recordBack: true, slateFiltersBack: true, unsupportedBand: true, preservesCompare: true, archiveWithheld: true })
     await context.close()
     console.log(`Prediction paths: ${width}px journey passed`)

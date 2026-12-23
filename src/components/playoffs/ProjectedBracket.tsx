@@ -44,10 +44,12 @@ interface Slot {
 }
 
 export function ProjectedBracket({
+  projectedSeeds,
   teams,
   seedsPerConference,
   byesPerConference,
 }: {
+  projectedSeeds?: Record<string, number[]>
   teams: TeamProjection[]
   seedsPerConference: number
   byesPerConference: number
@@ -59,7 +61,10 @@ export function ProjectedBracket({
   for (const conference of conferences) {
     seededBy.set(
       conference,
-      modalSeeding(
+      projectedSeeds?.[conference]?.map((id, index) => {
+        const team = teams.find(t => t.team_id === id) ?? null
+        return { team, seed: index + 1, probability: team?.seed_distribution[index + 1] ?? 0 }
+      }) ?? modalSeeding(
         teams.filter((t) => t.conference === conference),
         seedsPerConference,
       ),

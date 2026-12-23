@@ -31,39 +31,27 @@ import { kickoff, moneyline, pct, signed, spread } from '@/lib/format'
 // game page's headline, where there is room to say which link is which.
 function Side({
   abbr,
+  name,
   probability,
   score,
   favoured,
 }: {
   abbr: string
+  name: string
   probability: number
   score: number
   favoured: boolean
 }) {
   return (
     <div className="flex items-center gap-3">
-      <TeamLogo abbreviation={abbr} size={28} />
+      <TeamLogo abbreviation={abbr} size={36} />
       <div className="min-w-0 flex-1">
-        <div
-          className={
-            favoured
-              ? 'font-mono text-sm font-semibold text-[var(--text-primary)]'
-              : 'font-mono text-sm text-[var(--text-secondary)]'
-          }
-        >
-          {abbr}
-        </div>
-        <div className="font-mono text-[11px] text-[var(--text-tertiary)]">
-          {score.toFixed(1)} pts
+        <div className="side-name">{name.split(' ').at(-1)}</div>
+        <div className="text-xs text-[var(--text-tertiary)]">
+          {abbr} · {score.toFixed(1)} proj. pts
         </div>
       </div>
-      <div
-        className={
-          favoured
-            ? 'font-mono text-sm font-semibold text-[var(--accent-primary)]'
-            : 'font-mono text-sm text-[var(--text-secondary)]'
-        }
-      >
+      <div className={`side-chance${favoured ? ' favored' : ''}`}>
         {pct(probability)}
       </div>
     </div>
@@ -79,14 +67,14 @@ export function GameCard({ game, riseIndex }: { game: GameForecast; riseIndex?: 
   return (
     <Link
       href={`/games/${game.game_id}`}
-      className={`group block rounded-[var(--radius)] border border-[var(--border-color)] bg-[var(--card-bg)] p-4 transition-colors hover:border-[var(--border-hover)] hover:bg-[var(--card-hover)] focus-visible:border-[var(--border-hover)]${
+      className={`slate-matchup group block rounded-[var(--radius)] border border-[var(--border-color)] bg-[var(--card-bg)] p-4 transition-colors hover:border-[var(--border-hover)] hover:bg-[var(--card-hover)] focus-visible:border-[var(--border-hover)]${
         riseIndex !== undefined ? ' rise' : ''
       }`}
       style={riseIndex !== undefined ? ({ '--rise-i': riseIndex } as React.CSSProperties) : undefined}
       aria-label={`${game.away} at ${game.home}, week ${game.week} — full forecast`}
     >
       <header className="mb-3 flex items-baseline justify-between gap-2">
-        <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-tertiary)]">
+        <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-tertiary)]">
           {kickoff(game.date_utc)}
         </span>
         <span className="flex items-baseline gap-2">
@@ -106,12 +94,14 @@ export function GameCard({ game, riseIndex }: { game: GameForecast; riseIndex?: 
 
       <div className="space-y-2.5">
         <Side
+          name={game.away_name}
           abbr={game.away}
           probability={game.p_away}
           score={game.exp_away_score}
           favoured={!homeFavoured}
         />
         <Side
+          name={game.home_name}
           abbr={game.home}
           probability={game.p_home}
           score={game.exp_home_score}
@@ -140,7 +130,7 @@ export function GameCard({ game, riseIndex }: { game: GameForecast; riseIndex?: 
       <footer className="mt-3 border-t border-[var(--border-color)] pt-3">
         <dl className="grid grid-cols-3 gap-2 font-mono text-[11px]">
           <div>
-            <dt className="text-[var(--text-tertiary)]">model</dt>
+            <dt className="text-[var(--text-tertiary)]">home margin</dt>
             <dd className="text-[var(--text-secondary)]">
               {game.home} {signed(game.exp_margin)}
             </dd>
@@ -152,7 +142,7 @@ export function GameCard({ game, riseIndex }: { game: GameForecast; riseIndex?: 
             </dd>
           </div>
           <div>
-            <dt className="text-[var(--text-tertiary)]">market</dt>
+            <dt className="text-[var(--text-tertiary)]">home line</dt>
             <dd
               className={
                 hasLine

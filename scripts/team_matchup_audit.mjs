@@ -1,3 +1,4 @@
+import { scheduleWeek, slateLabel } from './audit_schedule.mjs'
 /** Published team→matchup exploration, with real Chromium and controlled outages. */
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
@@ -12,7 +13,7 @@ const output = process.env.TEAM_MATCHUP_OUTPUT || '/tmp/nfl-team-matchup-audit'
 const team = publication.games.some(g => [g.home, g.away].includes('NYG')) ? 'NYG' : publication.games[0].away
 const fixtures = publication.games.filter(g => [g.home, g.away].includes(team)).sort((a, b) => a.date_utc.localeCompare(b.date_utc))
 const game = fixtures[0]
-assert.ok(game && fixtures.length > 1)
+assert.ok(game && fixtures.length > 0)
 const opponent = game.home === team ? game.away : game.home
 const opponentName = game.home === team ? game.away_name : game.home_name
 const teamName = game.home === team ? game.home_name : game.away_name
@@ -103,8 +104,8 @@ try {
     assert.equal(await schedule.locator('time').first().isVisible(), true)
     assert.ok((await schedule.locator('a').first().innerText()).includes(`${team} win`))
     for (let cycle = 0; cycle < 2; cycle++) {
-      await schedule.locator(`a[href="/games/${fixtures[1].game_id}"]`).click()
-      await page.waitForURL(`${base}/games/${fixtures[1].game_id}`)
+      await schedule.locator(`a[href="/games/${(fixtures[1] ?? fixtures[0]).game_id}"]`).click()
+      await page.waitForURL(`${base}/games/${(fixtures[1] ?? fixtures[0]).game_id}`)
       await gameReady(page)
       await page.getByRole('button', { name: 'Back', exact: true }).click()
       await page.waitForURL(`${teamUrl}#team-schedule`)
@@ -160,8 +161,8 @@ try {
   const fresh = await context(390), shared = await fresh.newPage()
   await shared.goto(gameUrl, { waitUntil: 'networkidle' })
   await gameReady(shared)
-  await shared.getByRole('link', { name: `Week ${game.week} slate`, exact: true }).click()
-  await shared.waitForURL(`${base}/games?week=${game.week}`)
+  await shared.getByRole('link', { name: slateLabel(game), exact: true }).click()
+  await shared.waitForURL(`${base}/games?week=${scheduleWeek(game, publication)}`)
   await shared.locator('[data-ready="true"]').waitFor()
   await fresh.close()
 

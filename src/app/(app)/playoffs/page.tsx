@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { TeamLabel } from '@/components/primitives/TeamLogo'
 import { getSeasonProjections } from '@/lib/artifacts'
 import { longshot, record } from '@/lib/format'
@@ -41,6 +42,7 @@ export default function PlayoffsPage() {
         <h1 className="mt-2 text-3xl font-semibold uppercase tracking-[0.1em]">
           Playoff picture
         </h1>
+        <Link href="/bracket" className="action-link">Explore playoff paths & Super Bowl matchups →</Link>
       </header>
 
       {conferences.map((conference) => {

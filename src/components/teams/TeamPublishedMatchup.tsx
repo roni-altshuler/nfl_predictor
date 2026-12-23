@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { stage } from '@/lib/results'
 
 import { TeamLogo } from '@/components/primitives/TeamLogo'
 import type { GameForecast } from '@/lib/artifacts'
@@ -15,7 +16,7 @@ export function TeamPublishedMatchup({ game, teamAbbreviation, publishedAt, resu
     <section id="featured-matchup" aria-labelledby="featured-matchup-title" className="card scroll-mt-20 p-4 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h2 id="featured-matchup-title" className="text-lg">Published matchup</h2>
-        {game ? <span className="eyebrow">Week {game.week} · {game.season}</span> : null}
+        {game ? <span className="eyebrow">{stage(game)} · {game.season}</span> : null}
       </div>
 
       {game ? (

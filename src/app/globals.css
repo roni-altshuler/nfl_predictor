@@ -15,7 +15,8 @@
    intentionally empty so the hardcoded class stays harmless.
    ──────────────────────────────────────────────────────────── */
 :root {
-  --font-sans: Arial, Helvetica, sans-serif;
+  --font-sans: "DM Sans Variable", Arial, Helvetica, sans-serif;
+  --font-display: "Barlow Condensed";
   --font-mono-numeric: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   /* Blackboard slate: near-black with the green cast of an actual board. */
   --background: #0b120e;
@@ -181,7 +182,7 @@ body {
    letterspaced. It is what makes the restraint elsewhere read as deliberate
    rather than unfinished. Note the POSITIVE tracking. */
 h1, h2, h3 {
-  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-family: var(--font-sans), sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-weight: 600;
@@ -193,7 +194,7 @@ h1, h2, h3 {
 }
 
 h4, h5, h6 {
-  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-family: var(--font-sans), sans-serif;
   letter-spacing: 0.02em;
   color: var(--text-primary);
 }
@@ -229,7 +230,7 @@ nav, button, .caption, th, [role='tab'] {
 .card {
   background: var(--card-bg);
   border: 1px solid var(--border-color);
-  border-radius: 4px;
+  border-radius: var(--radius);
   transition: border-color 0.18s;
 }
 .card:hover { border-color: var(--border-hover); }

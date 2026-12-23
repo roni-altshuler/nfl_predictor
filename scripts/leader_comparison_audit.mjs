@@ -1,3 +1,4 @@
+import { archivedEvent } from './audit_schedule.mjs'
 /** Real Chromium UI journey. Controlled mode reuses recorded facts and explicit synthetic absence states. */
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
@@ -9,7 +10,7 @@ const axePath = require.resolve('axe-core/axe.min.js')
 const forecast = JSON.parse(await fs.readFile('backend/data/predictions/game_forecasts.json', 'utf8'))
 const contextData = JSON.parse(await fs.readFile('backend/data/predictions/game_context.json', 'utf8'))
 const fixture = JSON.parse(await fs.readFile('scripts/fixtures/espn-player-summary.json', 'utf8'))
-const captured = forecast.games.find(g => g.game_id === fixture.header.id) ?? Object.values(contextData.meetings).flat().find(g => g.game_id === fixture.header.id)
+const captured = forecast.games.find(g => g.game_id === fixture.header.id) ?? Object.values(contextData.meetings).flat().find(g => g.game_id === fixture.header.id) ?? archivedEvent(fixture.header.id)
 const controlled = process.env.PLAYER_AUDIT_EXPECT_FIXTURE === '1'
 const base = process.env.BASE_URL || 'http://127.0.0.1:3012'
 const output = process.env.COMPARISON_AUDIT_OUTPUT || '/tmp/nfl-leader-comparison-audit'
@@ -100,7 +101,7 @@ try {
       await page.keyboard.press('Enter')
       assert.equal(await page.evaluate(() => document.activeElement.id), 'comparison')
       await page.keyboard.press('Tab')
-    } else await page.goto(`${base}/games/${forecast.games[0].game_id}#comparison`)
+    } else await page.goto(`${base}/games/${(forecast.games[0] ?? captured).game_id}#comparison`)
     const board = page.getByRole('region', { name: 'Game leader comparison', exact: true })
     await board.waitFor()
     await board.locator('[data-comparison-ready="true"]').or(board.getByRole('heading', { name: /^(Game leaders unavailable|No leader lines supplied)$/ })).waitFor()

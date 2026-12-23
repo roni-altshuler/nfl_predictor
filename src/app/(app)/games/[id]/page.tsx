@@ -15,12 +15,14 @@ import { getGameForecasts, type GameForecast, type GameForecasts } from '@/lib/a
 import { getGameDetail, type GameDetail } from '@/lib/espn'
 import {
   getGameContext,
+  findPlayedGame,
   meetingsBetween,
   recordLine,
   seriesSplit,
   type FormGame,
   type Meeting,
 } from '@/lib/history'
+import { stage } from '@/lib/results'
 import { forecastStamp, kickoff, moneyline, pct, signed, spread } from '@/lib/format'
 
 // The 272 scheduled fixtures are prerendered. A played game resolves from
@@ -51,22 +53,11 @@ export async function generateMetadata({
   const forecasts = getGameForecasts()
   const upcoming = forecasts?.games.find((g) => g.game_id === id)
   if (upcoming && forecasts) {
-    return { title: `${upcoming.away} at ${upcoming.home} · Week ${upcoming.week}` }
+    return { title: `${upcoming.away} at ${upcoming.home} · ${stage(upcoming)}` }
   }
   const played = findPlayedGame(id)
   if (played) return { title: `${played.away} at ${played.home} · ${played.season}` }
   return { title: 'Game' }
-}
-
-/** Resolve a played game from the published meeting index. */
-function findPlayedGame(id: string): Meeting | null {
-  const context = getGameContext()
-  if (!context) return null
-  for (const meetings of Object.values(context.meetings)) {
-    const hit = meetings.find((m) => m.game_id === id)
-    if (hit) return hit
-  }
-  return null
 }
 
 export default async function GamePage({
@@ -329,7 +320,7 @@ function PlayedGame({
           label={`${game.season} season`}
         />
         <p className="eyebrow mt-3">
-          {game.season} · {game.postseason ? (game.round ?? 'postseason') : `Week ${game.week}`}
+          {game.season} · {stage(game)}
           {game.neutral ? ' · neutral site' : ''}
         </p>
         <h1 className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-2xl">
@@ -347,17 +338,20 @@ function PlayedGame({
           {game.date}
           {tie ? ' · finished level' : ''}
         </p>
+        <Link className="action-link" href={`/results/${game.season}?game=${game.game_id}`}>Review the final score and model outlook →</Link>
         <div className="mt-4"><GameSectionNav sections={['paths', 'comparison', 'players', 'context']} /></div>
       </header>
 
       {tie ? (
         <p className="card px-4 py-3 text-[11px] leading-relaxed text-[var(--accent-warn)]">
-          Ended in a tie — one of fifteen in 6,223 regular-season games. Rare,
-          but real, and priced.
+          The final score was tied.
         </p>
       ) : null}
 
-      {detail.linescores.length ? (
+      {detail.completed && detail.linescores.length === 2 && detail.linescores.every(line =>
+        line.periods.length >= 4 && line.periods.length === detail.linescores[0].periods.length &&
+        line.periods.every(value => Number.isInteger(value) && value >= 0) &&
+        line.periods.reduce((sum, value) => sum + value, 0) === line.total) ? (
         <section className="card p-4" aria-label="Scoring by quarter">
           <h2 className="eyebrow mb-3">By quarter</h2>
           <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Quarter scores table">
@@ -367,7 +361,7 @@ function PlayedGame({
                   <th scope="col">Team</th>
                   {detail.linescores[0].periods.map((_, index) => (
                     <th key={index} scope="col" className="numeric text-right">
-                      {index < 4 ? index + 1 : 'OT'}
+                      {index < 4 ? index + 1 : index === 4 ? 'OT' : (index - 3) + 'OT'}
                     </th>
                   ))}
                   <th scope="col" className="numeric text-right">T</th>
@@ -442,10 +436,7 @@ function PlayedGame({
         away={game.away}
       /></div>
 
-      <p className="text-[10px] leading-relaxed text-[var(--text-tertiary)]">
-        No forecast shown — the model was fitted on a corpus that includes
-        this game, and a reconstruction is not a call made in advance.
-      </p>
+
     </div>
   )
 }
@@ -459,10 +450,10 @@ function GameHeader({ game, forecasts }: { game: GameForecast; forecasts: GameFo
 
   return (
     <header>
-      <BackButton fallback={`/games?week=${game.week}`} label={`Week ${game.week} slate`} />
+      <BackButton fallback={`/games?week=${game.postseason ? forecasts.weeks_in_season + game.week : game.week}`} label={`${stage(game)} slate`} />
       <div className="card mt-3 p-4 sm:p-6">
       <p className="eyebrow mt-3">
-        Week {game.week} · {game.season}
+        {stage(game)} · {game.season}
         {game.neutral_site ? ' · neutral site' : ''}
       </p>
       <h1 className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 text-2xl">

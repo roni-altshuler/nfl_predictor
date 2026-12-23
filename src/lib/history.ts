@@ -6,12 +6,14 @@
  * absent.
  */
 
+import { getArchivedSeason, getPreseason, getSeasonsIndex } from './archive'
 import fs from 'node:fs'
 import path from 'node:path'
 
 const PREDICTIONS_DIR = path.join(process.cwd(), 'backend', 'data', 'predictions')
 
 export interface Meeting {
+  preseason?: boolean
   game_id: string
   date: string
   season: number
@@ -251,4 +253,22 @@ export function seriesSplit(
     else losses += 1
   }
   return { wins, losses, ties }
+}
+
+// Recent meetings are capped per pairing. Resolve earlier meetings through
+// the complete archive as well, including links from historical brackets.
+let playedIndex: Map<string, Meeting> | undefined
+export function findPlayedGame(id: string): Meeting | null {
+  if (!playedIndex) {
+    playedIndex = new Map()
+    for (const { season } of getSeasonsIndex()?.seasons ?? []) {
+      for (const game of [...(getArchivedSeason(season)?.games ?? []), ...(getPreseason(season)?.games ?? [])]) {
+        playedIndex.set(game.game_id, { ...game, season })
+      }
+    }
+    for (const game of Object.values(getGameContext()?.meetings ?? {}).flat()) {
+      if (!playedIndex.has(game.game_id)) playedIndex.set(game.game_id, game)
+    }
+  }
+  return playedIndex.get(id) ?? null
 }

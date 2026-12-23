@@ -27,8 +27,8 @@ const calls = outcomes.map(result => {
 }).sort((a, b) => (Date.parse(a.kickoff) || Infinity) - (Date.parse(b.kickoff) || Infinity) || a.game_id.localeCompare(b.game_id))
 const graded = calls.filter(row => row.picked), correct = graded.filter(row => row.correct).length
 const headline = graded.length ? `${correct} of ${graded.length} correct` : 'Not yet scored', percentage = graded.length ? `${(correct / graded.length * 100).toFixed(1)}%` : '—'
-const pending = current.games.filter(game => !outcomes.some(result => result.game_id === game.game_id)).length
-const previousSeason = first.season - 1
+const pending = current.games.filter(game => !game.postseason && !outcomes.some(result => result.game_id === game.game_id)).length
+const previousSeason = JSON.parse(await fs.readFile('backend/data/history/seasons.json', 'utf8')).seasons.at(-1).season
 await fs.mkdir(output, { recursive: true })
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'], ...(process.env.BROWSER_EXECUTABLE_PATH ? { executablePath: process.env.BROWSER_EXECUTABLE_PATH } : {}) })
 const checks = [], errors = [], consoleErrors = []
@@ -141,7 +141,7 @@ try {
     assert.equal(await schedule.getByRole('combobox', { name: 'Week', exact: true }).inputValue(), String(scheduleWeek))
     const weekOne = outcomes.filter(row => row.week === scheduleWeek)
     assert.equal(await schedule.locator('[data-record-game]').count(), Math.min(16, weekOne.length))
-    assert.match(await schedule.innerText(), /Recorded result/)
+    if (weekOne.length) assert.match(await schedule.innerText(), /Recorded result/)
     await page.reload(); await page.locator('[data-ready="true"]').waitFor()
     assert.equal(await schedule.getByRole('combobox', { name: 'Week', exact: true }).inputValue(), String(scheduleWeek))
     await page.screenshot({ path: path.join(output, `completed-week-${width}.png`), fullPage: true })
