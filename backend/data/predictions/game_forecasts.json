@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "generated_at": "2026-12-23T17:47:27+00:00",
+  "generated_at": "2026-12-24T17:35:59+00:00",
   "model_version": "nfl-margin-lattice-1",
   "trained_through": "2026-12-22T01:15:00+00:00",
   "training_games": 6189,
@@ -158,6 +158,12 @@
           "away_cover": 0.38783
         },
         {
+          "line": 6.5,
+          "home_cover": 0.61217,
+          "push": 0.0,
+          "away_cover": 0.38783
+        },
+        {
           "line": 7.0,
           "home_cover": 0.61217,
           "push": 0.05198,
@@ -177,11 +183,11 @@
         }
       ],
       "market": {
-        "ml_home": 293.0,
-        "ml_away": -367.0,
-        "spread_home": 7.0,
-        "total_points": 36.5,
-        "provider": "Draft Kings"
+        "ml_home": 245.0,
+        "ml_away": -301.0,
+        "spread_home": 6.5,
+        "total_points": 35.5,
+        "provider": "DraftKings"
       }
     },
     {
@@ -360,11 +366,11 @@
         }
       ],
       "market": {
-        "ml_home": -175.0,
-        "ml_away": 147.0,
+        "ml_home": -172.0,
+        "ml_away": 145.0,
         "spread_home": -3.5,
         "total_points": 48.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
@@ -537,11 +543,11 @@
         }
       ],
       "market": {
-        "ml_home": 147.0,
-        "ml_away": -175.0,
+        "ml_home": 148.0,
+        "ml_away": -177.0,
         "spread_home": 3.0,
         "total_points": 52.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
@@ -720,11 +726,11 @@
         }
       ],
       "market": {
-        "ml_home": -191.0,
-        "ml_away": 160.0,
+        "ml_home": -208.0,
+        "ml_away": 174.0,
         "spread_home": -3.5,
-        "total_points": 40.5,
-        "provider": "Draft Kings"
+        "total_points": 38.5,
+        "provider": "DraftKings"
       }
     },
     {
@@ -884,6 +890,12 @@
           "away_cover": 0.3468
         },
         {
+          "line": 7.5,
+          "home_cover": 0.6532,
+          "push": 0.0,
+          "away_cover": 0.3468
+        },
+        {
           "line": 10.0,
           "home_cover": 0.68605,
           "push": 0.03114,
@@ -897,11 +909,11 @@
         }
       ],
       "market": {
-        "ml_home": 263.0,
-        "ml_away": -325.0,
-        "spread_home": 7.0,
+        "ml_home": 302.0,
+        "ml_away": -379.0,
+        "spread_home": 7.5,
         "total_points": 53.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
@@ -1074,11 +1086,11 @@
         }
       ],
       "market": {
-        "ml_home": -314.0,
-        "ml_away": 255.0,
+        "ml_home": -328.0,
+        "ml_away": 265.0,
         "spread_home": -7.0,
         "total_points": 42.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
@@ -1251,11 +1263,11 @@
         }
       ],
       "market": {
-        "ml_home": 126.0,
-        "ml_away": -149.0,
+        "ml_home": 128.0,
+        "ml_away": -151.0,
         "spread_home": 3.0,
         "total_points": 42.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
@@ -1428,11 +1440,11 @@
         }
       ],
       "market": {
-        "ml_home": 128.0,
-        "ml_away": -151.0,
+        "ml_home": 129.0,
+        "ml_away": -153.0,
         "spread_home": 3.0,
         "total_points": 42.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
@@ -1544,6 +1556,12 @@
           "away_cover": 0.53613
         },
         {
+          "line": -6.5,
+          "home_cover": 0.46387,
+          "push": 0.0,
+          "away_cover": 0.53613
+        },
+        {
           "line": -6.0,
           "home_cover": 0.46387,
           "push": 0.0375,
@@ -1605,11 +1623,11 @@
         }
       ],
       "market": {
-        "ml_home": -273.0,
-        "ml_away": 224.0,
-        "spread_home": -6.0,
+        "ml_home": -276.0,
+        "ml_away": 227.0,
+        "spread_home": -6.5,
         "total_points": 44.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
@@ -1782,11 +1800,11 @@
         }
       ],
       "market": {
-        "ml_home": -151.0,
-        "ml_away": 128.0,
+        "ml_home": -149.0,
+        "ml_away": 126.0,
         "spread_home": -3.0,
-        "total_points": 40.5,
-        "provider": "Draft Kings"
+        "total_points": 41.5,
+        "provider": "DraftKings"
       }
     },
     {
@@ -1965,11 +1983,11 @@
         }
       ],
       "market": {
-        "ml_home": 167.0,
-        "ml_away": -199.0,
+        "ml_home": 175.0,
+        "ml_away": -210.0,
         "spread_home": 4.5,
-        "total_points": 41.5,
-        "provider": "Draft Kings"
+        "total_points": 42.5,
+        "provider": "DraftKings"
       }
     },
     {
@@ -2099,12 +2117,6 @@
           "away_cover": 0.65297
         },
         {
-          "line": -1.5,
-          "home_cover": 0.36868,
-          "push": 0.0,
-          "away_cover": 0.63132
-        },
-        {
           "line": 0.0,
           "home_cover": 0.39026,
           "push": 0.0039,
@@ -2148,11 +2160,11 @@
         }
       ],
       "market": {
-        "ml_home": -126.0,
-        "ml_away": 107.0,
-        "spread_home": -1.5,
-        "total_points": 40.5,
-        "provider": "Draft Kings"
+        "ml_home": -148.0,
+        "ml_away": 125.0,
+        "spread_home": -3.0,
+        "total_points": 41.5,
+        "provider": "DraftKings"
       }
     },
     {
@@ -2325,11 +2337,11 @@
         }
       ],
       "market": {
-        "ml_home": -150.0,
-        "ml_away": 127.0,
+        "ml_home": -153.0,
+        "ml_away": 129.0,
         "spread_home": -3.0,
         "total_points": 51.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
@@ -2502,11 +2514,11 @@
         }
       ],
       "market": {
-        "ml_home": 151.0,
-        "ml_away": -181.0,
+        "ml_home": 152.0,
+        "ml_away": -182.0,
         "spread_home": 3.0,
-        "total_points": 46.5,
-        "provider": "Draft Kings"
+        "total_points": 47.5,
+        "provider": "DraftKings"
       }
     },
     {
@@ -2686,10 +2698,10 @@
       ],
       "market": {
         "ml_home": 171.0,
-        "ml_away": -205.0,
+        "ml_away": -204.0,
         "spread_home": 3.5,
         "total_points": 54.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
@@ -2862,11 +2874,11 @@
         }
       ],
       "market": {
-        "ml_home": -257.0,
-        "ml_away": 212.0,
+        "ml_home": -277.0,
+        "ml_away": 227.0,
         "spread_home": -6.0,
         "total_points": 50.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
@@ -3039,11 +3051,11 @@
         }
       ],
       "market": {
-        "ml_home": -329.0,
-        "ml_away": 266.0,
+        "ml_home": -326.0,
+        "ml_away": 264.0,
         "spread_home": -7.0,
         "total_points": 50.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
@@ -3222,11 +3234,11 @@
         }
       ],
       "market": {
-        "ml_home": -429.0,
-        "ml_away": 336.0,
+        "ml_home": -435.0,
+        "ml_away": 340.0,
         "spread_home": -7.5,
         "total_points": 46.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
@@ -3405,11 +3417,11 @@
         }
       ],
       "market": {
-        "ml_home": 344.0,
-        "ml_away": -441.0,
+        "ml_home": 348.0,
+        "ml_away": -447.0,
         "spread_home": 7.5,
         "total_points": 45.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
@@ -3589,10 +3601,10 @@
       ],
       "market": {
         "ml_home": 171.0,
-        "ml_away": -204.0,
+        "ml_away": -205.0,
         "spread_home": 4.5,
         "total_points": 42.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
@@ -3775,7 +3787,7 @@
         "ml_away": -1600.0,
         "spread_home": 15.5,
         "total_points": 46.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
@@ -3893,12 +3905,6 @@
           "away_cover": 0.49946
         },
         {
-          "line": -5.5,
-          "home_cover": 0.50054,
-          "push": 0.0,
-          "away_cover": 0.49946
-        },
-        {
           "line": -4.0,
           "home_cover": 0.522,
           "push": 0.02553,
@@ -3954,11 +3960,11 @@
         }
       ],
       "market": {
-        "ml_home": -229.0,
-        "ml_away": 190.0,
-        "spread_home": -5.5,
+        "ml_home": -251.0,
+        "ml_away": 207.0,
+        "spread_home": -6.0,
         "total_points": 40.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
@@ -4137,11 +4143,11 @@
         }
       ],
       "market": {
-        "ml_home": 169.0,
-        "ml_away": -202.0,
+        "ml_home": 168.0,
+        "ml_away": -201.0,
         "spread_home": 3.5,
         "total_points": 42.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
@@ -4324,7 +4330,7 @@
         "ml_away": 101.0,
         "spread_home": -1.5,
         "total_points": 45.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
@@ -4503,11 +4509,11 @@
         }
       ],
       "market": {
-        "ml_home": -143.0,
-        "ml_away": 121.0,
+        "ml_home": -144.0,
+        "ml_away": 122.0,
         "spread_home": -2.5,
         "total_points": 52.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
@@ -4686,11 +4692,11 @@
         }
       ],
       "market": {
-        "ml_home": 118.0,
-        "ml_away": -139.0,
+        "ml_home": 115.0,
+        "ml_away": -136.0,
         "spread_home": 2.5,
         "total_points": 41.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
@@ -4873,7 +4879,7 @@
         "ml_away": -192.0,
         "spread_home": 3.5,
         "total_points": 46.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
@@ -5046,11 +5052,11 @@
         }
       ],
       "market": {
-        "ml_home": 137.0,
-        "ml_away": -163.0,
+        "ml_home": 138.0,
+        "ml_away": -164.0,
         "spread_home": 3.0,
         "total_points": 45.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
@@ -5229,11 +5235,11 @@
         }
       ],
       "market": {
-        "ml_home": -183.0,
-        "ml_away": 153.0,
+        "ml_home": -181.0,
+        "ml_away": 152.0,
         "spread_home": -3.5,
         "total_points": 52.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
@@ -5412,11 +5418,11 @@
         }
       ],
       "market": {
-        "ml_home": -1600.0,
-        "ml_away": 900.0,
+        "ml_home": -1520.0,
+        "ml_away": 880.0,
         "spread_home": -16.5,
         "total_points": 46.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
@@ -5595,11 +5601,11 @@
         }
       ],
       "market": {
-        "ml_home": 145.0,
-        "ml_away": -172.0,
+        "ml_home": 144.0,
+        "ml_away": -171.0,
         "spread_home": 3.5,
         "total_points": 39.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
@@ -5778,11 +5784,11 @@
         }
       ],
       "market": {
-        "ml_home": -217.0,
-        "ml_away": 181.0,
+        "ml_home": -215.0,
+        "ml_away": 179.0,
         "spread_home": -4.5,
         "total_points": 46.5,
-        "provider": "Draft Kings"
+        "provider": "DraftKings"
       }
     },
     {
