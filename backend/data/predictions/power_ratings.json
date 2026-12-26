@@ -1,8 +1,16 @@
 {
   "season": 2026,
-  "generated_at": "2026-12-24T17:35:59+00:00",
+  "generated_at": "2026-12-26T16:48:25+00:00",
   "carryover_applied": true,
   "teams": [
+    {
+      "team_id": 4,
+      "name": "Buffalo Bills",
+      "abbreviation": "BUF",
+      "conference": "American Football Conference",
+      "division": "AFC East",
+      "elo": 1732.4
+    },
     {
       "team_id": 28,
       "name": "San Francisco 49ers",
@@ -12,20 +20,12 @@
       "elo": 1719.2
     },
     {
-      "team_id": 4,
-      "name": "Buffalo Bills",
-      "abbreviation": "BUF",
-      "conference": "American Football Conference",
-      "division": "AFC East",
-      "elo": 1718.7
-    },
-    {
       "team_id": 29,
       "name": "Seattle Seahawks",
       "abbreviation": "SEA",
       "conference": "National Football Conference",
       "division": "NFC West",
-      "elo": 1665.0
+      "elo": 1678.4
     },
     {
       "team_id": 6,
@@ -33,7 +33,7 @@
       "abbreviation": "CHI",
       "conference": "National Football Conference",
       "division": "NFC North",
-      "elo": 1662.3
+      "elo": 1667.9
     },
     {
       "team_id": 11,
@@ -57,7 +57,7 @@
       "abbreviation": "DEN",
       "conference": "American Football Conference",
       "division": "AFC West",
-      "elo": 1624.2
+      "elo": 1610.5
     },
     {
       "team_id": 21,
@@ -73,7 +73,7 @@
       "abbreviation": "LAR",
       "conference": "National Football Conference",
       "division": "NFC West",
-      "elo": 1597.5
+      "elo": 1584.1
     },
     {
       "team_id": 22,
@@ -113,7 +113,7 @@
       "abbreviation": "GB",
       "conference": "National Football Conference",
       "division": "NFC North",
-      "elo": 1543.1
+      "elo": 1537.4
     },
     {
       "team_id": 5,
@@ -129,7 +129,7 @@
       "abbreviation": "HOU",
       "conference": "American Football Conference",
       "division": "AFC South",
-      "elo": 1500.6
+      "elo": 1512.0
     },
     {
       "team_id": 24,
@@ -233,7 +233,7 @@
       "abbreviation": "PHI",
       "conference": "National Football Conference",
       "division": "NFC East",
-      "elo": 1359.9
+      "elo": 1348.5
     },
     {
       "team_id": 31,

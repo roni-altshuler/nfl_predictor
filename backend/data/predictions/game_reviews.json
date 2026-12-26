@@ -10557,6 +10557,194 @@
         "turnovers": "0",
         "yardsPerPlay": "4.2"
       }
+    },
+    "401873140": {
+      "away": "HOU",
+      "away_periods": [
+        7,
+        3,
+        0,
+        7
+      ],
+      "away_score": 17,
+      "away_stats": {
+        "firstDowns": "17",
+        "fourthDownEff": "0-0",
+        "netPassingYards": "114",
+        "possessionTime": "33:15",
+        "redZoneAttempts": "1-1",
+        "rushingYards": "142",
+        "sacksYardsLost": "0-0",
+        "thirdDownEff": "6-17",
+        "totalPenaltiesYards": "7-54",
+        "totalYards": "256",
+        "turnovers": "0",
+        "yardsPerPlay": "3.9"
+      },
+      "game_id": "401873140",
+      "home": "PHI",
+      "home_periods": [
+        0,
+        7,
+        3,
+        3
+      ],
+      "home_score": 13,
+      "home_stats": {
+        "firstDowns": "13",
+        "fourthDownEff": "1-2",
+        "netPassingYards": "101",
+        "possessionTime": "26:45",
+        "redZoneAttempts": "1-2",
+        "rushingYards": "116",
+        "sacksYardsLost": "3-18",
+        "thirdDownEff": "2-14",
+        "totalPenaltiesYards": "5-50",
+        "totalYards": "217",
+        "turnovers": "1",
+        "yardsPerPlay": "3.8"
+      }
+    },
+    "401873141": {
+      "away": "GB",
+      "away_periods": [
+        0,
+        10,
+        0,
+        9
+      ],
+      "away_score": 19,
+      "away_stats": {
+        "firstDowns": "19",
+        "fourthDownEff": "0-0",
+        "netPassingYards": "264",
+        "possessionTime": "23:41",
+        "redZoneAttempts": "1-3",
+        "rushingYards": "33",
+        "sacksYardsLost": "2-15",
+        "thirdDownEff": "6-11",
+        "totalPenaltiesYards": "11-94",
+        "totalYards": "297",
+        "turnovers": "2",
+        "yardsPerPlay": "5.2"
+      },
+      "game_id": "401873141",
+      "home": "CHI",
+      "home_periods": [
+        7,
+        0,
+        7,
+        7
+      ],
+      "home_score": 21,
+      "home_stats": {
+        "firstDowns": "21",
+        "fourthDownEff": "4-4",
+        "netPassingYards": "107",
+        "possessionTime": "36:19",
+        "redZoneAttempts": "3-3",
+        "rushingYards": "123",
+        "sacksYardsLost": "3-13",
+        "thirdDownEff": "5-14",
+        "totalPenaltiesYards": "9-72",
+        "totalYards": "230",
+        "turnovers": "1",
+        "yardsPerPlay": "3.4"
+      }
+    },
+    "401873142": {
+      "away": "BUF",
+      "away_periods": [
+        3,
+        7,
+        0,
+        14
+      ],
+      "away_score": 24,
+      "away_stats": {
+        "firstDowns": "22",
+        "fourthDownEff": "1-1",
+        "netPassingYards": "280",
+        "possessionTime": "30:46",
+        "redZoneAttempts": "2-3",
+        "rushingYards": "82",
+        "sacksYardsLost": "4-11",
+        "thirdDownEff": "8-13",
+        "totalPenaltiesYards": "5-60",
+        "totalYards": "362",
+        "turnovers": "2",
+        "yardsPerPlay": "5.6"
+      },
+      "game_id": "401873142",
+      "home": "DEN",
+      "home_periods": [
+        3,
+        3,
+        3,
+        11
+      ],
+      "home_score": 20,
+      "home_stats": {
+        "firstDowns": "21",
+        "fourthDownEff": "2-2",
+        "netPassingYards": "311",
+        "possessionTime": "29:14",
+        "redZoneAttempts": "1-4",
+        "rushingYards": "66",
+        "sacksYardsLost": "0-0",
+        "thirdDownEff": "5-14",
+        "totalPenaltiesYards": "8-60",
+        "totalYards": "377",
+        "turnovers": "1",
+        "yardsPerPlay": "5.7"
+      }
+    },
+    "401873143": {
+      "away": "LAR",
+      "away_periods": [
+        7,
+        3,
+        0,
+        3
+      ],
+      "away_score": 13,
+      "away_stats": {
+        "firstDowns": "19",
+        "fourthDownEff": "1-2",
+        "netPassingYards": "191",
+        "possessionTime": "23:31",
+        "redZoneAttempts": "1-2",
+        "rushingYards": "70",
+        "sacksYardsLost": "0-0",
+        "thirdDownEff": "5-11",
+        "totalPenaltiesYards": "6-46",
+        "totalYards": "261",
+        "turnovers": "2",
+        "yardsPerPlay": "4.4"
+      },
+      "game_id": "401873143",
+      "home": "SEA",
+      "home_periods": [
+        3,
+        7,
+        0,
+        10
+      ],
+      "home_score": 20,
+      "home_stats": {
+        "firstDowns": "20",
+        "fourthDownEff": "0-1",
+        "netPassingYards": "172",
+        "possessionTime": "36:29",
+        "redZoneAttempts": "1-1",
+        "rushingYards": "140",
+        "sacksYardsLost": "1-1",
+        "thirdDownEff": "5-12",
+        "totalPenaltiesYards": "8-64",
+        "totalYards": "312",
+        "turnovers": "0",
+        "yardsPerPlay": "5.1"
+      }
     }
   },
   "season": 2026
