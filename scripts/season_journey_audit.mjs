@@ -126,8 +126,14 @@ try {
     const upcoming = forecast.games.find(g => Date.parse(g.date_utc) > Date.parse(forecast.generated_at))
     await open('/lab' + (upcoming ? '?game='+upcoming.game_id : ''))
     await page.locator('#main h1').waitFor()
-    if (upcoming) assert.equal(await page.getByTestId('home-probability').innerText(), (100*upcoming.p_home).toFixed(1)+'%')
-    else assert.equal(await page.locator('.lab-fixture').count(),0)
+    if (upcoming) {
+      // Assert the first displayed prices. Waiting for a particular game here
+      // could hide a different build-time matchup rendered before hydration.
+      assert.equal(await page.getByTestId('home-probability').innerText(), (100*upcoming.p_home).toFixed(1)+'%')
+      assert.equal(await page.getByTestId('away-probability').innerText(), (100*upcoming.p_away).toFixed(1)+'%')
+      assert.equal(await page.locator('article a[href^="/games/"]').getAttribute('href'), '/games/'+upcoming.game_id)
+      assert.equal(await page.locator('.lab-fixture[aria-pressed="true"]').count(), 1)
+    } else assert.equal(await page.locator('.lab-fixture').count(),0)
     assert.deepEqual(errors, [])
     console.log(width, 'Season reviews, playoff paths, share links, matchup counts and layout passed')
     await page.close()

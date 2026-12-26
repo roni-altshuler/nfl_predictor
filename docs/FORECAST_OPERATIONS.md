@@ -1,0 +1,43 @@
+# Forecasts, sources and publication checks
+
+This guide describes the repository. See the [project overview](../README.md) for setup, validation results and the last verified demo revision. The root [deployment configuration](../vercel.json) disables automatic Git deployments. A merge or data refresh alone does not update the public site.
+
+## NFL
+
+- `/games` shows the schedule stored with the forecast. A saved date alone cannot prove that a kickoff is official. A live score never changes a saved probability.
+- `/lab?game=<id>` reads a single game ID after the browser loads the link. It compares the stored time to the browser clock. Missing, elapsed, empty and repeated game parameters never redirect to a different pick. Refresh reads stored forecasts. The Lab never fits a model.
+- `/results/<season>` covers preseason, regular season and playoffs from 2002 onward. Share a specific game with `?game=<id>` or filter by team, stage and week. Scores come from the archive. The daily job caches verified final summaries and retries missing ones. Older box scores and player lines depend on ESPN availability.
+- `/bracket?team=BUF#journey` links to a team’s remaining games, chances by round, and playoff frequency at different final win totals. The field is a simulated seeding with the highest expected number of correct placements among sampled fields. Finalists are counted together in each simulation. A leading pair can still be unlikely.
+- `/accuracy` grades saved first calls against outcomes. Historical backtests are labeled separately. The daily workflow preserves first publication bytes, comparison evidence, reviews and season projections at rollover.
+
+The model trains on competitive games. Exhibitions stay separate in `history/preseason_<year>.json`. Regenerate the preseason archive with `python -m backend.scripts.build_preseason --all`. New seasons use the NFL start year and require a complete regular schedule before publication. After the regular season, the simulator reads ESPN seeds and carries forward completed playoff winners. Independently dated evidence for historical postseason locks remains incomplete. It rejects inconsistent fields and excludes ties from postseason forecasts. Deeper regular-season tiebreakers are approximate. Probabilities are published snapshots. Game cards and matchup pages may also request ESPN scores in the browser. Those scores do not update forecasts or grade the saved record.
+
+## NFL publication checks
+
+The [daily workflow](../.github/workflows/daily_forecast.yml) restores the warehouse, refreshes schedules and results, validates integrity and preserves the outgoing season before forecasting. Scoring, comparisons, game reviews, FBS work and publication checks follow. A failed NFL forecast step stops downstream work. Before uploading or committing data the workflow validates the generated tree and checks the publication base. The saved first picks and later snapshots have separate histories. A working schedule does not guarantee a new snapshot each day.
+
+**Schedule limitation** · At the December 26, 2026 review the [NFL Week 17 announcement](https://media.nfl.com/news-and-releases/nfl-finalizes-week-17-schedule--broncos-patriots-to-sunday-night) confirmed 16 kickoff times. All 16 [Week 18](https://www.nfl.com/schedules/2026/by-week/week-18) games were still unassigned. The December 24 forecast includes those fixtures. Stored placeholders can appear as actual times and can affect the Lab’s upcoming list. This revision has no independent publication check for unassigned kickoffs or missing neutral-site evidence. Check the official schedule for changes. The current snapshot does not independently establish when past playoff seeds and results first became available.
+
+Run `python -m pytest backend/tests/ -q` on Python 3.12 with the project requirements installed. Run `npm test`, `npm run lint`, `npm run typecheck` and `npm run build`. Against a local production server on port 3012 run `AUDIT_USE_PUBLICATION_TIME=1 npm run test:browser` with Chromium available. The identity check inspects static HTML before hydration, then tests game links, navigation, refresh and the kickoff boundary using the saved forecast clock. These checks use committed artifacts and temporary test stores. They do not verify hosted publication, service limits or rollback access.
+
+## College football
+
+- `/college` opens the latest FBS season. `/college/2025?view=results` opens game reviews. Filter by school, week, conference title, bowl, playoff round or national title. The schedule includes FBS games with lower-division opponents. Standalone FCS and lower-division seasons are outside this archive.
+- `/college/2026?view=playoff` shows title chances and a path for each team. Before selection, the projected field uses power ratings and reserved conference spots. When seeds are available the model uses the seeded bracket, carries forward confirmed wins and weights every possible remaining matchup. The [2026 bracket](https://collegefootballplayoff.com/sports/2024/5/29/12-team-format) and [2027 expansion](https://collegefootballplayoff.com/sports/2026/11/9/24-team-format) have separate bye and venue rules. Historical seasons show the games that took place.
+- `?view=ratings` shows Elo ratings, season records and point differentials by conference. `?view=model` separates saved pregame forecasts from historical replays. The college model fits a ridge regression on earlier seasons using rating difference, recent scoring margin and venue. A normal residual approximation converts the margin to a win probability. The 2002 season initializes the model. There are no reconstructed calls in its saved record.
+- Run `python -m backend.scripts.build_college` for the current season or add `--all` to rebuild from 2002. Each run replays the earlier seasons and preserves saved pregame calls for matching fixtures. The daily publication workflow refreshes FBS during the NFL schedule cycle. A feed outage retains the previous dated snapshot. ESPN weekly results are checked for duplicates, with historical gaps reconciled against [Hawai‘i](https://hawaiiathletics.com/sports/football/schedule/2006) and [Eastern Michigan](https://emueagles.com/news/2014/8/30/FB_0830140045). Team box scores load on demand when the final, both school IDs and home/away assignments match. Earlier seasons have uneven detail coverage.
+
+## Model and evidence
+
+The [feature builder](../backend/services/prediction/feature_builder.py) constructs pregame Elo difference, neutral status, rest and bye flags, recent margins and totals, division membership and week progress. The [margin model](../backend/services/prediction/margin_model.py) fits a regularized prediction of the score difference. For integer margin k it multiplies a normal density at k by an empirical weight for k, then normalizes. This preserves common three- and seven-point margins and allows a separate tie probability. Point spreads can land on the line exactly. The model sums probability on either side of a line and reports the mass on the line separately.
+
+The [historical benchmark](../backend/scripts/benchmark_market.py) refits using games earlier than the first kickoff in a season, stage and week. Compare scores only on the same decided games. Retained sportsbook prices have uneven coverage and unverified collection times. Treat them as descriptive references. The [first-versus-latest review](FORECAST_COMPARISON_2026-10.md) explains the snapshot selection rules. Stored kickoff instants can differ from observed starts. Without the original warehouse the comparison verifier checks stored evidence only.
+
+## Implementation notes
+
+- [Schedule and game navigation](WEEK_BROWSING_2026-10.md), [home slate](HOME_SLATE_2026-10-12.md) and [season record](SEASON_RECORD_2026-11.md)
+- [Player data coverage](PLAYER_PROFILES_2026-10.md), [leader comparison](LEADER_COMPARISON_2026-10.md) and [matchups](TEAM_MATCHUP_2026-10-11.md)
+- [Close-game paths](PREDICTION_PATHS_2026-10.md), [earlier experiments](CONTINUED_IMPROVEMENTS_2026-09-18.md) and [historical verification](VERIFICATION_2026-09-18.md)
+- [Image source restrictions](IMAGE_SECURITY_2026-11-08.md) and [dependency review](SECURITY_DEPENDENCIES_2026-10-05.md)
+
+These documents describe dated releases. For a particular run, check its generation time and evidence files before quoting any result. Preserve prior snapshots and database backups before using any builder. Data builders may contact external services and overwrite local artifacts. The website quick start and offline checks do not require these commands.

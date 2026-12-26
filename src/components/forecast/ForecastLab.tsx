@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { stage } from '@/lib/results'
-import { useEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import { MarginDistribution } from '@/components/charts/MarginDistribution'
 import { PlayoffImpact } from './PlayoffImpact'
 import { CloseGamePaths } from './CloseGamePaths'
@@ -13,14 +13,38 @@ import { toggleTeam, useWatchlist } from '@/lib/watchlist'
 import { kickoff, pct, stamp } from '@/lib/format'
 import { parseForecast, validTeams, recordAfter, type LabData } from '@/lib/forecastLab'
 import { marginBand } from '@/lib/predictionPaths'
+import { useExplorerQuery } from '@/lib/useExplorerQuery'
 
 export function ForecastLab({ initial, compact = false }: { initial: LabData; compact?: boolean }) {
+  // The homepage widget has no shared game. Static /lab HTML cannot know the
+  // requested ID or the browser clock, so it must not pick a default matchup.
+  if (compact) return <Lab initial={initial} compact requested={null} />
+  return <Suspense fallback={<LabLoading />}><LinkedLab initial={initial} /></Suspense>
+}
+
+function LabLoading() {
+  return <section aria-label="Forecast Lab" className="space-y-5">
+    <h1 className="mt-2 text-3xl font-semibold sm:text-4xl">Read the game. Play it out.</h1>
+    <p role="status">Loading matchups…</p>
+    <noscript>Enable JavaScript to open a shared matchup or <Link href="/games">browse the schedule</Link>.</noscript>
+  </section>
+}
+
+function LinkedLab({ initial }: { initial: LabData }) {
+  const params = useExplorerQuery()
+  if (!params) return <LabLoading />
+  const ids = params.getAll('game')
+  // Only an absent parameter means “browse”. Empty or ambiguous links fail closed.
+  const requested = ids.length === 0 ? null : ids.length === 1 ? ids[0] : ''
+  return <Lab initial={initial} compact={false} requested={requested} />
+}
+
+function Lab({ initial, compact, requested }: { initial: LabData; compact: boolean; requested: string | null }) {
   const [data, setData] = useState(initial)
-  const [now, setNow] = useState(Date.parse(initial.asOf))
+  const [now, setNow] = useState(() => compact ? Date.parse(initial.asOf) : Date.now())
   const [selected, setSelected] = useState('')
-  const [requested, setRequested] = useState('')
   const [query, setQuery] = useState('')
-  const [week, setWeek] = useState('next')
+  const [week, setWeek] = useState(requested === null ? 'next' : 'all')
   const [following, setFollowing] = useState(false)
   const [sort, setSort] = useState('kickoff')
   const [outcome, setOutcome] = useState<'home'|'away'|'tie'|null>(null)
@@ -30,20 +54,23 @@ export function ForecastLab({ initial, compact = false }: { initial: LabData; co
   const watchlist = useWatchlist()
 
   useEffect(() => {
-    const syncUrl = () => {
-      const id = new URL(window.location.href).searchParams.get('game') || ''
-      setSelected(id); setRequested(id)
-      setQuery(''); setFollowing(false); setSort('kickoff')
-      if (id) setWeek('all')
-      setOutcome(null)
+    const restoreFilters = () => {
+      setQuery(''); setFollowing(false); setSort('kickoff'); setStatus('')
+      setWeek(new URLSearchParams(window.location.search).has('game') ? 'all' : 'next')
+      setNow(Date.now()); setOutcome(null)
     }
-    syncUrl()
     const tick = () => setNow(Date.now())
     tick()
-    const timer = window.setInterval(tick, 30000)
-    window.addEventListener('popstate', syncUrl)
-    return () => { clearInterval(timer); window.removeEventListener('popstate', syncUrl); controller.current?.abort() }
-  }, [])
+    document.addEventListener('visibilitychange', tick)
+    window.addEventListener('pageshow', tick)
+    if (!compact) window.addEventListener('popstate', restoreFilters)
+    return () => {
+      document.removeEventListener('visibilitychange', tick)
+      window.removeEventListener('pageshow', tick)
+      window.removeEventListener('popstate', restoreFilters)
+      controller.current?.abort()
+    }
+  }, [compact])
 
   const games = (data.forecast?.games ?? []).filter(g => Date.parse(g.date_utc) > now)
   const nextWeek = games[0]?.week
@@ -54,19 +81,40 @@ export function ForecastLab({ initial, compact = false }: { initial: LabData; co
     (!following || watchlist.includes(g.home) || watchlist.includes(g.away)) &&
     `${g.home} ${g.away} ${g.home_name} ${g.away_name}`.toLowerCase().includes(search),
   ).sort((a,b)=> sort === 'close' ? Math.abs(a.p_home-a.p_away)-Math.abs(b.p_home-b.p_away) : Date.parse(a.date_utc)-Date.parse(b.date_utc))
-  const game = visible.find(g=>g.game_id===selected) ?? visible[0]
+  const game = requested === null
+    ? visible.find(g=>g.game_id===selected) ?? visible[0]
+    : visible.find(g=>g.game_id===requested)
   const home = data.teams.find(t=>t.abbreviation===game?.home)
   const away = data.teams.find(t=>t.abbreviation===game?.away)
-  const stale = data.forecast && now-Date.parse(data.forecast.generated_at)>48*3600000
-  const missingShare = requested && !games.some(g=>g.game_id===requested)
+  const staleAt = data.forecast ? Date.parse(data.forecast.generated_at) + 48 * 3600000 + 1 : Infinity
+  const stale = now >= staleAt
+  // Recheck at the next saved kickoff or the 48-hour warning, and on
+  // return from a suspended tab. Long delays exceed the browser timer limit.
+  const nextKickoff = games[0] ? Date.parse(games[0].date_utc) : null
+  const deadline = Math.min(nextKickoff ?? Infinity, stale ? Infinity : staleAt)
+  useEffect(() => {
+    if (!Number.isFinite(deadline)) return
+    const delay = Math.max(0, Math.min(deadline - Date.now(), 2_147_483_647))
+    const timer = window.setTimeout(() => setNow(Date.now()), delay)
+    return () => window.clearTimeout(timer)
+  }, [deadline, now])
+
+  const missingShare = requested !== null && !games.some(g=>g.game_id===requested)
   useEffect(() => { setOutcome(null) }, [game?.game_id])
 
   function choose(id: string) {
-    setSelected(id); setRequested(''); setOutcome(null); setStatus('')
-    if (!compact) {
+    setOutcome(null); setStatus('')
+    if (compact) setSelected(id)
+    else {
       const url = new URL(window.location.href); url.searchParams.set('game',id)
       window.history.pushState(null,'',url)
     }
+  }
+  function browse() {
+    const url = new URL(window.location.href)
+    url.searchParams.delete('game')
+    window.history.pushState(null, '', url)
+    reset(); setStatus('')
   }
   function reset() { setQuery(''); setFollowing(false); setWeek('all'); setSort('kickoff'); setOutcome(null) }
   async function refresh() {
@@ -107,15 +155,19 @@ export function ForecastLab({ initial, compact = false }: { initial: LabData; co
     <p className="font-mono text-[11px] text-[var(--text-tertiary)]">{data.forecast ? `${data.forecast.season} · ${data.forecast.model_version} · published ${stamp(data.forecast.generated_at)} · pregame probabilities` : 'No forecast artifact available'}</p>
     {stale ? <p className="lab-notice">Forecasts are more than 48 hours old. Check their publication date before using them.</p> : null}
     {data.withheld>0 ? <p className="lab-notice">{data.withheld} invalid or duplicate forecasts withheld.</p>:null}
-    {missingShare ? <p className="lab-notice">The shared game has kicked off or is no longer in the published schedule. Explore another matchup below.</p>:null}
+    {missingShare && !data.unavailable ? <div className="card space-y-3 p-6">
+      <p role="status">{requested === '' ? 'This link needs a single game ID.' : 'The shared game has kicked off or is no longer in the published schedule. Explore another matchup below.'}</p>
+      {games.length > 0 && <button type="button" className="lab-control" onClick={browse}>Browse upcoming games</button>}
+      <Link href="/games" className="lab-control inline-flex items-center">View schedule →</Link>
+    </div> : <>
     <div className="flex flex-wrap gap-2">
       <label className="min-w-0 basis-full sm:flex-1 sm:basis-48"><span className="sr-only">Search teams</span><input className="lab-control w-full" type="search" placeholder="Find your team…" value={query} onChange={e=>{setQuery(e.target.value);setOutcome(null)}} /></label>
       <label><span className="sr-only">Week</span><select className="lab-control" value={week} onChange={e=>{setWeek(e.target.value);setOutcome(null)}}><option value="next">{games[0]?.postseason ? stage(games[0]) : `Next week${nextWeek ? ' · '+nextWeek : ''}`}</option><option value="all">All weeks</option>{weeks.map(w=><option key={w} value={w}>{stage(games.find(g=>g.week===w) ?? {week:w})}</option>)}</select></label>
       <button type="button" className="lab-control" aria-pressed={following} onClick={()=>{setFollowing(!following);setOutcome(null)}}>Following{watchlist.length?` · ${watchlist.length}`:''}</button>
       {!compact ? <label><span className="sr-only">Sort games</span><select className="lab-control" value={sort} onChange={e=>{setSort(e.target.value);setOutcome(null)}}><option value="kickoff">Kickoff order</option><option value="close">Closest matchups</option></select></label>:null}
     </div>
-    {data.unavailable ? <div className="card p-6"><p>Forecasts are unavailable. Try refreshing in a moment.</p><Link className="mt-3 inline-block text-[var(--accent-info)]" href="/accuracy">Explore the model’s record →</Link></div> : !game ? <div className="card space-y-3 p-6"><p>{games.length?'No games match these filters.':'No upcoming games in this published forecast.'}</p><button type="button" className="lab-control" onClick={reset}>Reset filters</button><Link href="/seasons" className="ml-3 text-[var(--accent-info)]">Season archive →</Link></div> : <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_17rem]">
-      <div className="min-w-0 space-y-4" key={game.game_id}>
+    {data.unavailable ? <div className="card p-6"><p>Forecasts are unavailable. Try refreshing in a moment.</p><Link className="mt-3 inline-block text-[var(--accent-info)]" href="/accuracy">Explore the model’s record →</Link></div> : !visible.length ? <div className="card space-y-3 p-6"><p>{games.length?'No games match these filters.':'No upcoming games in this published forecast.'}</p><button type="button" className="lab-control" onClick={reset}>Reset filters</button><Link href="/seasons" className="ml-3 text-[var(--accent-info)]">Season archive →</Link></div> : <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_17rem]">
+      {game ? <div className="min-w-0 space-y-4" key={game.game_id}>
         <article className="card overflow-hidden">
           <div className="flex flex-wrap justify-between gap-2 border-b border-[var(--border-color)] px-4 py-3"><span className="eyebrow">{stage(game)} · {game.neutral_site?'Neutral venue':'Matchup'}</span><span className="font-mono text-[11px] text-[var(--text-secondary)]">{kickoff(game.date_utc)}</span></div>
           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 p-4 sm:p-6">
@@ -143,12 +195,16 @@ export function ForecastLab({ initial, compact = false }: { initial: LabData; co
           <section className="card p-4 sm:p-5"><h2 className="eyebrow mb-4">Explore the spread</h2><SpreadSlider key={game.game_id} rows={game.spread_surface} home={game.home} away={game.away} marketLine={game.market.spread_home}/><p className="mt-4 text-xs text-[var(--text-tertiary)]">Move between published lines. A push is a separate outcome at football’s key numbers.</p></section>
           <section className="card p-4 sm:p-5"><h2 className="eyebrow mb-4">Every point tells a story</h2><MarginDistribution data={game.margin_distribution} home={game.home} away={game.away}/></section>
         </>:null}
-      </div>
+      </div> : <div className="card space-y-3 p-6">
+        <p role="status">Your selected game is outside these filters. Choose a matchup or reset the filters.</p>
+        <button type="button" className="lab-control" onClick={reset}>Reset filters</button>
+      </div>}
       <div className="min-w-0 space-y-3 xl:sticky xl:top-6"><div className="flex items-center justify-between"><h2 className="eyebrow">The matchups</h2><span className="numeric text-xs text-[var(--text-tertiary)]">{visible.length} games</span></div>
-        <div className="lab-fixtures" style={compact ? {maxHeight:"24rem"} : undefined}>{visible.map(g=><button type="button" key={g.game_id} onClick={()=>choose(g.game_id)} aria-pressed={game.game_id===g.game_id} className="lab-fixture"><span className="flex items-center justify-between gap-2"><span className="flex items-center gap-2"><TeamLogo abbreviation={g.away} name={g.away_name} size={20}/><span>{g.away}</span><span className="text-[var(--text-tertiary)]">@</span><span>{g.home}</span><TeamLogo abbreviation={g.home} name={g.home_name} size={20}/></span><span className="numeric text-[10px]">{g.postseason ? stage(g) : 'W'+g.week}</span></span><span className="mt-2 block text-[10px] text-[var(--text-secondary)]">{kickoff(g.date_utc)}</span><span className="mt-1 block text-[11px]">{g.away} {pct(g.p_away)} · {g.home} {pct(g.p_home)}</span></button>)}</div>
+        <div className="lab-fixtures" style={compact ? {maxHeight:"24rem"} : undefined}>{visible.map(g=><button type="button" key={g.game_id} onClick={()=>choose(g.game_id)} aria-pressed={game?.game_id===g.game_id} className="lab-fixture"><span className="flex items-center justify-between gap-2"><span className="flex items-center gap-2"><TeamLogo abbreviation={g.away} name={g.away_name} size={20}/><span>{g.away}</span><span className="text-[var(--text-tertiary)]">@</span><span>{g.home}</span><TeamLogo abbreviation={g.home} name={g.home_name} size={20}/></span><span className="numeric text-[10px]">{g.postseason ? stage(g) : 'W'+g.week}</span></span><span className="mt-2 block text-[10px] text-[var(--text-secondary)]">{kickoff(g.date_utc)}</span><span className="mt-1 block text-[11px]">{g.away} {pct(g.p_away)} · {g.home} {pct(g.p_home)}</span></button>)}</div>
         {!compact ? <div className="card p-4"><p className="eyebrow">Know the model</p><p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">Elo strength, form, rest and a discrete margin model. No quarterback availability, injuries or in-game updates in these probabilities.</p><p className="mt-2 text-xs text-[var(--text-tertiary)]">Training cutoff: {data.forecast?.trained_through ? stamp(data.forecast.trained_through) : 'not recorded in this artifact'}.</p><Link href="/accuracy" className="mt-3 inline-block text-xs text-[var(--accent-info)]">See how it performs →</Link></div> : null}
       </div>
     </div>}
+    </>}
     <p role="status" className="break-words text-xs text-[var(--text-secondary)]">{status}</p>
   </section>
 }
