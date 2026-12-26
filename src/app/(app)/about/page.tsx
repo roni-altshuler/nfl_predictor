@@ -405,16 +405,15 @@ export default function AboutPage() {
 
           <Section n={10} id="live" title="A backtest is never a live record">
             <Lead>
-              Everything on the accuracy page is a reconstruction. The live
-              record is a separate number and starts at zero.
+              The accuracy page grades saved first calls against recorded
+              results. Historical walk-forward tests appear separately.
             </Lead>
             <p>
-              The walk-forward refits on games strictly earlier than each week
-              it scores, so the model never saw the game it is graded on. But
-              nobody read those numbers before those kickoffs either. Every
-              published forecast is stamped before its kickoff and graded
-              separately, and the two are never merged however tempting a
-              larger sample is.
+              The publication time identifies the saved forecast. The results
+              cutoff is the latest kickoff used in training. Scores can arrive
+              later. The schedule keeps saved games visible even when kickoff
+              is unconfirmed or has passed. Forecast Lab only opens games with
+              a verified future kickoff. A missing result stays pending.
             </p>
           </Section>
 

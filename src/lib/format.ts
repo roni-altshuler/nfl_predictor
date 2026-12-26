@@ -88,19 +88,20 @@ const TIME = new Intl.DateTimeFormat('en-US', {
  * Sunday night games to Monday, and rendering it in the reader's zone makes
  * two people describing the same slate disagree.
  */
-export function kickoff(iso: string): string {
-  const date = new Date(iso)
+export function kickoff(instant: string | number | null): string {
+  if (instant === null) return 'Saved forecast · Kickoff TBD'
+  const date = new Date(instant)
   return `${WEEKDAY.format(date)} · ${TIME.format(date)} ET`
 }
 
-export function kickoffDay(iso: string): string {
-  return WEEKDAY.format(new Date(iso))
+export function kickoffDay(instant: string | number | null): string {
+  return instant === null ? kickoff(null) : WEEKDAY.format(new Date(instant))
 }
 
 /** Archived meeting dates have no kickoff instant; never convert them to Eastern. */
-export function playerMatchDate(value: string, precision: 'day' | 'instant'): string {
+export function playerMatchDate(value: string | null, precision: 'day' | 'instant'): string {
   if (precision === 'instant') return kickoff(value)
-  const date = /^\d{4}-\d{2}-\d{2}$/.test(value) ? new Date(`${value}T00:00:00Z`) : null
+  const date = value && /^\d{4}-\d{2}-\d{2}$/.test(value) ? new Date(`${value}T00:00:00Z`) : null
   if (!date || !Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
     return 'Date unavailable · Kickoff time unavailable'
   }

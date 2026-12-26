@@ -101,6 +101,7 @@ def _scheduled(season: int, fixtures: Iterable[Tuple[int, int, int]], *, season_
             date_utc=_stamp(season, week),
             home_team_id=home,
             away_team_id=away,
+            extra={"venue": "Test field", "neutral_site": 0, "reported_neutral_site": 0},
         )
 
 

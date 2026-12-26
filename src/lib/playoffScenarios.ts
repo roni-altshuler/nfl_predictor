@@ -1,3 +1,4 @@
+import { byKickoff, isUpcoming } from './kickoff'
 import type { GameForecasts } from './artifacts'
 
 export type ScenarioOutcome = 'home' | 'away' | 'tie'
@@ -49,8 +50,8 @@ export function parseScenarios(input: unknown, forecast: GameForecasts | null): 
   if (input.baseline.some(t => t.team_id <= 0 || !/^[A-Z]{2,4}$/.test(t.abbreviation))) return null
   // An empty schedule has no fixture IDs to validate the baseline against.
   // On game days require exactly the next published week's fixtures.
-  const upcoming = forecast.games.filter(g => Date.parse(g.date_utc) > Date.parse(forecast.generated_at))
-    .sort((a,b) => Date.parse(a.date_utc) - Date.parse(b.date_utc))
+  const upcoming = forecast.games.filter(g => isUpcoming(g, Date.parse(forecast.generated_at)))
+    .sort(byKickoff)
   const expected = new Set(upcoming.filter(g => g.week === upcoming[0]?.week).map(g => g.game_id))
   if (input.games.length !== expected.size) return null
   const seen = new Set<string>()

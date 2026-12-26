@@ -64,6 +64,8 @@ import logging
 from datetime import datetime, timezone
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
+from backend.services.data.kickoffs import kickoff_evidence, provider_kickoff
+from backend.services.data.venues import require_fixture_venue
 from backend.services.espn.client import (
     NFL_COMPETITION_ID,
     NFL_PLAYOFFS_COMPETITION_ID,
@@ -255,11 +257,9 @@ class ESPNLoader:
         if season is None or season_type is None or week is None:
             return None, None, "no season/week context"
 
-        date_utc = _normalise_date(comp.get("date") or event.get("date"))
-        if not date_utc:
-            return None, None, "no date"
-
-        status = ((comp.get("status") or {}).get("type") or {})
+        status_block = comp.get("status")
+        kind = status_block.get("type") if isinstance(status_block, dict) else None
+        status = kind if isinstance(kind, dict) else {}
         status_name = str(status.get("name") or "")
         if status_name in DEAD_STATUSES:
             # Neither a result nor a fixture. The makeup game arrives under a
@@ -299,8 +299,23 @@ class ESPNLoader:
                 if espn_id and espn_id not in self.franchise_ids:
                     return None, None, "non-franchise side (exhibition)"
 
-        home_id = self._team_key(home, date_utc)
-        away_id = self._team_key(away, date_utc)
+        completed = status.get("completed") is True or status_name in FINAL_STATUSES
+        home_score = _as_int(home.get("score"))
+        away_score = _as_int(away.get("score"))
+        played = completed and home_score is not None and away_score is not None
+        scheduled = not played and season_type in (SEASON_TYPE_REGULAR, SEASON_TYPE_POSTSEASON)
+        if scheduled:
+            # Keep an unresolved fixture in the schedule count. An empty
+            # date is never a usable kickoff or an observation of a team.
+            kickoff = provider_kickoff(event, comp)
+            date_utc = kickoff.isoformat() if kickoff is not None else ""
+        else:
+            date_utc = _normalise_date(comp.get("date") or event.get("date"))
+            if not date_utc:
+                return None, None, "no date"
+
+        home_id = self._team_key(home, date_utc or None)
+        away_id = self._team_key(away, date_utc or None)
 
         if home_id is None or away_id is None:
             return None, None, "placeholder or unknown team"
@@ -325,18 +340,26 @@ class ESPNLoader:
             else NFL_COMPETITION_ID
         )
 
+        venue = comp.get("venue")
+        name = venue.get("fullName") if isinstance(venue, dict) else None
+        neutral = comp.get("neutralSite")
         common: Dict[str, Any] = {
-            "neutral_site": 1 if comp.get("neutralSite") else 0,
-            "venue": (comp.get("venue") or {}).get("fullName"),
-            "phase": phase,
-            "postseason_round": round_slug,
+            "venue": name, "phase": phase, "postseason_round": round_slug,
         }
+        if scheduled:
+            # A skipped fixture could leave an old warehouse row in use.
+            # Stop the refresh instead, after exhibitions and TBD slots exit.
+            require_fixture_venue(event_id, name, neutral, round_slug)
+            common["neutral_site"] = common["reported_neutral_site"] = int(neutral)
+            common["kickoff_evidence"] = kickoff_evidence(
+                event, comp, season=season, season_type=season_type, week=week,
+                home_team_id=home_id, away_team_id=away_id,
+            )
+        else:
+            # Preserve the existing treatment of historical results and exhibitions.
+            common["neutral_site"] = int(bool(neutral))
 
-        completed = bool(status.get("completed")) or status_name in FINAL_STATUSES
-        home_score = _as_int(home.get("score"))
-        away_score = _as_int(away.get("score"))
-
-        if completed and home_score is not None and away_score is not None:
+        if played:
             extra = dict(common)
             extra["attendance"] = _as_int(comp.get("attendance"))
             extra.update(_linescores(home, "home"))
@@ -381,7 +404,9 @@ class ESPNLoader:
             None,
         )
 
-    def load_events(self, events: Sequence[Dict[str, Any]]) -> Dict[str, int]:
+    def load_events(
+        self, events: Sequence[Dict[str, Any]], *, refresh_season: Optional[int] = None,
+    ) -> Dict[str, int]:
         """Parse and write a batch of events.
 
         Writes results and fixtures, then prunes: a game that has just
@@ -402,6 +427,20 @@ class ESPNLoader:
                 skipped += 1
                 key = reason or "unknown"
                 self._skipped[key] = self._skipped.get(key, 0) + 1
+
+        if refresh_season is not None:
+            # Only a full refresh can establish absence. A restored fixture
+            # must either supply fresh evidence or have become a result.
+            competitive = (SEASON_TYPE_REGULAR, SEASON_TYPE_POSTSEASON)
+            refreshed = {
+                (row.game_id, row.season_type) for row in (*played, *scheduled)
+                if row.season == refresh_season
+            }
+            for old in self.warehouse.iter_scheduled(
+                seasons=(refresh_season,), season_types=competitive,
+            ):
+                if (old["game_id"], old["season_type"]) not in refreshed:
+                    raise ValueError(f"fixture {old['game_id']}: no fresh schedule or venue evidence")
 
         self.warehouse.upsert_games(played)
         self.warehouse.upsert_scheduled(scheduled)

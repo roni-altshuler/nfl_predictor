@@ -77,7 +77,7 @@ async def ingest_season(
     events = await client.get_season_events(
         season, include_preseason=include_preseason, use_cache=False
     )
-    stats = loader.load_events(events)
+    stats = loader.load_events(events, refresh_season=season)
 
     # Completeness check, which is only possible because ingest is week-based.
     played = warehouse.conn.execute(

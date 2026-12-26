@@ -4,6 +4,7 @@ import { stage } from '@/lib/results'
 import { TeamLogo } from '@/components/primitives/TeamLogo'
 import type { GameForecast } from '@/lib/artifacts'
 import { forecastStamp, kickoff, pct } from '@/lib/format'
+import { kickoffTime } from '@/lib/kickoff'
 
 /** The first retained matchup, selected by the publication, never by a live clock. */
 export function TeamPublishedMatchup({ game, teamAbbreviation, publishedAt, resultsThrough }: {
@@ -12,6 +13,7 @@ export function TeamPublishedMatchup({ game, teamAbbreviation, publishedAt, resu
   publishedAt?: string | null
   resultsThrough?: string | null
 }) {
+  const time = game ? kickoffTime(game) : null
   return (
     <section id="featured-matchup" aria-labelledby="featured-matchup-title" className="card scroll-mt-20 p-4 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -22,7 +24,7 @@ export function TeamPublishedMatchup({ game, teamAbbreviation, publishedAt, resu
       {game ? (
         <>
           <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
-            <time dateTime={game.date_utc}>{kickoff(game.date_utc)}</time>
+            {time === null ? kickoff(null) : <time dateTime={game.date_utc}>{kickoff(time)}</time>}
             {game.neutral_site ? ' · neutral site' : ''}
             {game.venue ? ` · ${game.venue}` : ''}
           </p>

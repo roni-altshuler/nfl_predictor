@@ -20,9 +20,12 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
+from datetime import datetime, timezone
 from collections import Counter
 from typing import Any, Callable, Dict, List, Optional, Sequence, Tuple
 
+from backend.services.data.kickoffs import eligible_kickoff
+from backend.services.data.venues import check_stored_venue
 from backend.services.data.warehouse import (
     SEASON_TYPE_POSTSEASON,
     SEASON_TYPE_REGULAR,
@@ -432,7 +435,7 @@ def check_odds_hygiene(w: Warehouse, r: Report) -> None:
 
 
 def check_schedule_sanity(w: Warehouse, r: Report) -> None:
-    """Scheduled fixtures are in the future and carry a week."""
+    """Check week and venue evidence for competitive fixtures."""
     no_week = w.conn.execute(
         "SELECT COUNT(*) n FROM scheduled_games WHERE week IS NULL OR week < 1"
     ).fetchone()["n"]
@@ -440,6 +443,15 @@ def check_schedule_sanity(w: Warehouse, r: Report) -> None:
         r.fail(f"{no_week} scheduled fixtures have no usable week")
     else:
         r.ok("every scheduled fixture carries a week")
+
+    now = datetime.now(timezone.utc)
+    for fixture in w.iter_scheduled(season_types=(SEASON_TYPE_REGULAR, SEASON_TYPE_POSTSEASON)):
+        try:
+            check_stored_venue(fixture)
+            if eligible_kickoff(fixture, now) is None:
+                r.warn(f"fixture {fixture['game_id']}: kept for coverage, blocked from new forecasts")
+        except ValueError as exc:
+            r.fail(str(exc))
 
     total = w.conn.execute("SELECT COUNT(*) n FROM scheduled_games").fetchone()["n"]
     if total:

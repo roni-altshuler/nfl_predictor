@@ -62,7 +62,8 @@ Schema
    home_q1..home_q4, home_ot, away_q1..away_q4, away_ot, is_tie, went_overtime,
    neutral_site, venue, attendance, phase, postseason_round,
    plus box-score columns, plus closing-market columns)`
-* `scheduled_games(...)` — same shape, no scores
+* `scheduled_games(...)` — no scores, with separate venue and kickoff
+  evidence. Unverified NFL fixtures keep their IDs with date_utc empty.
 * `elo_ratings(team_id, date, elo, PRIMARY KEY(team_id, date))`
 * `odds_snapshots(game_id, provider, captured_at, ...)` — append-only
 * `prediction_snapshots(fixture_uid, generated_at, model_version, ...)`
@@ -89,7 +90,8 @@ WAREHOUSE_PATH = (
 
 # v1: teams/games/scheduled_games/elo_ratings/odds_snapshots.
 # v2: prediction_snapshots (append-only forecast provenance).
-SCHEMA_VERSION = 2
+# v3: provider venue and kickoff evidence for scheduled fixtures only.
+SCHEMA_VERSION = 3
 
 # Season type ids, ESPN's own. Kept as integers because that is what the
 # scoreboard payload carries; named here so no call site writes a bare 2.
@@ -211,6 +213,8 @@ _DDL_STATEMENTS: Tuple[str, ...] = (
         home_team_id INTEGER NOT NULL REFERENCES teams(team_id),
         away_team_id INTEGER NOT NULL REFERENCES teams(team_id),
         neutral_site INTEGER NOT NULL DEFAULT 0,
+        reported_neutral_site INTEGER CHECK (reported_neutral_site IN (0, 1)),
+        kickoff_evidence TEXT,
         venue TEXT,
         phase TEXT,
         postseason_round TEXT,
@@ -300,8 +304,8 @@ GAME_COLUMNS: Tuple[str, ...] = (
 
 SCHEDULED_COLUMNS: Tuple[str, ...] = (
     "game_id", "source", "competition_id", "season", "season_type", "week",
-    "date_utc", "home_team_id", "away_team_id", "neutral_site", "venue",
-    "phase", "postseason_round", "ml_home", "ml_away", "spread_home",
+    "date_utc", "home_team_id", "away_team_id", "neutral_site", "reported_neutral_site", "venue",
+    "phase", "postseason_round", "kickoff_evidence", "ml_home", "ml_away", "spread_home",
     "total_points", "odds_provider", "fetched_at",
 )
 
@@ -396,9 +400,11 @@ class ScheduledGameRow:
 class Warehouse:
     """Thin, synchronous wrapper around the SQLite game warehouse."""
 
-    def __init__(self, path: Optional[Path] = None):
+    def __init__(self, path: Optional[Path] = None, *, read_only: bool = False):
         self.path = Path(path) if path else WAREHOUSE_PATH
-        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.read_only = read_only
+        if not read_only:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
         self._local = threading.local()
 
     # ---------------------------------------------------------------- conn
@@ -407,10 +413,14 @@ class Warehouse:
     def conn(self) -> sqlite3.Connection:
         conn = getattr(self._local, "conn", None)
         if conn is None:
-            conn = sqlite3.connect(str(self.path), timeout=30.0)
+            if self.read_only:
+                conn = sqlite3.connect(self.path.resolve().as_uri() + "?mode=ro", uri=True, timeout=30.0)
+            else:
+                conn = sqlite3.connect(str(self.path), timeout=30.0)
             conn.row_factory = sqlite3.Row
             conn.execute("PRAGMA foreign_keys = ON")
-            conn.execute("PRAGMA journal_mode = WAL")
+            if not self.read_only:
+                conn.execute("PRAGMA journal_mode = WAL")
             self._local.conn = conn
         return conn
 
@@ -440,6 +450,18 @@ class Warehouse:
                 "SELECT MAX(version) AS v FROM schema_version"
             ).fetchone()
             current = row["v"] if row and row["v"] is not None else 0
+            # Existing flags and dates do not establish what the feed reported.
+            # Never backfill these columns from old defaults or timestamps.
+            scheduled_columns = {
+                col["name"] for col in conn.execute("PRAGMA table_info(scheduled_games)")
+            }
+            if "reported_neutral_site" not in scheduled_columns:
+                conn.execute(
+                    "ALTER TABLE scheduled_games ADD COLUMN reported_neutral_site "
+                    "INTEGER CHECK (reported_neutral_site IN (0, 1))"
+                )
+            if "kickoff_evidence" not in scheduled_columns:
+                conn.execute("ALTER TABLE scheduled_games ADD COLUMN kickoff_evidence TEXT")
             if current < SCHEMA_VERSION:
                 conn.execute(
                     "INSERT INTO schema_version (version, applied_at) VALUES (?, ?)",
@@ -814,6 +836,12 @@ class Warehouse:
         later from the corpus — and a recomputed forecast is a backtest by
         this project's own definition, however carefully it is done.
         """
+        with self.stage_predictions(rows) as count:
+            return count
+
+    @contextmanager
+    def stage_predictions(self, rows: Iterable[Dict[str, Any]]) -> Iterator[int]:
+        """Keep inserts uncommitted until the caller verifies the staged publication."""
         prepared = [
             (
                 str(row["fixture_uid"]),
@@ -833,9 +861,9 @@ class Warehouse:
             )
             for row in rows
         ]
-        if not prepared:
-            return 0
         with self.transaction() as conn:
+            if not conn.in_transaction:
+                conn.execute("BEGIN IMMEDIATE")
             # An identical retry is safe; replacing an earlier claim is not.
             columns = ('fixture_uid', 'generated_at', 'model_version', 'competition_id',
                        'season', 'week', 'kickoff_utc', 'home_team', 'away_team',
@@ -860,7 +888,7 @@ class Warehouse:
                 "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                 prepared,
             )
-        return len(prepared)
+            yield len(prepared)
 
     def earliest_predictions(self, season: Optional[int] = None) -> List[sqlite3.Row]:
         """The FIRST forecast published for each fixture, strictly pre-kickoff.

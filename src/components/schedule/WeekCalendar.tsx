@@ -2,7 +2,9 @@ import Link from 'next/link'
 
 import { TeamLogo } from '@/components/primitives/TeamLogo'
 import type { GameForecast } from '@/lib/artifacts'
-import { pct } from '@/lib/format'
+import { kickoff, pct } from '@/lib/format'
+import { kickoffTime } from '@/lib/kickoff'
+import { weekDays } from '@/lib/weekBrowser'
 import { cn } from '@/lib/utils'
 
 /**
@@ -59,20 +61,6 @@ const TIME = new Intl.DateTimeFormat('en-US', {
   timeZone: 'America/New_York',
 })
 
-// en-CA formats as YYYY-MM-DD, which sorts lexicographically and is the same
-// shape the rest of the pipeline speaks.
-const EASTERN_DAY = new Intl.DateTimeFormat('en-CA', {
-  year: 'numeric',
-  month: '2-digit',
-  day: '2-digit',
-  timeZone: 'America/New_York',
-})
-
-/** The Eastern calendar day of a UTC timestamp, as `YYYY-MM-DD`. */
-function easternDay(iso: string): string {
-  return EASTERN_DAY.format(new Date(iso))
-}
-
 function addDays(day: string, count: number): string {
   const date = new Date(`${day}T12:00:00Z`)
   date.setUTCDate(date.getUTCDate() + count)
@@ -106,35 +94,16 @@ const COLUMNS: Record<number, string> = {
 export function WeekCalendar({ games }: { games: GameForecast[] }) {
   if (!games.length) return null
 
-  const byDay = new Map<string, GameForecast[]>()
-  for (const game of games) {
-    const day = easternDay(game.date_utc)
-    const list = byDay.get(day)
-    if (list) list.push(game)
-    else byDay.set(day, [game])
+  const byDay = new Map(weekDays(games))
+  const dated = [...byDay.keys()].filter((day): day is string => day !== null)
+  const days: { day: string | null; games: GameForecast[] }[] = []
+  if (dated.length) {
+    for (let day = dated[0]; day <= dated[dated.length - 1]; day = addDays(day, 1)) {
+      days.push({ day, games: byDay.get(day) ?? [] })
+    }
   }
-
-  const present = [...byDay.keys()].sort()
-  const first = present[0]
-  const last = present[present.length - 1]
-
-  const days: { day: string; games: GameForecast[] }[] = []
-  for (let cursor = first; cursor <= last; cursor = addDays(cursor, 1)) {
-    days.push({
-      day: cursor,
-      games: [...(byDay.get(cursor) ?? [])].sort((a, b) =>
-        a.date_utc.localeCompare(b.date_utc),
-      ),
-    })
-  }
-
-  // **Week 18 is one column, and that is the whole point of reading the span
-  // from the fixtures.** The league plays the final week's sixteen games on a
-  // single Sunday so that nothing is decided against a known result. A fixed
-  // seven-column grid would draw six empty days beside it; one column would
-  // stack sixteen chips into a tower. So the single-day case spreads its
-  // games sideways INSIDE the day instead — still one column per day, still
-  // no invented days.
+  const pending = byDay.get(null)
+  if (pending) days.push({ day: null, games: pending })
   const single = days.length === 1
 
   return (
@@ -147,7 +116,7 @@ export function WeekCalendar({ games }: { games: GameForecast[] }) {
     >
       {days.map(({ day, games: slate }) => (
         <section
-          key={day}
+          key={day ?? 'pending'}
           className={cn(
             'rounded-sm border border-[var(--border-color)] p-2',
             slate.length ? '' : 'md:opacity-45',
@@ -155,8 +124,7 @@ export function WeekCalendar({ games }: { games: GameForecast[] }) {
         >
           <h3 className="mb-2 flex items-baseline justify-between gap-2 border-b border-[var(--border-color)] pb-1.5">
             <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-secondary)]">
-              {DAY.format(noon(day))} {MONTH.format(noon(day))}{' '}
-              {DAY_NUMBER.format(noon(day))}
+              {day ? `${DAY.format(noon(day))} ${MONTH.format(noon(day))} ${DAY_NUMBER.format(noon(day))}` : 'Date and time TBD'}
             </span>
             {slate.length ? (
               <span className="font-mono text-[10px] text-[var(--text-tertiary)]">
@@ -205,6 +173,8 @@ export function WeekCalendar({ games }: { games: GameForecast[] }) {
  */
 function GameChip({ game }: { game: GameForecast }) {
   const homeFavoured = game.p_home >= game.p_away
+  const time = kickoffTime(game)
+  const label = time === null ? kickoff(null) : `${TIME.format(time)} ET`
 
   return (
     <Link
@@ -213,13 +183,13 @@ function GameChip({ game }: { game: GameForecast }) {
       // Read by the schedule's Following filter, which hides chips in the
       // DOM rather than re-rendering 272 serialized forecasts client-side.
       data-teams={`${game.away},${game.home}`}
-      aria-label={`${game.away_name} at ${game.home_name}, ${TIME.format(new Date(game.date_utc))} Eastern. ${
+      aria-label={`${game.away_name} at ${game.home_name}, ${label}. ${
         homeFavoured ? game.home_name : game.away_name
       } favoured at ${pct(homeFavoured ? game.p_home : game.p_away, 0)}.`}
     >
       <span className="mb-1 flex items-baseline justify-between gap-1">
         <span className="font-mono text-[9px] text-[var(--text-tertiary)]">
-          {TIME.format(new Date(game.date_utc))}
+          {label}
         </span>
         {game.neutral_site ? (
           <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-[var(--accent-warn)]">

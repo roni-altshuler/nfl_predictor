@@ -60,7 +60,7 @@ test('matchup, players, opponent and schedule destinations remain distinct nativ
 })
 
 test('dated snapshots and neutral designations do not become clock-inferred live or final statuses', () => {
-  const variant = { ...game, neutral_site: true, date_utc: '2020-10-11T13:30:00Z' }
+  const variant = { ...game, game_id: 'synthetic-2020', season: 2020, neutral_site: true, kickoff_verified: true, date_utc: '2020-10-11T13:30:00Z' }
   const html = render({ game: variant })
   assert.ok(html.includes(kickoff(variant.date_utc)))
   assert.ok(html.includes(forecastStamp(publication.generated_at)))
@@ -68,6 +68,30 @@ test('dated snapshots and neutral designations do not become clock-inferred live
   assert.ok(html.includes('home/away are the published designations'))
   assert.ok(html.includes('does not track game progress'))
   assert.equal(/\blive\b|\bfinal\b/i.test(html), false)
+})
+
+test('unverified forecasts retain probabilities and matchup links without publishing a date', () => {
+  const html = render({ game: { ...game, kickoff_verified: false, date_utc: '2027-01-10T05:00:00Z' } })
+  assert.match(html, /Saved forecast · Kickoff TBD/)
+  assert.doesNotMatch(html, /<time|12:00 AM|Jan 10|2027-01-10/)
+  assert.ok(html.includes(`href="/games/${game.game_id}"`))
+  assert.ok(html.includes(`>${pct(game.p_away)}<`))
+  assert.ok(html.includes(`>${pct(game.p_home)}<`))
+})
+
+test('only a verified card can mount the live scoreboard subscription', () => {
+  const subscriptions = []
+  const badge = path.resolve(__dirname, '../src/components/live/LiveBadge.tsx')
+  modules.set(badge, { exports: { LiveBadge: props => { subscriptions.push(props.gameId); return null } } })
+  const { GameCard } = load('components/forecast/GameCard.tsx')
+  const card = kickoff_verified => renderToStaticMarkup(React.createElement(GameCard, {
+    game: { ...game, game_id: 'synthetic-card', date_utc: '2031-01-10T05:00:00Z', kickoff_verified },
+  }))
+  assert.match(card(false), /aria-label="[^"]*Kickoff TBD"/)
+  assert.match(card(undefined), /Saved forecast · Kickoff TBD/)
+  assert.deepEqual(subscriptions, [])
+  assert.match(card(true), /12:00 AM ET/)
+  assert.deepEqual(subscriptions, ['synthetic-card'])
 })
 
 test('missing publication coverage stays unavailable instead of showing an invented matchup or zero', () => {
