@@ -31,17 +31,11 @@ export function validGame(v: unknown): v is GameForecast {
 
 export function parseForecast(input: unknown): { forecast: GameForecasts | null; withheld: number } {
   if (!object(input) || !date(input.generated_at) || !text(input.model_version) || !Number.isInteger(input.season) || !Array.isArray(input.games)) return {forecast:null,withheld:0}
-  // A link identifies one event. Never pick a winner between contradictory
-  // records with the same ID. Exact duplicate rows can still be deduplicated.
-  const unique = new Map<string, GameForecast | null>()
-  for (const game of input.games) {
-    if (!validGame(game) || game.season !== input.season) continue
-    const previous = unique.get(game.game_id)
-    if (previous === undefined) unique.set(game.game_id, game)
-    else if (previous && JSON.stringify(previous) !== JSON.stringify(game)) unique.set(game.game_id, null)
-  }
-  const games = Array.from(unique.values()).filter((game): game is GameForecast => game !== null)
-    .sort((a,b)=>Date.parse(a.date_utc)-Date.parse(b.date_utc))
+  const seen = new Set<string>()
+  const games = input.games.filter((g): g is GameForecast => {
+    if (!validGame(g) || g.season !== input.season || seen.has(g.game_id)) return false
+    seen.add(g.game_id); return true
+  }).sort((a,b)=>Date.parse(a.date_utc)-Date.parse(b.date_utc))
   return {forecast:{season:Number(input.season),generated_at:input.generated_at,model_version:input.model_version,
     trained_through:date(input.trained_through)?input.trained_through:null,
     training_games:number(input.training_games)?input.training_games:undefined,

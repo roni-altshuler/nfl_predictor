@@ -1,8 +1,6 @@
 import { ImageResponse } from 'next/og'
 
 import { getGameForecasts } from '@/lib/artifacts'
-import { kickoff } from '@/lib/format'
-import { kickoffTime } from '@/lib/kickoff'
 import { getGameContext, type Meeting } from '@/lib/history'
 
 /**
@@ -138,7 +136,6 @@ function findPlayedGame(id: string): Meeting | null {
 function describe(id: string): Card {
   const upcoming = getGameForecasts()?.games.find((g) => g.game_id === id)
   if (upcoming) {
-    const time = kickoffTime(upcoming)
     const favourite = upcoming.p_home >= upcoming.p_away ? upcoming.home_name : upcoming.away_name
     const probability = Math.max(upcoming.p_home, upcoming.p_away)
     return {
@@ -149,7 +146,7 @@ function describe(id: string): Card {
       line: `${favourite} ${pct(probability)} · projected ${Math.round(
         upcoming.exp_away_score,
       )}–${Math.round(upcoming.exp_home_score)}`,
-      footer: time === null ? kickoff(null) : new Date(time).toLocaleDateString('en-US', {
+      footer: new Date(upcoming.date_utc).toLocaleDateString('en-US', {
         weekday: 'long',
         month: 'long',
         day: 'numeric',

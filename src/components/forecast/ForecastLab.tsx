@@ -10,10 +10,9 @@ import { parseScenarios } from '@/lib/playoffScenarios'
 import { SpreadSlider } from './SpreadSlider'
 import { TeamLogo } from '@/components/primitives/TeamLogo'
 import { toggleTeam, useWatchlist } from '@/lib/watchlist'
-import { forecastStamp, kickoff, pct } from '@/lib/format'
+import { kickoff, pct, stamp } from '@/lib/format'
 import { parseForecast, validTeams, recordAfter, type LabData } from '@/lib/forecastLab'
 import { marginBand } from '@/lib/predictionPaths'
-import { byKickoff, isUpcoming, kickoffTime } from '@/lib/kickoff'
 import { useExplorerQuery } from '@/lib/useExplorerQuery'
 
 export function ForecastLab({ initial, compact = false }: { initial: LabData; compact?: boolean }) {
@@ -73,7 +72,7 @@ function Lab({ initial, compact, requested }: { initial: LabData; compact: boole
     }
   }, [compact])
 
-  const games = (data.forecast?.games ?? []).filter(g => isUpcoming(g, now))
+  const games = (data.forecast?.games ?? []).filter(g => Date.parse(g.date_utc) > now)
   const nextWeek = games[0]?.week
   const weeks = [...new Set(games.map(g=>g.week))]
   const search = query.trim().toLowerCase()
@@ -81,7 +80,7 @@ function Lab({ initial, compact, requested }: { initial: LabData; compact: boole
     (week === 'all' || g.week === (week === 'next' ? nextWeek : Number(week))) &&
     (!following || watchlist.includes(g.home) || watchlist.includes(g.away)) &&
     `${g.home} ${g.away} ${g.home_name} ${g.away_name}`.toLowerCase().includes(search),
-  ).sort((a,b)=> sort === 'close' ? Math.abs(a.p_home-a.p_away)-Math.abs(b.p_home-b.p_away) : byKickoff(a,b))
+  ).sort((a,b)=> sort === 'close' ? Math.abs(a.p_home-a.p_away)-Math.abs(b.p_home-b.p_away) : Date.parse(a.date_utc)-Date.parse(b.date_utc))
   const game = requested === null
     ? visible.find(g=>g.game_id===selected) ?? visible[0]
     : visible.find(g=>g.game_id===requested)
@@ -89,9 +88,9 @@ function Lab({ initial, compact, requested }: { initial: LabData; compact: boole
   const away = data.teams.find(t=>t.abbreviation===game?.away)
   const staleAt = data.forecast ? Date.parse(data.forecast.generated_at) + 48 * 3600000 + 1 : Infinity
   const stale = now >= staleAt
-  // Recheck at the first verified kickoff or the 48-hour warning, and on
+  // Recheck at the next saved kickoff or the 48-hour warning, and on
   // return from a suspended tab. Long delays exceed the browser timer limit.
-  const nextKickoff = games[0] ? kickoffTime(games[0]) : null
+  const nextKickoff = games[0] ? Date.parse(games[0].date_utc) : null
   const deadline = Math.min(nextKickoff ?? Infinity, stale ? Infinity : staleAt)
   useEffect(() => {
     if (!Number.isFinite(deadline)) return
@@ -101,7 +100,6 @@ function Lab({ initial, compact, requested }: { initial: LabData; compact: boole
   }, [deadline, now])
 
   const missingShare = requested !== null && !games.some(g=>g.game_id===requested)
-  const unconfirmed = missingShare && data.forecast?.games.some(g=>g.game_id===requested && kickoffTime(g)===null)
   useEffect(() => { setOutcome(null) }, [game?.game_id])
 
   function choose(id: string) {
@@ -154,24 +152,17 @@ function Lab({ initial, compact, requested }: { initial: LabData; compact: boole
       </div>
       {compact ? <Link href="/lab" className="lab-control">Open the lab ↗</Link> : <button type="button" className="lab-control" onClick={refresh} disabled={loading}>{loading?'Refreshing…':'Refresh forecasts'}</button>}
     </header>
-    {data.forecast ? <section aria-label="Lab forecast source" className="space-y-2 text-xs">
-      <p className="font-mono text-[var(--text-tertiary)]">{data.forecast.season} · {data.forecast.model_version} · pregame probabilities</p>
-      <dl className="grid gap-2 sm:grid-cols-2">
-        <div><dt className="text-[var(--text-tertiary)]">Forecast published</dt><dd className="mt-1 font-mono">{forecastStamp(data.forecast.generated_at)}</dd></div>
-        <div><dt className="text-[var(--text-tertiary)]">Results used through (kickoff)</dt><dd className="mt-1 font-mono">{forecastStamp(data.forecast.trained_through)}</dd></div>
-      </dl>
-      <p className="text-[var(--text-secondary)]">The Lab includes only upcoming games with confirmed kickoffs ({games.length} of {data.forecast.games.length} saved forecasts).</p>
-    </section> : <p>No forecast artifact available</p>}
+    <p className="font-mono text-[11px] text-[var(--text-tertiary)]">{data.forecast ? `${data.forecast.season} · ${data.forecast.model_version} · published ${stamp(data.forecast.generated_at)} · pregame probabilities` : 'No forecast artifact available'}</p>
     {stale ? <p className="lab-notice">Forecasts are more than 48 hours old. Check their publication date before using them.</p> : null}
     {data.withheld>0 ? <p className="lab-notice">{data.withheld} invalid or duplicate forecasts withheld.</p>:null}
     {missingShare && !data.unavailable ? <div className="card space-y-3 p-6">
-      <p role="status">{requested === '' ? 'This link needs a single game ID.' : unconfirmed ? 'The shared game has no confirmed kickoff yet.' : 'The shared game has kicked off or is no longer in the published schedule. Explore another matchup below.'}</p>
+      <p role="status">{requested === '' ? 'This link needs a single game ID.' : 'The shared game has kicked off or is no longer in the published schedule. Explore another matchup below.'}</p>
       {games.length > 0 && <button type="button" className="lab-control" onClick={browse}>Browse upcoming games</button>}
       <Link href="/games" className="lab-control inline-flex items-center">View schedule →</Link>
     </div> : <>
     <div className="flex flex-wrap gap-2">
       <label className="min-w-0 basis-full sm:flex-1 sm:basis-48"><span className="sr-only">Search teams</span><input className="lab-control w-full" type="search" placeholder="Find your team…" value={query} onChange={e=>{setQuery(e.target.value);setOutcome(null)}} /></label>
-      <label><span className="sr-only">Week</span><select className="lab-control" value={week} onChange={e=>{setWeek(e.target.value);setOutcome(null)}}><option value="next">{games[0] ? 'Next up · ' + stage(games[0]) : 'Next available week'}</option><option value="all">All weeks</option>{weeks.map(w=><option key={w} value={w}>{stage(games.find(g=>g.week===w) ?? {week:w})}</option>)}</select></label>
+      <label><span className="sr-only">Week</span><select className="lab-control" value={week} onChange={e=>{setWeek(e.target.value);setOutcome(null)}}><option value="next">{games[0]?.postseason ? stage(games[0]) : `Next week${nextWeek ? ' · '+nextWeek : ''}`}</option><option value="all">All weeks</option>{weeks.map(w=><option key={w} value={w}>{stage(games.find(g=>g.week===w) ?? {week:w})}</option>)}</select></label>
       <button type="button" className="lab-control" aria-pressed={following} onClick={()=>{setFollowing(!following);setOutcome(null)}}>Following{watchlist.length?` · ${watchlist.length}`:''}</button>
       {!compact ? <label><span className="sr-only">Sort games</span><select className="lab-control" value={sort} onChange={e=>{setSort(e.target.value);setOutcome(null)}}><option value="kickoff">Kickoff order</option><option value="close">Closest matchups</option></select></label>:null}
     </div>
@@ -197,7 +188,7 @@ function Lab({ initial, compact, requested }: { initial: LabData; compact: boole
           {!game.postseason && <details className="card p-4"><summary className="cursor-pointer text-sm">Try a simple record scenario</summary>
           <section className="card p-4 sm:p-5" aria-label="Record scenario"><h2 className="eyebrow">What if this game goes your way?</h2><p className="mt-2 text-sm text-[var(--text-secondary)]">Add one hypothetical result to the published standings.</p>
             <div className="mt-4 flex flex-wrap gap-2">{(['away','tie','home'] as const).map(o=><button type="button" key={o} className="lab-control" aria-pressed={outcome===o} disabled={!home || !away} onClick={()=>setOutcome(o)}>{o==='tie'?'Tie':`${game[o]} wins`}</button>)}</div>
-            <div className="mt-4 grid grid-cols-2 gap-3" aria-live="polite">{[{t:away,side:'away'},{t:home,side:'home'}].map(({t,side})=><div key={side}><p className="eyebrow">{game[side as 'home'|'away']} {outcome?'hypothetical':'at publication'}</p><p className="numeric mt-1 text-2xl" data-testid={`${side}-record`}>{t ? outcome ? recordAfter(t,outcome==='tie'?'tie':outcome===side?'win':'loss') : `${t.current_wins}–${t.current_losses}–${t.current_ties}` : '—'}</p><p className="mt-1 font-mono text-[11px] text-[var(--text-secondary)]">Published playoff chance {pct(t?.p_playoffs)}</p></div>)}</div>
+            <div className="mt-4 grid grid-cols-2 gap-3" aria-live="polite">{[{t:away,side:'away'},{t:home,side:'home'}].map(({t,side})=><div key={side}><p className="eyebrow">{game[side as 'home'|'away']} {outcome?'hypothetical':'current'}</p><p className="numeric mt-1 text-2xl" data-testid={`${side}-record`}>{t ? outcome ? recordAfter(t,outcome==='tie'?'tie':outcome===side?'win':'loss') : `${t.current_wins}–${t.current_losses}–${t.current_ties}` : '—'}</p><p className="mt-1 font-mono text-[11px] text-[var(--text-secondary)]">Published playoff chance {pct(t?.p_playoffs)}</p></div>)}</div>
             <p className="mt-3 text-xs leading-relaxed text-[var(--text-tertiary)]">{home&&away?'This adds only the selected game; intervening fixtures are not simulated. Playoff odds remain the published forecast.':'Matching standings are unavailable; record scenarios are disabled.'}</p><Link className="mt-3 inline-block text-sm text-[var(--accent-info)]" href="/season">Explore the conference race →</Link>
           </section>
           </details>}
@@ -210,7 +201,7 @@ function Lab({ initial, compact, requested }: { initial: LabData; compact: boole
       </div>}
       <div className="min-w-0 space-y-3 xl:sticky xl:top-6"><div className="flex items-center justify-between"><h2 className="eyebrow">The matchups</h2><span className="numeric text-xs text-[var(--text-tertiary)]">{visible.length} games</span></div>
         <div className="lab-fixtures" style={compact ? {maxHeight:"24rem"} : undefined}>{visible.map(g=><button type="button" key={g.game_id} onClick={()=>choose(g.game_id)} aria-pressed={game?.game_id===g.game_id} className="lab-fixture"><span className="flex items-center justify-between gap-2"><span className="flex items-center gap-2"><TeamLogo abbreviation={g.away} name={g.away_name} size={20}/><span>{g.away}</span><span className="text-[var(--text-tertiary)]">@</span><span>{g.home}</span><TeamLogo abbreviation={g.home} name={g.home_name} size={20}/></span><span className="numeric text-[10px]">{g.postseason ? stage(g) : 'W'+g.week}</span></span><span className="mt-2 block text-[10px] text-[var(--text-secondary)]">{kickoff(g.date_utc)}</span><span className="mt-1 block text-[11px]">{g.away} {pct(g.p_away)} · {g.home} {pct(g.p_home)}</span></button>)}</div>
-        {!compact ? <div className="card p-4"><p className="eyebrow">Know the model</p><p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">Elo strength, form, rest and a discrete margin model. No quarterback availability, injuries or in-game updates in these probabilities.</p><Link href="/accuracy" className="mt-3 inline-block text-xs text-[var(--accent-info)]">See how it performs →</Link></div> : null}
+        {!compact ? <div className="card p-4"><p className="eyebrow">Know the model</p><p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">Elo strength, form, rest and a discrete margin model. No quarterback availability, injuries or in-game updates in these probabilities.</p><p className="mt-2 text-xs text-[var(--text-tertiary)]">Training cutoff: {data.forecast?.trained_through ? stamp(data.forecast.trained_through) : 'not recorded in this artifact'}.</p><Link href="/accuracy" className="mt-3 inline-block text-xs text-[var(--accent-info)]">See how it performs →</Link></div> : null}
       </div>
     </div>}
     </>}

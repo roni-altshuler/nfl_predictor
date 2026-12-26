@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { SeasonPulse } from '@/components/forecast/SeasonPulse'
-import { byKickoff, isUpcoming } from '@/lib/kickoff'
 import { stage } from '@/lib/results'
 import { playoffSwing } from '@/lib/playoffScenarios'
 import { WeekBriefing } from '@/components/forecast/WeekBriefing'
@@ -59,8 +58,8 @@ export default function HomePage() {
   // schedule itself changes at.
   const nextFixtures: Record<string, NextFixture> = {}
   const upcoming = [...(forecasts?.games ?? [])]
-    .filter((g) => isUpcoming(g, Date.parse(lab.asOf)))
-    .sort(byKickoff)
+    .filter((g) => new Date(g.date_utc).getTime() >= Date.now())
+    .sort((a, b) => a.date_utc.localeCompare(b.date_utc))
   for (const game of upcoming) {
     if (!(game.home in nextFixtures)) {
       nextFixtures[game.home] = {
@@ -89,7 +88,7 @@ export default function HomePage() {
       <div>
         <header className="week-header">
           <div>
-            <p className="kicker">{forecasts ? `${forecasts.season} NFL · ${slate.length} saved forecasts` : 'NFL forecast'}</p>
+            <p className="kicker">{forecasts ? `${forecasts.season} NFL · ${slate.length} forecasts` : 'NFL forecast'}</p>
             <h1 className="week-title">{slate[0] ? stage(slate[0]) : 'Gridiron'}</h1>
           </div>
           {forecasts ? <ForecastContext publishedAt={forecasts.generated_at} resultsThrough={forecasts.trained_through} asOf={lab.asOf} withheld={lab.withheld} /> : null}
@@ -140,7 +139,7 @@ export default function HomePage() {
           Week outlook &amp; tools
         </summary>
         <div className="mt-4 space-y-8">
-          <WeekBriefing games={(lab.forecast?.games ?? []).map(({game_id,season,competition_id,kickoff_verified,date_utc,week,home,away,home_name,away_name,p_home,p_away,postseason,round}) => ({game_id,season,competition_id,kickoff_verified,date_utc,week,home,away,home_name,away_name,p_home,p_away,postseason,round}))} stakes={(lab.scenarios?.games ?? []).map(g=>({game_id:g.game_id,swing:playoffSwing(g)}))} asOf={lab.asOf} />
+          <WeekBriefing games={(lab.forecast?.games ?? []).map(({game_id,date_utc,week,home,away,home_name,away_name,p_home,p_away,postseason,round}) => ({game_id,date_utc,week,home,away,home_name,away_name,p_home,p_away,postseason,round}))} stakes={(lab.scenarios?.games ?? []).map(g=>({game_id:g.game_id,swing:playoffSwing(g)}))} asOf={lab.asOf} />
           <ForecastLab initial={{...lab,scenarios:null}} compact />
         </div>
       </details>

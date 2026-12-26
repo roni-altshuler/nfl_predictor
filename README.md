@@ -4,13 +4,15 @@ Explore pregame win probabilities for NFL and FBS football, follow playoff scena
 
 [Hosted demo](https://nfl-predictor-five.vercel.app/) · [Schedule](https://nfl-predictor-five.vercel.app/games) · [Accuracy](https://nfl-predictor-five.vercel.app/accuracy) · [Forecast guide](docs/FORECAST_OPERATIONS.md)
 
-**Deployment status** · At the December 26, 2026 review, the demo served [an older revision](https://github.com/roni-altshuler/nfl_predictor/commit/cd561686f1bf2c47a759a1f8d637c888cc9baada). The kickoff and shared-link safeguards below describe this repository. Automatic Git deployments are disabled. Publishing the website requires a separate release.
+**Deployment status** · At the December 26, 2026 review, the demo served [an older revision](https://github.com/roni-altshuler/nfl_predictor/commit/cd561686f1bf2c47a759a1f8d637c888cc9baada). The shared-link fix below describes this repository. Automatic Git deployments are disabled. Publishing the website requires a separate release.
 
 ## What the snapshot covers
 
 The [NFL forecast file](backend/data/predictions/game_forecasts.json) was generated **December 24, 2026 at 17:35 UTC**. It contains 48 matchups. The training cutoff is the latest included game’s scheduled start, December 22 at 01:15 UTC. New scores can appear before forecasts and standings refresh. Check the timestamp on each page.
 
-The [NFL confirmed Week 17 times](https://media.nfl.com/news-and-releases/nfl-finalizes-week-17-schedule--broncos-patriots-to-sunday-night). All 16 [Week 18](https://www.nfl.com/schedules/2026/by-week/week-18) kickoffs were unassigned at the December 26 review. This revision shows **Kickoff TBD** and withholds new forecasts for unverified or elapsed starts. Playoff paths are simulations until the field and results are verified.
+The [NFL confirmed Week 17 times](https://media.nfl.com/news-and-releases/nfl-finalizes-week-17-schedule--broncos-patriots-to-sunday-night). All 16 [Week 18](https://www.nfl.com/schedules/2026/by-week/week-18) kickoffs were unassigned at the December 26 review. **Kickoff TBD** applies to all 16, even where the saved schedule displays a placeholder date. This version can list those games as upcoming. Check the official schedule before relying on a displayed time. Playoff paths are simulations until the field and results are verified.
+
+Forecast Lab reads the game ID and browser clock before displaying a shared matchup. If the requested game is missing or its saved kickoff has passed, you can return to the schedule without seeing another game’s probabilities in its place.
 
 ## How forecasts are checked
 

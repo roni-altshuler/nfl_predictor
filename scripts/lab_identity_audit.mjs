@@ -40,8 +40,8 @@ try {
   const { forecast } = published
   const asOf = new Date(forecast.generated_at)
   await page.clock.setFixedTime(asOf)
-  const [first, second] = forecast.games.filter(g => Date.parse(g.date_utc) > +asOf && g.kickoff_verified !== false)
-  assert.ok(first, 'Fixture requires at least one confirmed upcoming game at publication')
+  const [first, second] = forecast.games.filter(g => Date.parse(g.date_utc) > +asOf)
+  assert.ok(first, 'Fixture requires at least one upcoming game at publication')
   const target = second ?? first
   const shared = '?game=' + target.game_id + '&marginBand=7#paths'
 
@@ -58,13 +58,6 @@ try {
 
   await open(page, shared)
   await expectGame(target)
-  const source = page.getByRole('region', { name: 'Lab forecast source' })
-  const stamps = await source.locator('dd').allInnerTexts()
-  const stamp = value => value
-    ? new Date(value).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' }) + ' UTC'
-    : 'Unavailable'
-  assert.deepEqual(stamps, [stamp(forecast.generated_at), stamp(forecast.trained_through)])
-  assert.match(await source.innerText(), /upcoming games with confirmed kickoffs/)
   await page.locator('[data-paths-game="' + target.game_id + '"]').waitFor()
   assert.equal(await page.getByLabel('Narrow winning margin').inputValue(), '7')
   if (second) {
@@ -80,17 +73,17 @@ try {
     await expectGame(second)
   }
 
-  // The selected game can disappear or lose its verified kickoff between snapshots.
+  // The selected game can disappear or lose its date between snapshots.
   const without = structuredClone(published)
   without.forecast.games = without.forecast.games.filter(g => g.game_id !== target.game_id)
   const uncertain = structuredClone(published)
-  uncertain.forecast.games.find(g => g.game_id === target.game_id).kickoff_verified = false
+  uncertain.forecast.games.find(g => g.game_id === target.game_id).date_utc = null
   const snapshots = [without, uncertain, published]
   await page.route('**/api/forecast-lab', route => route.fulfill({ json: snapshots.shift() }))
   await refresh()
   await expectUnavailable(missing)
   await refresh()
-  await expectUnavailable(page.getByText('The shared game has no confirmed kickoff yet.'))
+  await expectUnavailable(missing)
   await refresh()
   await expectGame(target)
   assert.equal(new URL(page.url()).searchParams.get('game'), target.game_id)

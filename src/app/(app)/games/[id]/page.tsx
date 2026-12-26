@@ -24,7 +24,6 @@ import {
 } from '@/lib/history'
 import { stage } from '@/lib/results'
 import { forecastStamp, kickoff, moneyline, pct, signed, spread } from '@/lib/format'
-import { kickoffTime } from '@/lib/kickoff'
 
 // The 272 scheduled fixtures are prerendered. A played game resolves from
 // the published context at request time and is then cached UNTIL THE NEXT
@@ -282,7 +281,7 @@ function UpcomingGame({
 
       <div id="availability" className="scroll-mt-20"><Availability detail={detail} game={game} /></div>
 
-      <GameLeaderComparison detail={detail} gameId={game.game_id} home={game.home} away={game.away} date={kickoffTime(game) === null ? null : game.date_utc} datePrecision="instant" />
+      <GameLeaderComparison detail={detail} gameId={game.game_id} home={game.home} away={game.away} date={game.date_utc} datePrecision="instant" />
 
       <GamePlayers detail={detail} gameId={game.game_id} />
 
@@ -445,7 +444,6 @@ function PlayedGame({
 /* --------------------------------------------------------------- pieces */
 
 function GameHeader({ game, forecasts }: { game: GameForecast; forecasts: GameForecasts }) {
-  const time = kickoffTime(game)
   const context = getGameContext()
   const homeRecord = context?.records[game.home] ?? null
   const awayRecord = context?.records[game.away] ?? null
@@ -465,18 +463,18 @@ function GameHeader({ game, forecasts }: { game: GameForecast; forecasts: GameFo
       </h1>
       <p className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 numeric text-[11px] text-[var(--text-tertiary)]">
         <span>
-          {kickoff(time)}
+          {kickoff(game.date_utc)}
           {game.venue ? ` · ${game.venue}` : ''}
           {awayRecord && homeRecord
             ? ` · ${recordLine(awayRecord)} vs ${recordLine(homeRecord)}`
             : ''}
         </span>
-        {time !== null && <LiveBadge
+        <LiveBadge
           gameId={game.game_id}
           kickoff={game.date_utc}
           away={game.away}
           home={game.home}
-        />}
+        />
       </p>
       <dl className="mt-4 grid gap-3 border-t border-[var(--border-color)] pt-4 text-xs sm:grid-cols-2">
         <div><dt className="text-[var(--text-tertiary)]">Forecast published</dt><dd className="mt-1 font-mono">{forecastStamp(forecasts.generated_at)}</dd></div>

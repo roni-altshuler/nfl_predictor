@@ -9,7 +9,6 @@ import { PredictionLedger } from '@/components/record/PredictionLedger'
 import type { GameForecasts } from '@/lib/artifacts'
 import { TeamLogo } from '@/components/primitives/TeamLogo'
 import { kickoff, pct, spread } from '@/lib/format'
-import { kickoffTime } from '@/lib/kickoff'
 import { useWatchlist } from '@/lib/watchlist'
 import { stage } from '@/lib/results'
 import { publishedWeek, weekDays } from '@/lib/weekBrowser'
@@ -116,16 +115,16 @@ export function WeekBrowser({ forecasts, initialWeek, archiveSeasons, record }: 
       <p className="mt-2 text-sm text-[var(--text-secondary)]">{selection.following && !watchlist.length ? 'Follow teams from their team pages to build your local watchlist.' : 'This published week has no fixtures for the selected teams.'}</p>
       <button type="button" className={`${control} mt-4`} onClick={() => select({ week: selection.week, team: '', following: false })}>Show the whole week</button>
     </div> : visible.length ? <div className="space-y-6">
-      {days.map(([day, games]) => <section key={day ?? 'pending'} aria-label={day ? `Games on ${day}` : 'Games with date and time TBD'}>
+      {days.map(([day, games]) => <section key={day} aria-label={`Games on ${day}`}>
         <h3 className="mb-3 flex flex-wrap items-center gap-3 border-b border-[var(--border-color)] pb-3 text-sm">
-          {day ? new Date(`${day}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' }) : 'Date and time TBD'}
+          {new Date(`${day}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'UTC' })}
           <span className="font-mono text-xs text-[var(--text-tertiary)]">{games.length} {games.length === 1 ? 'game' : 'games'}</span>
         </h3>
         <ul className="grid gap-3 lg:grid-cols-2">
           {games.map(game => <li key={game.game_id}>
             <Link href={`/games/${game.game_id}`} className="card block h-full p-4 transition-colors hover:border-[var(--border-hover)] hover:bg-[var(--card-hover)]"
-              aria-label={`${game.away_name} at ${game.home_name}, ${kickoff(kickoffTime(game))} — game detail`}>
-              <p className="mb-3 font-mono text-xs text-[var(--text-tertiary)]">{kickoff(kickoffTime(game))}{game.neutral_site ? ' · Neutral site' : ''}</p>
+              aria-label={`${game.away_name} at ${game.home_name}, ${kickoff(game.date_utc)} — game detail`}>
+              <p className="mb-3 font-mono text-xs text-[var(--text-tertiary)]">{kickoff(game.date_utc)}{game.neutral_site ? ' · Neutral site' : ''}</p>
               <div className="space-y-3">
                 {[[game.away, game.away_name, game.p_away], [game.home, game.home_name, game.p_home]].map(([code, name, probability]) =>
                   <div key={String(code)} className="flex items-center gap-3">

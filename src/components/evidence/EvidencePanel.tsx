@@ -8,7 +8,7 @@ import { pct, signed } from '@/lib/format'
  *
  * Ported from the NBA sibling: the page that asks a reader to trust a
  * probability also shows them the scoreboard it is graded on, one link away
- * from the saved record and tests. Reads the published benchmark artifact — if it
+ * from the full accounting. Reads the published benchmark artifact — if it
  * is missing the panel renders nothing rather than a placeholder claim.
  */
 export function EvidencePanel() {
@@ -21,21 +21,21 @@ export function EvidencePanel() {
   if (!model || !market) return null
 
   return (
-    <section aria-label="Historical walk-forward test" className="card p-4">
+    <section aria-label="The record" className="card p-4">
       <div className="mb-3 flex items-baseline justify-between gap-3">
-        <h2 className="eyebrow">Historical walk-forward test</h2>
+        <h2 className="eyebrow">The record</h2>
         <Link
           href="/accuracy"
           className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--accent-info)] hover:underline"
         >
-          saved record and tests
+          full accounting
         </Link>
       </div>
       <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         <div>
-          <dt className="eyebrow">Decided games</dt>
+          <dt className="eyebrow">Games scored</dt>
           <dd className="numeric mt-1 text-sm text-[var(--text-primary)]">
-            {model.n.toLocaleString()}
+            {benchmark.scored_games.toLocaleString()}
           </dd>
         </div>
         <div>
@@ -58,9 +58,9 @@ export function EvidencePanel() {
         </div>
       </dl>
       <p className="mt-3 border-t border-[var(--border-color)] pt-3 font-mono text-[10px] leading-relaxed text-[var(--text-tertiary)]">
-        Historical test on {model.n.toLocaleString()} decisions,
+        Walk-forward on {benchmark.scored_games.toLocaleString()} games,
         accuracy {pct(model.accuracy, 1)}. Model and market scorecards cover
-        different samples. The gap uses paired games. Historical retained
+        different samples; the gap uses paired games. Historical retained
         prices have no verified closing timestamp.
       </p>
     </section>

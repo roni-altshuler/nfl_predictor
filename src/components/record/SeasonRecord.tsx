@@ -21,7 +21,7 @@ export function SeasonRecord({ record: latest, seasons, archives = [] }: {
   const weekRows = record.rows.filter(row => selection.week === null || row.week === selection.week)
   const gradedWeek = weekRows.filter(row => row.eligible)
   const rows = weekRows.filter(row => selection.view === 'all' || (selection.view === 'pending' ? row.status === 'pending' : selection.view === 'unscored' ? row.status === 'ungraded' || row.status === 'unpicked' : row.actualOutcome !== null))
-    .sort((a, b) => selection.view === 'pending' ? (a.scheduledKickoff ?? a.kickoff ?? '9999').localeCompare(b.scheduledKickoff ?? b.kickoff ?? '9999') : (b.kickoff ?? b.date ?? '').localeCompare(a.kickoff ?? a.date ?? '') || a.gameId.localeCompare(b.gameId))
+    .sort((a, b) => selection.view === 'pending' ? (a.scheduledKickoff ?? a.kickoff ?? '').localeCompare(b.scheduledKickoff ?? b.kickoff ?? '') : (b.kickoff ?? b.date ?? '').localeCompare(a.kickoff ?? a.date ?? '') || a.gameId.localeCompare(b.gameId))
   return <section id="published-record" className="scroll-mt-20 space-y-6" aria-label="Published forecast record" data-record-ready={selection.ready}>
     <header><p className="eyebrow">Saved before kickoff · checked against recorded results</p><h1 className="mt-3 text-3xl sm:text-4xl">Model accuracy</h1><p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">See what the model picked, what happened, and how the record changed through the season.</p></header>
     <div className="card p-4 sm:p-5">

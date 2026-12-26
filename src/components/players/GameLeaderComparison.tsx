@@ -6,7 +6,7 @@ import { leaderComparisons } from '@/lib/leaderComparison'
 import { LeaderComparisonPicker, LeaderComparisonLoading } from './LeaderComparisonPicker'
 
 export function GameLeaderComparison({ detail, gameId, home, away, date, datePrecision }: {
-  detail: GameDetail; gameId: string; home: string; away: string; date: string | null; datePrecision: 'day' | 'instant'
+  detail: GameDetail; gameId: string; home: string; away: string; date: string; datePrecision: 'day' | 'instant'
 }) {
   const rows = leaderComparisons(detail, home, away)
   return <section id="comparison" className="card scroll-mt-20 p-4 sm:p-6" aria-label="Game leader comparison">

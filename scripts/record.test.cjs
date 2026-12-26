@@ -12,8 +12,7 @@ function compile(relative, requireOverride) {
   loaded._compile(ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true } }).outputText, file)
   return loaded.exports
 }
-const kickoff = compile('src/lib/kickoff.ts')
-const pure = compile('src/lib/record.ts', name => name === './kickoff' ? kickoff : undefined), { buildSeasonRecord } = pure
+const pure = compile('src/lib/record.ts'), { buildSeasonRecord } = pure
 const { loadSeasonRecord } = compile('src/lib/server/record.ts', name => name === '../record' ? pure : undefined)
 const clone = value => JSON.parse(JSON.stringify(value))
 function fixture() {

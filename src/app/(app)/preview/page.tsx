@@ -1,6 +1,5 @@
 import Link from 'next/link'
 
-import { byKickoff, isUpcoming } from '@/lib/kickoff'
 import { KickoffCountdown } from '@/components/preview/KickoffCountdown'
 import { TeamLabel } from '@/components/primitives/TeamLogo'
 import { getArchivedSeason } from '@/lib/archive'
@@ -74,11 +73,7 @@ export default function PreviewPage() {
     favourite: [...group.teams].sort((a, b) => b.p_division - a.p_division)[0],
   }))
 
-  // season_start in a rolling forecast is the first remaining fixture.
-  const opener = forecasts?.season === projections.season && projections.games_played === 0
-    ? forecasts.games.filter(g => !g.postseason && g.week === 1 && isUpcoming(g, Date.now())).sort(byKickoff)[0]
-    : null
-  const kickoff = opener && forecasts?.season_start === opener.date_utc ? opener.date_utc : null
+  const kickoff = forecasts?.season_start ?? forecasts?.games[0]?.date_utc ?? null
 
   return (
     <div className="space-y-10">
@@ -208,7 +203,7 @@ export default function PreviewPage() {
       {log ? (
         <section className="card p-4">
           <div className="mb-3 flex items-baseline justify-between gap-3">
-            <h2 className="eyebrow">Saved forecast record</h2>
+            <h2 className="eyebrow">The record starts at zero</h2>
             <Link
               href="/accuracy"
               className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--accent-info)] hover:underline"
@@ -237,8 +232,9 @@ export default function PreviewPage() {
             </div>
           </dl>
           <p className="mt-3 border-t border-[var(--border-color)] pt-3 font-mono text-[10px] leading-relaxed text-[var(--text-tertiary)]">
-            The {projections.season} log preserves first calls. Scoring checks
-            saved times against recorded kickoffs. Pending games have no result yet.
+            Every {projections.season} forecast is already logged, strictly
+            before its kickoff — this season&apos;s record cannot be quietly
+            rewritten later.
           </p>
         </section>
       ) : null}

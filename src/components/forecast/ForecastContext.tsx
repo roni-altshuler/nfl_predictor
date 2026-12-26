@@ -32,7 +32,7 @@ export function ForecastContext({
           <dd className="mt-1 font-mono">{forecastStamp(publishedAt)}</dd>
         </div>
         <div>
-          <dt className="text-[var(--text-tertiary)]">Results used through (kickoff)</dt>
+          <dt className="text-[var(--text-tertiary)]">Results used through</dt>
           <dd className="mt-1 font-mono">{forecastStamp(resultsThrough)}</dd>
         </div>
       </dl>

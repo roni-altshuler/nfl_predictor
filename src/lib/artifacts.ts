@@ -15,7 +15,6 @@
  */
 
 import fs from 'node:fs'
-import { byKickoff, isUpcoming } from './kickoff'
 import path from 'node:path'
 
 const PREDICTIONS_DIR = path.join(process.cwd(), 'backend', 'data', 'predictions')
@@ -80,8 +79,6 @@ export interface MarginDistributionData {
 }
 
 export interface GameForecast {
-  kickoff_verified?: boolean
-  competition_id?: string
   postseason?: boolean
   round?: string | null
   game_id: string
@@ -336,8 +333,8 @@ export function currentWeek(forecasts: GameForecasts | null): number | null {
   if (!forecasts || forecasts.games.length === 0) return null
   const now = Date.now()
   const upcoming = forecasts.games
-    .filter((g) => isUpcoming(g, now))
-    .sort(byKickoff)
+    .filter((g) => new Date(g.date_utc).getTime() >= now)
+    .sort((a, b) => a.date_utc.localeCompare(b.date_utc))
   return (upcoming[0] ?? forecasts.games[0]).week
 }
 
@@ -348,7 +345,7 @@ export function gamesForWeek(
   if (!forecasts) return []
   return forecasts.games
     .filter((g) => g.week === week)
-    .sort(byKickoff)
+    .sort((a, b) => a.date_utc.localeCompare(b.date_utc))
 }
 
 /** Group projections by division, conference first. */
