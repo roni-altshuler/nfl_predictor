@@ -1,4 +1,4 @@
-import { scheduleWeek } from './audit_schedule.mjs'
+import { upcomingAt, scheduleWeek } from './audit_schedule.mjs'
 /** Production journey: static backgrounds, both system schemes and preserved interactions. */
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
@@ -15,7 +15,7 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:3012'
 const output = process.env.THEME_AUDIT_OUTPUT || '/tmp/nfl-theme-journey-audit'
 const controlled = process.env.PLAYER_AUDIT_EXPECT_FIXTURE === '1'
 const now = process.env.AUDIT_USE_PUBLICATION_TIME === '1' ? Date.parse(forecast.generated_at) : Date.now()
-const game = forecast.games.find(game => Date.parse(game.date_utc) > now)
+const game = forecast.games.find(game => upcomingAt(game, now))
 assert.ok(game, 'Need a real published future fixture')
 await fs.mkdir(output, { recursive: true })
 await fs.rm(path.join(output, 'results.json'), { force: true })
@@ -156,7 +156,9 @@ try {
     await page.locator('#forecast-tools > summary').focus()
     await page.keyboard.press('Enter')
     await page.getByRole('heading', { name: 'Your Sunday starts here.', exact: true }).waitFor()
-    assert.match(await page.getByRole('link', { name: 'Explore every matchup ↗', exact: true }).evaluate(link => getComputedStyle(link).fontFamily), /monospace/)
+    const upcoming = page.getByRole('link', { name: 'Explore upcoming games ↗', exact: true })
+    assert.equal(await upcoming.getAttribute('href'), '/lab')
+    assert.match(await upcoming.evaluate(link => getComputedStyle(link).fontFamily), /monospace/)
     await page.locator('#forecast-tools > summary').focus()
     await page.keyboard.press('Enter')
     assert.equal(await page.locator('#forecast-tools').getAttribute('open'), null)

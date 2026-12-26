@@ -61,7 +61,7 @@ function fixture() {
     first: { season: 2026, basis: 'published', generated_at: '2026-10-30T00:00:00Z', games: [first] },
     history: { season: 2026, generated_at: '2026-10-30T00:00:00Z', regular_season_games: 1, postseason_games: 0, games: [game] },
     comparison: { season: 2026, games: [{ ...game, actual_kickoff_utc: first.kickoff_utc, fetched_at: '2026-10-30T00:00:00Z', source: 'espn', first: { ...first, scheduled_kickoff_utc: first.kickoff_utc } }] },
-    current: { season: 2026, generated_at: '2026-10-30T00:00:00Z', games: [{ game_id: 'pending', season: 2026, week: 2, home: 'H', away: 'A', date_utc: '2026-09-20T17:00:00Z', p_home: .99, p_tie: 0, p_away: .01 }] } }
+    current: { season: 2026, generated_at: '2026-10-30T00:00:00Z', games: [{ game_id: 'pending', kickoff_verified: true, season: 2026, week: 2, home: 'H', away: 'A', date_utc: '2026-09-20T17:00:00Z', p_home: .99, p_tie: 0, p_away: .01 }] } }
 }
 
 let data = fixture(); data.history = null
@@ -97,6 +97,18 @@ console.log('SSR missing/mismatched first evidence: ungraded coverage and actual
 record = buildSeasonRecord(fixture()); const pending = JSON.parse(JSON.stringify(record.rows.filter(row => row.status === 'pending')))
 assert.equal(pending.length, 1); html = renderToStaticMarkup(React.createElement(PredictionLedger, { rows: pending }))
 const pendingHtml = ledgerRow(html, 'pending'); assert.ok(plain(pendingHtml).includes('Scheduled ')); assert.ok(!plain(pendingHtml).includes('kickoff unavailable')); assert.equal(savedPick(pendingHtml), 'Unavailable'); assert.ok(plain(pendingHtml).includes('Result not recorded')); assert.ok(plain(pendingHtml).includes('No eligible original probability vector')); assert.ok(!plain(pendingHtml).includes('99.00%'))
+for (const mutation of [{date_utc:null}, {date_utc:'TBD'}, {date_utc:'2027-01-10'}, {kickoff_verified:false}, {kickoff_verified:undefined}]) {
+  const unknown = fixture()
+  Object.assign(unknown.current.games[0], mutation)
+  const result = buildSeasonRecord(unknown)
+  assert.equal(result.counts.pending, 1)
+  const undecided = result.rows.find(r=>r.gameId==='pending')
+  assert.equal(undecided.scheduledKickoff, null)
+  assert.equal(undecided.firstPick, null)
+  const content = plain(renderToStaticMarkup(React.createElement(PredictionLedger, {rows:[undecided]})))
+  assert.match(content, /Kickoff TBD/)
+  assert.doesNotMatch(content, /Scheduled |99\.00%/)
+}
 console.log('SSR pending ledger: known scheduled time labelled Scheduled; no substituted current-snapshot first pick')
 
 data = fixture()

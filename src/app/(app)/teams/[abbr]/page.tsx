@@ -12,6 +12,8 @@ import {
   getSeasonProjections,
 } from '@/lib/artifacts'
 import { kickoff, longshot, pct, record, signed } from '@/lib/format'
+import { byKickoff, kickoffTime } from '@/lib/kickoff'
+import { stage } from '@/lib/results'
 import {
   formFor,
   getTeamHistory,
@@ -75,7 +77,7 @@ export default async function TeamPage({
   const forecasts = getGameForecasts()
   const fixtures = (forecasts?.games ?? [])
     .filter((g) => g.home === team.abbreviation || g.away === team.abbreviation)
-    .sort((a, b) => a.date_utc.localeCompare(b.date_utc))
+    .sort(byKickoff)
 
   const history = getTeamHistory()
   const seasonRecords = [...(history?.records[team.abbreviation] ?? [])].reverse()
@@ -167,6 +169,7 @@ export default async function TeamPage({
         {fixtures.length ? (
           <div className="card divide-y divide-[var(--border-color)]">
             {fixtures.map((game) => {
+              const time = kickoffTime(game)
               const isHome = game.home === team.abbreviation
               const opponent = isHome ? game.away : game.home
               const opponentName = isHome ? game.away_name : game.home_name
@@ -178,8 +181,8 @@ export default async function TeamPage({
                   className="grid min-h-[44px] grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-2 p-3 transition-colors hover:bg-[var(--card-hover)]"
                 >
                   <span className="col-span-2 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[11px] text-[var(--text-secondary)]">
-                    <span>Week {game.week} · {game.neutral_site ? 'neutral site' : isHome ? 'home' : 'away'}</span>
-                    <time dateTime={game.date_utc}>{kickoff(game.date_utc)}</time>
+                    <span>{stage(game)} · {game.neutral_site ? 'neutral site' : isHome ? 'home' : 'away'}</span>
+                    {time === null ? <span>{kickoff(null)}</span> : <time dateTime={game.date_utc}>{kickoff(time)}</time>}
                   </span>
                   <span className="flex min-w-0 items-center gap-2">
                     <TeamLogo

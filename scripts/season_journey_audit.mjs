@@ -1,3 +1,4 @@
+import { upcomingAt } from './audit_schedule.mjs'
 /** Season-wide regression checks that also run between rounds and after the final. */
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
@@ -123,7 +124,7 @@ try {
       await page.locator('.final-hero [aria-live]').getByText(new RegExp('in '+pairs[1].samples.toLocaleString('en-US')+' of')).waitFor()
     }
     await check(page)
-    const upcoming = forecast.games.find(g => Date.parse(g.date_utc) > Date.parse(forecast.generated_at))
+    const upcoming = forecast.games.find(g => upcomingAt(g, Date.parse(forecast.generated_at)))
     await open('/lab' + (upcoming ? '?game='+upcoming.game_id : ''))
     await page.locator('#main h1').waitFor()
     if (upcoming) {
@@ -133,7 +134,10 @@ try {
       assert.equal(await page.getByTestId('away-probability').innerText(), (100*upcoming.p_away).toFixed(1)+'%')
       assert.equal(await page.locator('article a[href^="/games/"]').getAttribute('href'), '/games/'+upcoming.game_id)
       assert.equal(await page.locator('.lab-fixture[aria-pressed="true"]').count(), 1)
-    } else assert.equal(await page.locator('.lab-fixture').count(),0)
+    } else {
+      await page.getByText('No upcoming games in this published forecast.').waitFor()
+      assert.equal(await page.locator('.lab-fixture, [data-testid="home-probability"], [data-paths-game]').count(),0)
+    }
     assert.deepEqual(errors, [])
     console.log(width, 'Season reviews, playoff paths, share links, matchup counts and layout passed')
     await page.close()

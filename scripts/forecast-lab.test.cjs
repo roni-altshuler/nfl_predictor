@@ -21,6 +21,15 @@ test('invalid triples, lattices, dates and duplicate IDs are withheld',()=>{
   assert.equal(parseForecast({...artifact,games:[sample,sample]}).forecast.games.length,1)
   assert.equal(parseForecast(null).forecast,null)
 })
+test('conflicting rows must never resolve a shared game by array position',()=>{
+  for (const changed of [{...sample,home:'XX'}, {...sample,neutral_site:!sample.neutral_site}]) {
+    for (const games of [[sample,changed],[changed,sample]]) {
+      const result = parseForecast({...artifact,games})
+      assert.equal(result.withheld,2)
+      assert.deepEqual(result.forecast.games,[])
+    }
+  }
+})
 test('homepage withholding notice identifies the Lab cohort when the raw snapshot has invalid and duplicate rows',()=>{
   const valid=structuredClone(sample)
   const invalid={...structuredClone(valid),game_id:'900000121',p_home:.8,p_away:.1,p_tie:.4}
@@ -45,8 +54,9 @@ test('record scenario adds only the selected result',()=>{
  assert.deepEqual(t,{current_wins:2,current_losses:1,current_ties:0})
  assert.deepEqual(validTeams({teams:[{...t,p_playoffs:NaN}]}),[])
 })
-const scenariosModule = {}
-Function('exports',ts.transpileModule(fs.readFileSync('src/lib/playoffScenarios.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText)(scenariosModule)
+const scenariosModule = {}, kickoffModule = {}
+Function('exports',ts.transpileModule(fs.readFileSync('src/lib/kickoff.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText)(kickoffModule)
+Function('exports','require',ts.transpileModule(fs.readFileSync('src/lib/playoffScenarios.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText)(scenariosModule, id => id === './kickoff' ? kickoffModule : require(id))
 const scenariosArtifact=JSON.parse(fs.readFileSync('backend/data/predictions/playoff_scenarios.json','utf8'))
 test('conditional playoff frequencies preserve the published simulation artifact',()=>{
  assert.deepEqual(scenariosModule.parseScenarios(scenariosArtifact,artifact),scenariosArtifact)
