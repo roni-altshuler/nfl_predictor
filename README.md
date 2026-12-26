@@ -2,24 +2,24 @@
 
 Explore pregame win probabilities for NFL and FBS football, follow playoff scenarios and check how the earliest saved picks performed.
 
-[Hosted demo](https://nfl-predictor-five.vercel.app/) · [Schedule](https://nfl-predictor-five.vercel.app/games) · [Accuracy](https://nfl-predictor-five.vercel.app/accuracy) · [Forecast guide](docs/FORECAST_OPERATIONS.md)
+[Open Gridiron](https://nfl-predictor-five.vercel.app/) · [Schedule](https://nfl-predictor-five.vercel.app/games) · [Forecast Lab](https://nfl-predictor-five.vercel.app/lab) · [Accuracy](https://nfl-predictor-five.vercel.app/accuracy) · [Forecast guide](docs/FORECAST_OPERATIONS.md)
 
-**Deployment status** · At the December 26, 2026 review, the demo served [an older revision](https://github.com/roni-altshuler/nfl_predictor/commit/cd561686f1bf2c47a759a1f8d637c888cc9baada). The schedule and shared-link fixes below describe this repository. Automatic Git deployments are disabled. Publishing the website requires a separate release.
+**Live release · December 26, 2026** — [Revision `281b7158`](https://github.com/roni-altshuler/nfl_predictor/commit/281b715828bf0dc189a1b1f37df7daba9b5ca206) corrected kickoff displays and shared matchup links. The release reused saved forecasts without retraining the model. Automatic deployments are off, so the repository can contain newer data than the website.
 
-## What the snapshot covers
+## What the live release shows
 
-The [NFL forecast file](backend/data/predictions/game_forecasts.json) was generated **December 24, 2026 at 17:35 UTC**. It contains 48 matchups. The training cutoff is the latest included game’s scheduled start, December 22 at 01:15 UTC. New scores can appear before forecasts and standings refresh. Check the timestamp on each page.
+The [December 24, 2026 NFL snapshot](https://github.com/roni-altshuler/nfl_predictor/blob/281b715828bf0dc189a1b1f37df7daba9b5ca206/backend/data/predictions/game_forecasts.json) contains 48 matchups. It was generated at **17:35 UTC**. The training cutoff is the latest included game’s scheduled kickoff, December 22 at 01:15 UTC. Scores can update before forecasts and standings.
 
-The [NFL confirmed Week 17 times](https://media.nfl.com/news-and-releases/nfl-finalizes-week-17-schedule--broncos-patriots-to-sunday-night). All 16 [Week 18](https://www.nfl.com/schedules/2026/by-week/week-18) kickoffs were unassigned at the December 26 review. This revision groups all 16 under **Date and time TBD**. Their saved forecasts remain available on the schedule and are excluded from Forecast Lab’s upcoming list. Playoff paths are simulations until the field and results are verified.
+The [Week 17 schedule](https://nfl-predictor-five.vercel.app/games?week=17) shows all 16 [NFL-confirmed kickoff times](https://media.nfl.com/news-and-releases/nfl-finalizes-week-17-schedule--broncos-patriots-to-sunday-night) in Eastern time. At release, the NFL had not assigned [Week 18 kickoff times](https://www.nfl.com/schedules/2026/by-week/week-18). The [schedule for Week 18](https://nfl-predictor-five.vercel.app/games?week=18) groups all 16 games under **Date and time TBD**. Their saved picks remain available on the schedule.
 
-Forecast Lab reads the game ID and browser clock before displaying a shared matchup. If the requested game is missing, has no confirmed kickoff or has reached kickoff, you can return to the schedule without seeing another game’s probabilities in its place.
+Forecast Lab opens a shared game only if its exact ID matches a saved forecast with a confirmed future kickoff. If the game is missing, unconfirmed or already underway, the link offers a return to the schedule without substituting another matchup. Playoff paths are simulations.
 
 ## How forecasts are checked
 
 The NFL model estimates scoring margins from Elo strength, recent form, rest, venue and schedule context. It assigns probability to whole-point margins, including ties. Season simulations apply division and playoff rules with approximate tiebreaks. FBS uses a separate model and competition format. The Next.js site reads saved forecasts. Opening a page never trains the model.
 
-- **Saved picks** · In the December 24 snapshot, the [first-pick record](backend/data/predictions/forecast_log.json) covers 224 finals, including two ties. Of 222 decided games, 133 were correct (59.9%). The conditional Brier score was 0.22803. The [comparison](backend/data/predictions/forecast_comparison.json) keeps later revisions separate.
-- **Historical replay** · The [December 16 weekly benchmark](backend/data/diagnostics/market_benchmark.json) compared the same 5,834 decided games. Brier scores were 0.21988 for the margin model, 0.21978 for Elo and 0.24692 for the training-period home win rate. Lower is better. This retrospective comparison shows no clear advantage over Elo and is separate from the saved picks.
+- **Saved picks** · The [release record](https://github.com/roni-altshuler/nfl_predictor/blob/281b715828bf0dc189a1b1f37df7daba9b5ca206/backend/data/predictions/forecast_log.json) includes 224 finals. The site counts ties as outcomes and shows **133 of 224 correct (59.4%)**. Excluding the two ties, 133 of 222 picks were correct (59.9%) and the conditional Brier score was 0.22803. The [comparison](https://github.com/roni-altshuler/nfl_predictor/blob/281b715828bf0dc189a1b1f37df7daba9b5ca206/backend/data/predictions/forecast_comparison.json) keeps later revisions separate.
+- **Historical replay** · The [December 16 weekly benchmark](https://github.com/roni-altshuler/nfl_predictor/blob/281b715828bf0dc189a1b1f37df7daba9b5ca206/backend/data/diagnostics/market_benchmark.json) compared the same 5,834 decided games. Brier scores were 0.21988 for the margin model, 0.21978 for Elo and 0.24692 for the training-period home win rate. Lower is better. This retrospective comparison shows no clear advantage over Elo and is separate from the saved picks.
 
 ## Run locally
 
