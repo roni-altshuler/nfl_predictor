@@ -1,4 +1,6 @@
 /** Pure, serializable evidence derivation. No fitting, fetching or current-clock inference. */
+import { kickoffTime } from './kickoff'
+
 export type Outcome = 'home_win' | 'tie' | 'away_win'
 export interface RecordProbabilities { home: number; tie: number; away: number }
 export interface RecordRow {
@@ -82,7 +84,7 @@ function resultShape(value: unknown): boolean {
 function fixtureShape(value: unknown, season: number | null): boolean {
   const row = object(value)
   return !!row && text(row.game_id) && text(row.home) && text(row.away) && row.home !== row.away && week(row.week) &&
-    (row.season === undefined || row.season === season) && (row.postseason === undefined || row.postseason === false) && instant(row.date_utc) !== null
+    (row.season === undefined || row.season === season) && (row.postseason === undefined || row.postseason === false)
 }
 function evidenceReason(first: Json | null, result: Json, source: Json | null, season: number | null): string | null {
   if (!first) return 'No unique retained first forecast'
@@ -127,7 +129,10 @@ export function buildSeasonRecord(input: RecordInput): SeasonRecord {
   for (const gameId of ids) {
     const resultRows = outcomes.get(gameId), result = resultRows?.[0], fixture = one(fixtures.get(gameId)), forecast = one(firsts.get(gameId)), source = one(sources.get(gameId))
     const identity = result ?? fixture ?? firsts.get(gameId)!.find(row => row.season === season && week(row.week) && text(row.home) && text(row.away))!
-    const p = probabilities(forecast), scheduled = iso(fixture?.date_utc ?? (input.firstHashVerified ? forecast?.kickoff_utc : null))
+    // A saved prediction's original time is evidence for scoring, not proof
+    // of today's schedule. Keep the pending identity even without a date.
+    const p = probabilities(forecast)
+    const scheduled = fixture && kickoffTime(fixture) !== null ? iso(fixture.date_utc) : null
     const actual = resultRows?.length === 1 && source && ['game_id', 'week', 'home', 'away', 'home_score', 'away_score'].every(key => source[key] === result![key]) && source.source === 'espn' && iso(source.actual_kickoff_utc) && instant(source.fetched_at) !== null && instant(source.fetched_at)! > instant(source.actual_kickoff_utc)! && new Date(instant(source.actual_kickoff_utc)!).toISOString().slice(0, 10) === result!.date ? source.actual_kickoff_utc as string : null
     const outcome: Outcome | null = resultRows?.length === 1 ? result!.home_score === result!.away_score ? 'tie' : Number(result!.home_score) > Number(result!.away_score) ? 'home_win' : 'away_win' : null
     const row: RecordRow = { gameId, season, week: Number(identity.week), home: String(identity.home), away: String(identity.away), date: result ? result.date as string : scheduled ? new Date(instant(scheduled)!).toISOString().slice(0, 10) : null,
@@ -152,7 +157,7 @@ export function buildSeasonRecord(input: RecordInput): SeasonRecord {
     }
     rows.push(row)
   }
-  rows.sort((a, b) => (instant(a.kickoff) ?? Number.POSITIVE_INFINITY) - (instant(b.kickoff) ?? Number.POSITIVE_INFINITY) || (a.date ?? '').localeCompare(b.date ?? '') || a.gameId.localeCompare(b.gameId))
+  rows.sort((a, b) => (instant(a.kickoff) ?? Number.POSITIVE_INFINITY) - (instant(b.kickoff) ?? Number.POSITIVE_INFINITY) || (a.date ?? '9999').localeCompare(b.date ?? '9999') || a.gameId.localeCompare(b.gameId))
   const graded = rows.filter(row => row.eligible)
   let correct = 0
   const timeline = graded.map((row, index): RecordPoint => {

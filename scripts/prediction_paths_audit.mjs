@@ -1,4 +1,4 @@
-import { decidedRegular, scheduleWeek } from './audit_schedule.mjs'
+import { upcomingAt, decidedRegular, scheduleWeek } from './audit_schedule.mjs'
 /** Actual Chromium QA against committed probabilities; no provider refresh or new fitted model. */
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
@@ -12,7 +12,7 @@ const log = JSON.parse(await fs.readFile('backend/data/predictions/forecast_log.
 const base = process.env.BASE_URL || 'http://127.0.0.1:3012'
 const output = process.env.PATHS_AUDIT_OUTPUT || '/tmp/nfl-prediction-paths-audit'
 const auditNow = process.env.AUDIT_USE_PUBLICATION_TIME === '1' ? Date.parse(forecast.generated_at) : Date.now()
-const games = forecast.games.filter(g => Date.parse(g.date_utc) > auditNow)
+const games = forecast.games.filter(g => upcomingAt(g, auditNow))
 const game = games[0], other = games[1]
 assert.ok(game, 'Need a published future fixture')
 await fs.mkdir(output, { recursive: true })

@@ -1,4 +1,4 @@
-import { decidedRegular } from './audit_schedule.mjs'
+import { upcomingAt, decidedRegular } from './audit_schedule.mjs'
 /** Chromium navigation and keyboard QA for separate publication cohorts. */
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
@@ -14,7 +14,7 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:3012'
 const state = process.env.FORECAST_COMPARISON_STATE || 'published'
 const output = process.env.FORECAST_COMPARISON_OUTPUT || '/tmp/nfl-forecast-comparison-audit'
 const now = process.env.AUDIT_USE_PUBLICATION_TIME === '1' ? Date.parse(forecast.generated_at) : Date.now()
-const game = forecast.games.find(g => Date.parse(g.date_utc) > now)
+const game = forecast.games.find(g => upcomingAt(g, now))
 assert.ok(game)
 await fs.mkdir(output, { recursive: true })
 const browser = await chromium.launch({ headless: true, args: ['--no-sandbox'],

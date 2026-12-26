@@ -11,7 +11,7 @@ import type { ArchivedGame } from '@/lib/archive'
 import { stage } from '@/lib/results'
 import { useWatchlist } from '@/lib/watchlist'
 
-type Schedule = Pick<GameForecast, 'home' | 'away' | 'week' | 'game_id' | 'p_away' | 'p_home' | 'date_utc' | 'postseason' | 'round'>[]
+type Schedule = (Pick<GameForecast, 'home' | 'away' | 'week' | 'game_id' | 'p_away' | 'p_home' | 'postseason' | 'round'> & { kickoff: number | null })[]
 const chance = (p: number) => p === 0 ? '0%' : p === 1 ? '100%' : p < .001 ? '<0.1%' : p > .999 ? '>99.9%' : pct(p)
 const short = (conference: string) => conference.startsWith('A') ? 'AFC' : 'NFC'
 const current = (team: TeamProjection) => record(team.current_wins, team.current_losses, team.current_ties)
@@ -157,12 +157,12 @@ function Journey({ data, team, games }: { data: SeasonProjections; team: TeamPro
             <p className="muted">{path.samples.toLocaleString('en-US')} seasons finished with {wins} wins, including any ties. At least 200 samples are needed to show a rate.</p>
           </div>
         </>}
-        {games.length > 0 && <p className="kicker">Remaining schedule · {code} win chance</p>}
+        {games.length > 0 && <p className="kicker">Published schedule · {code} win chance</p>}
         <div className="remaining-list">
           {games.map(g => {
             const home = g.home === code, opponent = home ? g.away : g.home
             return <Link className="remaining" key={g.game_id} href={`/games/${g.game_id}`}>
-              <span>{g.postseason ? stage(g) : kickoffDay(g.date_utc)}</span>
+              <span>{g.postseason ? stage(g) + ' · ' : ''}{kickoffDay(g.kickoff)}</span>
               <TeamLogo abbreviation={opponent} size={22}/><b>{home ? 'vs' : '@'} {opponent}</b>
               <strong>{chance(home ? g.p_home : g.p_away)}</strong><ArrowUpRight size={14}/>
             </Link>
@@ -170,7 +170,7 @@ function Journey({ data, team, games }: { data: SeasonProjections; team: TeamPro
         </div>
         <div className="flex flex-wrap gap-x-6">
           <Link className="action-link" href={`/results/${data.season}?team=${code}`}>{code} results →</Link>
-          {games[0] && <Link className="action-link" href={`/lab?game=${games[0].game_id}`}>Explore next game →</Link>}
+          {games[0] && <Link className="action-link" href={`/games/${games[0].game_id}`}>Explore saved forecast →</Link>}
         </div>
       </div>
     </div>

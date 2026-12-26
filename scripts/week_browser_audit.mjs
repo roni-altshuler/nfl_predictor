@@ -1,4 +1,4 @@
-import { scheduleWeek, slateLabel } from './audit_schedule.mjs'
+import { confirmed, scheduleWeek, slateLabel } from './audit_schedule.mjs'
 /** Production week/detail audit using committed forecasts and controlled logo responses. */
 import assert from 'node:assert/strict'
 import fs from 'node:fs/promises'
@@ -137,6 +137,39 @@ try {
   assert.equal(await mark.locator('img').count(), 0, 'Broken image must be removed')
 
   const week = slate.getByRole('combobox', { name: 'Week', exact: true })
+  // Check every selected identity and its actual Eastern bucket, including a
+  // wholly undated slate. No time, date or day may be inferred from the week.
+  await slate.getByRole('combobox', {name:'Team',exact:true}).selectOption('')
+  for (const number of weeks) {
+    await week.selectOption(String(number))
+    const rows = forecast.games.filter(g => g.week === number)
+    const pending = slate.getByRole('region',{name:'Games with date and time TBD',exact:true})
+    const unknown = rows.filter(g => !confirmed(g))
+    assert.equal(await pending.count(), Number(unknown.length > 0))
+    assert.equal(await pending.locator('li a').count(), unknown.length)
+    if (unknown.length) {
+      assert.match(await pending.locator('h3').innerText(), /Date and time TBD/i)
+      assert.doesNotMatch(await pending.innerText(), /\b(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?:day)?\b|\d+:\d{2}|\bET\b/i)
+    }
+    for (const g of rows) {
+      const date = new Date(g.date_utc)
+      const zone = { timeZone:'America/New_York' }
+      const group = confirmed(g)
+        ? slate.getByRole('region',{name:'Games on '+date.toLocaleDateString('en-CA',zone),exact:true}) : pending
+      const card = group.locator('a[href="/games/'+g.game_id+'"]')
+      assert.equal(await card.count(), 1)
+      const stamp = confirmed(g)
+        ? date.toLocaleDateString('en-US',{...zone,weekday:'short',month:'short',day:'numeric'})+' · '+
+          date.toLocaleTimeString('en-US',{...zone,hour:'numeric',minute:'2-digit'})+' ET'
+        : 'Saved forecast · Kickoff TBD'
+      assert.equal(await card.getAttribute('aria-label'),g.away_name+' at '+g.home_name+', '+stamp+' — game detail')
+      assert.ok((await card.textContent()).includes(stamp))
+    }
+    console.log('Week',number,'verified',rows.length-unknown.length,'TBD',unknown.length)
+  }
+  // Restore the original entry in history before checking Back and Forward.
+  await page.goto(slateUrl)
+  await ready()
   await week.selectOption(String(weeks.at(-1)))
   assert.equal(await slate.getByRole('button', { name: 'Next week →', exact: true }).isDisabled(), true)
   await slate.getByRole('button', { name: '← Previous week', exact: true }).click()

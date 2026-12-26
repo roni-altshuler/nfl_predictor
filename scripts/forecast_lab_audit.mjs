@@ -1,3 +1,4 @@
+import { upcomingAt } from './audit_schedule.mjs'
 /** Real-artifact browser audit. Set BROWSER_TEST_MODULE_ROOT if using shared tooling. */
 import { createRequire } from 'node:module'
 import { auditHomeSlate } from './home_slate_audit.mjs'
@@ -28,7 +29,7 @@ try {
   const data=await response.json()
   const auditNow=process.env.AUDIT_USE_PUBLICATION_TIME==='1'?Date.parse(data.forecast.generated_at):Date.now()
   if(process.env.AUDIT_USE_PUBLICATION_TIME==='1') await page.clock.install({time:new Date(auditNow)})
-  const game=data.forecast.games.find(g=>Date.parse(g.date_utc)>auditNow)
+  const game=data.forecast.games.find(g=>upcomingAt(g, auditNow))
   assert.ok(game,'Need a real upcoming forecast to exercise the lab')
   await page.goto(`${base}/lab?game=${game.game_id}`,{waitUntil:'domcontentloaded'})
   await page.waitForFunction(()=>document.querySelector('select')?.value==='all')

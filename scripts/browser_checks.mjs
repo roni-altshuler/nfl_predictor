@@ -1,10 +1,11 @@
+import { upcomingAt } from './audit_schedule.mjs'
 import { spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 
 const forecast = JSON.parse(fs.readFileSync('backend/data/predictions/game_forecasts.json', 'utf8'))
 assert.ok(Array.isArray(forecast.games))
-const future = forecast.games.filter(game => Date.parse(game.date_utc) > Date.parse(forecast.generated_at))
+const future = forecast.games.filter(game => upcomingAt(game, Date.parse(forecast.generated_at)))
 const suites = ['college', 'season_journey', 'record_browser', 'leader_comparison']
 // January can have a single fixture or a gap while the next opponents are
 // determined. Only tests that require a game depend on its publication.

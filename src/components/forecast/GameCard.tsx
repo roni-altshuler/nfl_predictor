@@ -4,6 +4,7 @@ import { LiveBadge } from '@/components/live/LiveBadge'
 import { TeamLogo } from '@/components/primitives/TeamLogo'
 import type { GameForecast } from '@/lib/artifacts'
 import { kickoff, moneyline, pct, signed, spread } from '@/lib/format'
+import { kickoffTime } from '@/lib/kickoff'
 
 /**
  * One fixture, with the model's call and the market's beside it.
@@ -59,6 +60,7 @@ function Side({
 }
 
 export function GameCard({ game, riseIndex }: { game: GameForecast; riseIndex?: number }) {
+  const time = kickoffTime(game)
   const homeFavoured = game.p_home >= game.p_away
   const hasLine =
     game.market.spread_home !== null ||
@@ -71,11 +73,11 @@ export function GameCard({ game, riseIndex }: { game: GameForecast; riseIndex?: 
         riseIndex !== undefined ? ' rise' : ''
       }`}
       style={riseIndex !== undefined ? ({ '--rise-i': riseIndex } as React.CSSProperties) : undefined}
-      aria-label={`${game.away} at ${game.home}, week ${game.week} — full forecast`}
+      aria-label={`${game.away} at ${game.home}, week ${game.week} — full forecast · ${kickoff(time)}`}
     >
       <header className="mb-3 flex items-baseline justify-between gap-2">
         <span className="font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-tertiary)]">
-          {kickoff(game.date_utc)}
+          {kickoff(time)}
         </span>
         <span className="flex items-baseline gap-2">
           {game.neutral_site ? (
@@ -83,12 +85,12 @@ export function GameCard({ game, riseIndex }: { game: GameForecast; riseIndex?: 
               neutral
             </span>
           ) : null}
-          <LiveBadge
+          {time !== null && <LiveBadge
             gameId={game.game_id}
             kickoff={game.date_utc}
             away={game.away}
             home={game.home}
-          />
+          />}
         </span>
       </header>
 
