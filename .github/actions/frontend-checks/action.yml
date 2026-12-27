@@ -31,6 +31,8 @@ runs:
       run: npm run build
       env:
         NEXT_TELEMETRY_DISABLED: '1'
+        # Prerendered game pages use the same offline inputs as the browser server.
+        NODE_OPTIONS: '--require ./scripts/player_browser_fixture.cjs'
 
     - name: Install browser
       shell: bash
@@ -39,6 +41,11 @@ runs:
     - name: Verify production UI
       env:
         AUDIT_USE_PUBLICATION_TIME: '1'
+        NEXT_TELEMETRY_DISABLED: '1'
+        NODE_OPTIONS: '--require ./scripts/player_browser_fixture.cjs'
+        PLAYER_AUDIT_COMPARE_STATES: '1'
+        PLAYER_AUDIT_EXPECT_FIXTURE: '1'
+        BROWSER_EXECUTABLE_PATH: './scripts/offline-chromium.sh'
       shell: bash
       run: |
         npm start -- --hostname 127.0.0.1 --port 3012 > /tmp/nfl-preview.log 2>&1 &

@@ -1,11 +1,13 @@
-/** Opt-in local browser fixture. Never loaded by the application or a production job. */
+/** Test-only inputs for the validation build and local browser server. */
 const fixture = require('./fixtures/espn-player-summary.json')
 const archived = require('./fixtures/espn-archived-summary.json')
 const originalFetch = globalThis.fetch
 globalThis.fetch = async function (input, init) {
   const url = typeof input === 'string' ? input : input?.url || String(input)
-  if (/^https:\/\/[^/]*espn\.com\//.test(url)) {
-    const event = new URL(url).searchParams.get('event')
+  const target = new URL(url)
+  if (target.origin === 'https://site.web.api.espn.com' &&
+      target.pathname === '/apis/site/v2/sports/football/nfl/summary') {
+    const event = target.searchParams.get('event')
     if (process.env.PLAYER_AUDIT_SLOW_EVENT === event) await new Promise(resolve => setTimeout(resolve, 1500))
     if (event === fixture.header.id) return new Response(JSON.stringify(fixture), {
       status: 200, headers: { 'content-type': 'application/json', date: 'Tue, 06 Oct 2026 15:00:00 GMT' },
@@ -51,6 +53,10 @@ globalThis.fetch = async function (input, init) {
       return new Response(JSON.stringify(summary), { status: 200, headers: { 'content-type': 'application/json' } })
     }
     return new Response('Controlled source outage for local profile QA', { status: 503 })
+  }
+  // Keep local requests real. An unexpected URL must never reach a provider.
+  if (!['127.0.0.1', 'localhost', '[::1]'].includes(target.hostname)) {
+    return new Response(null, { status: 503 })
   }
   return originalFetch(input, init)
 }

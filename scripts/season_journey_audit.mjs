@@ -1,6 +1,7 @@
 import { upcomingAt } from './audit_schedule.mjs'
 /** Season-wide regression checks that also run between rounds and after the final. */
 import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import path from 'node:path'
 
@@ -47,19 +48,116 @@ async function check(page) {
   assert.deepEqual(errors, [])
 }
 
+async function visitor(width, options = {}) {
+  const page = await browser.newPage({viewport:{width, height:980}, reducedMotion:'reduce', ...options})
+  await page.route(url => url.protocol === 'https:' && url.origin !== new URL(base).origin, route => route.abort())
+  page.on('pageerror', error => errors.push(error.message))
+  page.on('console', msg => { if (msg.type() === 'error' && !/Failed to load resource|net::ERR_/i.test(msg.text())) errors.push(msg.text()) })
+  if (process.env.AUDIT_USE_PUBLICATION_TIME === '1') await page.clock.setFixedTime(new Date(forecast.generated_at))
+  const open = async url => assert.equal((await page.goto(base + url, {waitUntil:'domcontentloaded'})).status(), 200, url)
+  const select = name => page.getByRole('combobox', {name, exact:true})
+  const review = async g => {
+    await page.locator('.scores-ribbon button[aria-pressed=true][aria-label="Review '+g.away+' '+g.away_score+' at '+g.home+' '+g.home_score+'"]').waitFor()
+    assert.equal((await page.locator('.scoreline h2').innerText()).replace(/\s+/g, ' '), g.away+' '+g.away_score+' – '+g.home_score+' '+g.home)
+    assert.equal(await page.getByRole('link', {name:'Game details'}).getAttribute('href'), '/games/'+g.game_id)
+    assert.equal(await page.getByRole('link', {name:'Players & leaders'}).getAttribute('href'), '/games/'+g.game_id+'#players')
+  }
+  return { page, open, select, review }
+}
+
 try {
+  // Exercise missing box scores even after a season rolls into the archive.
+  const withoutBoxes = seasons.find(s => s.champion && s.season < season &&
+    !existsSync(path.resolve('backend/data/history', String(s.season), 'game_reviews.json')))
+  const history = data('history/season_'+withoutBoxes.season)
+  const final = history.games.find(g => g.round === 'super-bowl')
+  const origin = new URL(base)
+  assert.ok(['127.0.0.1', 'localhost', '[::1]'].includes(origin.hostname))
   for (const width of [320, 1440]) {
-    const page = await browser.newPage({viewport:{width, height:980}, reducedMotion:'reduce'})
-    await page.route(url => url.protocol === 'https:' && url.origin !== new URL(base).origin, route => route.abort())
-    page.on('pageerror', error => errors.push(error.message))
-    page.on('console', msg => { if (msg.type() === 'error' && !/Failed to load resource|net::ERR_/i.test(msg.text())) errors.push(msg.text()) })
-    if (process.env.AUDIT_USE_PUBLICATION_TIME === '1') await page.clock.setFixedTime(new Date(forecast.generated_at))
-    const open = async url => assert.equal((await page.goto(base + url, {waitUntil:'domcontentloaded'})).status(), 200, url)
-    const select = name => page.getByRole('combobox', {name, exact:true})
-    const review = async g => {
-      await page.locator('.scores-ribbon button[aria-pressed=true][aria-label="Review '+g.away+' '+g.away_score+' at '+g.home+' '+g.home_score+'"]').waitFor()
-      assert.equal((await page.locator('.scoreline h2').innerText()).replace(/\s+/g, ' '), g.away+' '+g.away_score+' – '+g.home_score+' '+g.home)
+    const { page, open, select, review } = await visitor(width, {serviceWorkers:'block'})
+    // Only prerendered results and their assets may reach Next. In particular,
+    // don't let box lookups or speculative game-detail prefetches call a provider.
+    const boxes = []
+    let boxStatus = 503
+    await page.route('**/*', route => {
+      const request = route.request()
+      const url = new URL(request.url())
+      if (url.origin !== origin.origin || request.method() !== 'GET') return route.abort()
+      const key = url.pathname
+      if (key.startsWith('/api/reviews/')) {
+        boxes.push(key)
+        return route.fulfill({status:boxStatus, body:''})
+      }
+      if (key.startsWith('/_next/static/') || key === '/results/'+history.season ||
+          key === '/results/'+season) return route.continue()
+      return route.fulfill({status:204})
+    })
+    const unavailableBox = async game => {
+      await review(game)
+      const stats = page.getByRole('region', {name:'Game statistics'})
+      await stats.getByText('A verified team box score is unavailable for this game.', {exact:true}).waitFor()
+      assert.equal(await stats.locator('table, .stat').count(), 0)
+      assert.deepEqual(boxes.splice(0), ['/api/reviews/'+history.season+'/'+game.game_id])
     }
+    // Shared IDs belong to this season. A stale filter must never substitute
+    // another final, including during reload or history traversal.
+    const playoff = history.games.find(g => g.round === 'wild-card')
+    const otherClub = history.standings.find(t => ![playoff.home, playoff.away].includes(t.abbreviation))
+    const route = '/results/'+history.season+'?game='+playoff.game_id
+    await open(route+'&team='+otherClub.abbreviation+'&stage=Regular%20season')
+    await unavailableBox(playoff)
+    assert.equal(await select('Team').inputValue(), '')
+    assert.equal(await select('Competition').inputValue(), '')
+    await page.getByText(/Filters that conflict/).waitFor()
+    await page.reload()
+    await unavailableBox(playoff)
+    await check(page)
+    boxStatus = 409 // Synthetic conflicting summary, never substitute another game's statistics.
+    await open(route+'&team='+playoff.away+'&stage=Playoffs')
+    await unavailableBox(playoff)
+    assert.equal(await select('Team').inputValue(), playoff.away)
+    assert.equal(await select('Competition').inputValue(), 'Playoffs')
+    const missing = page.getByRole('heading',{name:'Game review unavailable'})
+    const blocked = async () => {
+      await missing.waitFor()
+      assert.deepEqual(boxes, [])
+      assert.equal(await page.locator('.scores-ribbon, .review-grid, .score-hero, #main a[href^="/games/"], #main a[href^="/bracket"]').count(), 0)
+    }
+    const invalid = [
+      '/results/'+history.season+'?game=',
+      route+'&game='+final.game_id,
+      route+'&game='+playoff.game_id,
+      '/results/'+season+'?game='+final.game_id,
+    ]
+    if (forecast.games.length) invalid.push('/results/'+season+'?game='+forecast.games[0].game_id)
+    for (const url of invalid) {
+      await open(url)
+      await blocked()
+    }
+    await check(page)
+    const browse = page.getByRole('link', {name:'Browse '+season+' results'})
+    await browse.focus()
+    await page.keyboard.press('Enter')
+    await page.waitForURL(base+'/results/'+season)
+    const recovered = async () => {
+      if (recent) {
+        await review(recent)
+        await page.getByRole('region', {name:'Game statistics'}).getByRole('status').waitFor({state:'hidden'})
+      }
+      for (const key of boxes.splice(0)) assert.equal(key, '/api/reviews/'+season+'/'+recent.game_id)
+    }
+    await recovered()
+    await page.goBack()
+    await blocked()
+    await page.goForward()
+    await recovered()
+    assert.deepEqual(errors, [])
+    await page.close()
+    console.log(width, 'Isolated shared reviews passed', playoff.game_id, 'missing and conflicting boxes,', invalid.length, 'invalid links')
+  }
+
+  for (const width of [320, 1440]) {
+    const { page, open, select, review } = await visitor(width)
     await open('/')
     await page.locator('.pulse-bowl').waitFor()
     if (recent) {
