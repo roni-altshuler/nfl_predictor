@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "generated_at": "2026-12-26T16:48:25+00:00",
+  "generated_at": "2026-12-27T17:18:18+00:00",
   "carryover_applied": true,
   "teams": [
     {
@@ -60,14 +60,6 @@
       "elo": 1610.5
     },
     {
-      "team_id": 21,
-      "name": "Minnesota Vikings",
-      "abbreviation": "MIN",
-      "conference": "National Football Conference",
-      "division": "NFC North",
-      "elo": 1604.5
-    },
-    {
       "team_id": 19,
       "name": "Los Angeles Rams",
       "abbreviation": "LAR",
@@ -92,12 +84,12 @@
       "elo": 1572.4
     },
     {
-      "team_id": 27,
-      "name": "Pittsburgh Steelers",
-      "abbreviation": "PIT",
-      "conference": "American Football Conference",
-      "division": "AFC North",
-      "elo": 1551.8
+      "team_id": 21,
+      "name": "Minnesota Vikings",
+      "abbreviation": "MIN",
+      "conference": "National Football Conference",
+      "division": "NFC North",
+      "elo": 1569.7
     },
     {
       "team_id": 7,
@@ -105,7 +97,15 @@
       "abbreviation": "CIN",
       "conference": "American Football Conference",
       "division": "AFC North",
-      "elo": 1548.3
+      "elo": 1567.4
+    },
+    {
+      "team_id": 27,
+      "name": "Pittsburgh Steelers",
+      "abbreviation": "PIT",
+      "conference": "American Football Conference",
+      "division": "AFC North",
+      "elo": 1551.8
     },
     {
       "team_id": 12,
@@ -140,20 +140,20 @@
       "elo": 1493.5
     },
     {
+      "team_id": 32,
+      "name": "Washington Commanders",
+      "abbreviation": "WSH",
+      "conference": "National Football Conference",
+      "division": "NFC East",
+      "elo": 1486.9
+    },
+    {
       "team_id": 8,
       "name": "Cleveland Browns",
       "abbreviation": "CLE",
       "conference": "American Football Conference",
       "division": "AFC North",
       "elo": 1474.1
-    },
-    {
-      "team_id": 32,
-      "name": "Washington Commanders",
-      "abbreviation": "WSH",
-      "conference": "National Football Conference",
-      "division": "NFC East",
-      "elo": 1452.2
     },
     {
       "team_id": 9,
@@ -204,20 +204,20 @@
       "elo": 1387.5
     },
     {
-      "team_id": 14,
-      "name": "Indianapolis Colts",
-      "abbreviation": "IND",
-      "conference": "American Football Conference",
-      "division": "AFC South",
-      "elo": 1385.9
-    },
-    {
       "team_id": 18,
       "name": "Los Angeles Chargers",
       "abbreviation": "LAC",
       "conference": "American Football Conference",
       "division": "AFC West",
       "elo": 1373.9
+    },
+    {
+      "team_id": 14,
+      "name": "Indianapolis Colts",
+      "abbreviation": "IND",
+      "conference": "American Football Conference",
+      "division": "AFC South",
+      "elo": 1366.8
     },
     {
       "team_id": 17,
