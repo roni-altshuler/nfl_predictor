@@ -17,19 +17,35 @@ interface Props {
   teams: { code: string; name: string }[]
 }
 
-export function ResultsExplorer({ season, seasons, games, teams }: Props) {
-  const router = useRouter()
+export function ResultsExplorer(props: Props) {
   const params = useExplorerQuery()
-  const team = teams.find(t => t.code === params?.get('team'))?.code ?? ''
+  // Static HTML has no query. Do not show or fetch another game's box score
+  // while a shared review is still resolving.
+  if (!params) return <p role="status">Loading season results…
+    <noscript> Enable JavaScript for game reviews or <Link href={`/seasons/${props.season}/games`}>browse recorded results</Link>.</noscript>
+  </p>
+  return <SeasonReviews {...props} params={params} />
+}
+
+function SeasonReviews({ season, seasons, games, teams, params }: Props & {
+  params: Pick<URLSearchParams, 'get' | 'getAll'>
+}) {
+  const router = useRouter()
+  const ids = params.getAll('game')
+  const matches = ids.length === 1 && ids[0] ? games.filter(g => g.game_id === ids[0]) : []
+  const requested = matches.length === 1 ? matches[0] : undefined
+  const teamFilter = teams.find(t => t.code === params.get('team'))?.code ?? ''
+  const team = !requested || requested.home === teamFilter || requested.away === teamFilter ? teamFilter : ''
   const phaseOf = (g: Result) => g.preseason ? 'Preseason' : g.postseason ? 'Playoffs' : 'Regular season'
   const phases = [...new Set(games.map(phaseOf))].reverse()
-  const requested = games.find(g => g.game_id === params?.get('game'))
-  const phase = phases.find(p => p === params?.get('stage') && (!requested || phaseOf(requested) === p)) ?? ''
+  const phaseFilter = phases.find(p => p === params.get('stage')) ?? ''
+  const phase = !requested || phaseOf(requested) === phaseFilter ? phaseFilter : ''
   const available = games.filter(g => (!phase || phaseOf(g) === phase) && (!team || g.away === team || g.home === team))
-  const current = available.find(g => g.game_id === params?.get('game')) ?? available[0]
+  // Only browsing without a game parameter may default to the latest final.
+  const current = ids.length ? requested : available[0]
   const stages = [...new Set(available.map(stage))].reverse()
   const selected = current && stage(current)
-  const index = stages.indexOf(selected)
+  const index = stages.indexOf(selected ?? '')
   const slate = available.filter(g => stage(g) === selected)
   const ribbon = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -49,11 +65,23 @@ export function ResultsExplorer({ season, seasons, games, teams }: Props) {
   }
   const goTo = (value: string) => select(available.find(g => stage(g) === value))
 
+  if (ids.length && !requested) return <section className="card panel space-y-3">
+    <p className="kicker">{season} NFL · Game reviews</p>
+    <h1 className="feature-title">Game review unavailable</h1>
+    <p role="status">{ids.length !== 1 || !ids[0].trim()
+      ? 'This link needs a single game ID.'
+      : matches.length ? 'More than one recorded final matches this game ID.'
+        : `No matching final is available in the saved ${season} results.`}</p>
+    <Link className="action-link" href={`/results/${season}`}>Browse {season} results →</Link>
+  </section>
+
   return <div className="hub">
     <header className="hub-heading">
       <div><p className="kicker">NFL · {games.length} finals</p><h1>Game reviews</h1></div>
       <Link href={`/seasons/${season}`} className="action-link"><History size={16} /> {season} standings & bracket</Link>
     </header>
+    {(teamFilter !== team || phaseFilter !== phase) &&
+      <p role="status" className="muted">Showing the linked game. Filters that conflict with it were ignored.</p>}
     <div className="review-filters">
       <label>Season<select value={season} onChange={e => router.push(`/results/${e.target.value}${team ? '?team=' + team : ''}`)}>
         {seasons.map(year => <option key={year}>{year}</option>)}</select></label>

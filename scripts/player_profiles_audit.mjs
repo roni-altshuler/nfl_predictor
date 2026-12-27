@@ -16,7 +16,8 @@ const capturedForecast = forecast.games.find(game => game.game_id === fixture.he
 const profileGame = capturedForecast ?? Object.values(meetingIndex.meetings).flat().find(row => row.game_id === fixture.header.id) ?? archivedEvent(fixture.header.id)
 assert.ok(profileGame, 'Captured response must still refer to an already-published event')
 const game = capturedForecast ?? forecast.games[0]
-const otherGame = forecast.games.find(row => row.game_id !== game.game_id) ?? archiveGame
+// A one-game slate still needs an outage. archiveGame is the populated profile control.
+const otherGame = forecast.games.find(row => row.game_id !== game.game_id) ?? archivedEvent('401127974')
 const base = process.env.BASE_URL || 'http://127.0.0.1:3012'
 const output = process.env.PLAYER_AUDIT_OUTPUT || '/tmp/nfl-player-profile-audit'
 const controlled = process.env.PLAYER_AUDIT_EXPECT_FIXTURE === '1'
