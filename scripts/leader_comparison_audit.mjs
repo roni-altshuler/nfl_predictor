@@ -112,14 +112,22 @@ try {
     let filterRequests = []
     if (populated) {
       await board.locator('[data-comparison-ready="true"]').waitFor()
-      const focus = await picker.evaluate(element => ({ height: element.getBoundingClientRect().height,
-        focused: document.activeElement === element, outline: getComputedStyle(element).outlineStyle,
-        outlineWidth: getComputedStyle(element).outlineWidth }))
+      const focus = await picker.evaluate(async element => {
+        // Reduced motion still transitions Chromium's default 3px outline for
+        // 0.01ms. Measure the settled keyboard ring, never an intermediate frame.
+        const active = document.activeElement === element
+        const ring = element.getAnimations().filter(a => a instanceof CSSTransition && a.transitionProperty.startsWith('outline'))
+        await Promise.all(ring.map(a => a.finished))
+        const style = getComputedStyle(element)
+        return { height: element.getBoundingClientRect().height, focused: active && document.activeElement === element,
+          outline: style.outlineStyle, outlineWidth: style.outlineWidth, offset: style.outlineOffset }
+      })
       assert.ok(focus.height >= 44)
       if (controlled) {
         assert.equal(focus.focused, true)
         assert.equal(focus.outline, 'solid')
         assert.equal(focus.outlineWidth, '2px')
+        assert.equal(focus.offset, '2px')
         assert.match(await board.innerText(), /Oct 4, 2026 · Kickoff time unavailable/)
         assert.match(await board.innerText(), /Oct 4, 2026, 8:11 PM UTC/)
         const onRequest = request => {
