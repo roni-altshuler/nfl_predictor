@@ -1,10 +1,10 @@
 {
   "season": 2026,
-  "generated_at": "2026-12-27T17:18:18+00:00",
-  "computed_at": "2026-12-27T17:18:25+00:00",
+  "generated_at": "2026-12-28T21:24:56+00:00",
+  "computed_at": "2026-12-28T21:25:06+00:00",
   "model_version": "nfl-margin-lattice-1",
   "simulation_version": "nfl-season-h2h-2",
-  "forecast_sha256": "4e4f83dd7695082498803b35a3e05b5fd7358e4dec80d6d0561984192f9d605a",
+  "forecast_sha256": "98e424a06544dd004cc82356c7853c8da49c98d09a9b43d0b6cc7f13542e4520",
   "simulations": 20000,
   "min_branch_samples": 200,
   "method": "conditional_simulation",
@@ -17,7 +17,7 @@
       "name": "Buffalo Bills",
       "p_playoffs": 1.0,
       "p_division": 1.0,
-      "p_championship": 0.3201
+      "p_championship": 0.3356
     },
     {
       "team_id": 28,
@@ -25,15 +25,15 @@
       "name": "San Francisco 49ers",
       "p_playoffs": 1.0,
       "p_division": 1.0,
-      "p_championship": 0.2626
+      "p_championship": 0.20465
     },
     {
       "team_id": 6,
       "abbreviation": "CHI",
       "name": "Chicago Bears",
       "p_playoffs": 1.0,
-      "p_division": 0.6279,
-      "p_championship": 0.08935
+      "p_division": 0.6275,
+      "p_championship": 0.09785
     },
     {
       "team_id": 15,
@@ -41,63 +41,47 @@
       "name": "Jacksonville Jaguars",
       "p_playoffs": 1.0,
       "p_division": 1.0,
-      "p_championship": 0.06905
+      "p_championship": 0.0867
     },
     {
       "team_id": 11,
       "abbreviation": "DET",
       "name": "Detroit Lions",
       "p_playoffs": 1.0,
-      "p_division": 0.3721,
-      "p_championship": 0.0593
+      "p_division": 0.3725,
+      "p_championship": 0.0658
     },
     {
       "team_id": 29,
       "abbreviation": "SEA",
       "name": "Seattle Seahawks",
-      "p_playoffs": 0.95575,
+      "p_playoffs": 0.9495,
       "p_division": 0.0,
-      "p_championship": 0.05675
+      "p_championship": 0.0563
     },
     {
       "team_id": 10,
       "abbreviation": "DEN",
       "name": "Denver Broncos",
-      "p_playoffs": 0.9994,
-      "p_division": 0.9212,
-      "p_championship": 0.0466
-    },
-    {
-      "team_id": 7,
-      "abbreviation": "CIN",
-      "name": "Cincinnati Bengals",
-      "p_playoffs": 0.9745,
-      "p_division": 0.7551,
-      "p_championship": 0.0198
-    },
-    {
-      "team_id": 21,
-      "abbreviation": "MIN",
-      "name": "Minnesota Vikings",
-      "p_playoffs": 0.96725,
-      "p_division": 0.0,
-      "p_championship": 0.01765
+      "p_playoffs": 1.0,
+      "p_division": 0.87605,
+      "p_championship": 0.048
     },
     {
       "team_id": 16,
       "abbreviation": "KC",
       "name": "Kansas City Chiefs",
-      "p_playoffs": 0.90435,
-      "p_division": 0.0788,
-      "p_championship": 0.0147
+      "p_playoffs": 0.9987,
+      "p_division": 0.12395,
+      "p_championship": 0.0281
     },
     {
-      "team_id": 22,
-      "abbreviation": "NE",
-      "name": "New England Patriots",
-      "p_playoffs": 0.83045,
-      "p_division": 0.0,
-      "p_championship": 0.0138
+      "team_id": 7,
+      "abbreviation": "CIN",
+      "name": "Cincinnati Bengals",
+      "p_playoffs": 0.99355,
+      "p_division": 0.92855,
+      "p_championship": 0.0218
     },
     {
       "team_id": 5,
@@ -105,55 +89,71 @@
       "name": "Carolina Panthers",
       "p_playoffs": 1.0,
       "p_division": 1.0,
-      "p_championship": 0.01115
+      "p_championship": 0.01975
     },
     {
-      "team_id": 27,
-      "abbreviation": "PIT",
-      "name": "Pittsburgh Steelers",
-      "p_playoffs": 0.8368,
-      "p_division": 0.13955,
-      "p_championship": 0.0104
+      "team_id": 21,
+      "abbreviation": "MIN",
+      "name": "Minnesota Vikings",
+      "p_playoffs": 0.96105,
+      "p_division": 0.0,
+      "p_championship": 0.01595
     },
     {
       "team_id": 24,
       "abbreviation": "NYG",
       "name": "New York Giants",
-      "p_playoffs": 0.85515,
-      "p_division": 0.85515,
-      "p_championship": 0.00595
+      "p_playoffs": 0.8623,
+      "p_division": 0.8623,
+      "p_championship": 0.0059
     },
     {
-      "team_id": 32,
-      "abbreviation": "WSH",
-      "name": "Washington Commanders",
-      "p_playoffs": 0.14485,
-      "p_division": 0.14485,
-      "p_championship": 0.00115
+      "team_id": 27,
+      "abbreviation": "PIT",
+      "name": "Pittsburgh Steelers",
+      "p_playoffs": 0.8474,
+      "p_division": 0.03035,
+      "p_championship": 0.0055
+    },
+    {
+      "team_id": 22,
+      "abbreviation": "NE",
+      "name": "New England Patriots",
+      "p_playoffs": 0.8093,
+      "p_division": 0.0,
+      "p_championship": 0.0054
     },
     {
       "team_id": 8,
       "abbreviation": "CLE",
       "name": "Cleveland Browns",
-      "p_playoffs": 0.4545,
-      "p_division": 0.10535,
+      "p_playoffs": 0.35105,
+      "p_division": 0.0411,
       "p_championship": 0.0011
+    },
+    {
+      "team_id": 32,
+      "abbreviation": "WSH",
+      "name": "Washington Commanders",
+      "p_playoffs": 0.1377,
+      "p_division": 0.1377,
+      "p_championship": 0.00095
     },
     {
       "team_id": 19,
       "abbreviation": "LAR",
       "name": "Los Angeles Rams",
-      "p_playoffs": 0.03275,
+      "p_playoffs": 0.03895,
       "p_division": 0.0,
-      "p_championship": 0.00035
+      "p_championship": 0.0004
     },
     {
       "team_id": 12,
       "abbreviation": "GB",
       "name": "Green Bay Packers",
-      "p_playoffs": 0.04425,
+      "p_playoffs": 0.0505,
       "p_division": 0.0,
-      "p_championship": 0.0002
+      "p_championship": 0.00025
     },
     {
       "team_id": 1,
@@ -270,12 +270,12 @@
   ],
   "games": [
     {
-      "game_id": "401873144",
-      "home_team_id": 27,
-      "away_team_id": 5,
+      "game_id": "401873155",
+      "home_team_id": 11,
+      "away_team_id": 24,
       "branches": {
         "home": {
-          "samples": 11641,
+          "samples": 14740,
           "available": true,
           "teams": [
             {
@@ -285,7 +285,7 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.00033
+                0.000261
               ]
             },
             {
@@ -295,7 +295,7 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.00033
+                0.000261
               ]
             },
             {
@@ -305,57 +305,57 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.00033
+                0.000261
               ]
             },
             {
               "team_id": 4,
               "p_playoffs": 1.0,
               "p_division": 1.0,
-              "p_championship": 0.317842,
+              "p_championship": 0.337178,
               "playoff_mc_interval": [
-                0.99967,
-                1.0
+                0.999739,
+                1
               ]
             },
             {
               "team_id": 5,
               "p_playoffs": 1.0,
               "p_division": 1.0,
-              "p_championship": 0.011425,
+              "p_championship": 0.019335,
               "playoff_mc_interval": [
-                0.99967,
-                1.0
+                0.999739,
+                1
               ]
             },
             {
               "team_id": 6,
               "p_playoffs": 1.0,
-              "p_division": 0.627352,
-              "p_championship": 0.088566,
+              "p_division": 0.601832,
+              "p_championship": 0.098779,
               "playoff_mc_interval": [
-                0.99967,
-                1.0
+                0.999739,
+                1
               ]
             },
             {
               "team_id": 7,
-              "p_playoffs": 0.967357,
-              "p_division": 0.701228,
-              "p_championship": 0.019586,
+              "p_playoffs": 0.992944,
+              "p_division": 0.926594,
+              "p_championship": 0.021167,
               "playoff_mc_interval": [
-                0.963971,
-                0.970434
+                0.991459,
+                0.994173
               ]
             },
             {
               "team_id": 8,
-              "p_playoffs": 0.397474,
-              "p_division": 0.076024,
-              "p_championship": 0.001031,
+              "p_playoffs": 0.352849,
+              "p_division": 0.04213,
+              "p_championship": 0.001221,
               "playoff_mc_interval": [
-                0.38862,
-                0.406397
+                0.345174,
+                0.360601
               ]
             },
             {
@@ -365,701 +365,37 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.00033
-              ]
-            },
-            {
-              "team_id": 10,
-              "p_playoffs": 0.998969,
-              "p_division": 0.919165,
-              "p_championship": 0.047505,
-              "playoff_mc_interval": [
-                0.998199,
-                0.99941
-              ]
-            },
-            {
-              "team_id": 11,
-              "p_playoffs": 1.0,
-              "p_division": 0.372648,
-              "p_championship": 0.057383,
-              "playoff_mc_interval": [
-                0.99967,
-                1.0
-              ]
-            },
-            {
-              "team_id": 12,
-              "p_playoffs": 0.04467,
-              "p_division": 0.0,
-              "p_championship": 0.000172,
-              "playoff_mc_interval": [
-                0.041065,
-                0.048575
-              ]
-            },
-            {
-              "team_id": 13,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.00033
-              ]
-            },
-            {
-              "team_id": 14,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.00033
-              ]
-            },
-            {
-              "team_id": 15,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.069238,
-              "playoff_mc_interval": [
-                0.99967,
-                1.0
-              ]
-            },
-            {
-              "team_id": 16,
-              "p_playoffs": 0.882656,
-              "p_division": 0.080835,
-              "p_championship": 0.014432,
-              "playoff_mc_interval": [
-                0.876683,
-                0.888377
-              ]
-            },
-            {
-              "team_id": 17,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.00033
-              ]
-            },
-            {
-              "team_id": 18,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.00033
-              ]
-            },
-            {
-              "team_id": 19,
-              "p_playoffs": 0.032471,
-              "p_division": 0.0,
-              "p_championship": 0.000344,
-              "playoff_mc_interval": [
-                0.029403,
-                0.035849
-              ]
-            },
-            {
-              "team_id": 20,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.00033
-              ]
-            },
-            {
-              "team_id": 21,
-              "p_playoffs": 0.967529,
-              "p_division": 0.0,
-              "p_championship": 0.016751,
-              "playoff_mc_interval": [
-                0.964151,
-                0.970597
-              ]
-            },
-            {
-              "team_id": 22,
-              "p_playoffs": 0.814707,
-              "p_division": 0.0,
-              "p_championship": 0.012456,
-              "playoff_mc_interval": [
-                0.807545,
-                0.821661
-              ]
-            },
-            {
-              "team_id": 23,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.00033
-              ]
-            },
-            {
-              "team_id": 24,
-              "p_playoffs": 0.855597,
-              "p_division": 0.855597,
-              "p_championship": 0.005584,
-              "playoff_mc_interval": [
-                0.849094,
-                0.861865
-              ]
-            },
-            {
-              "team_id": 25,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.00033
-              ]
-            },
-            {
-              "team_id": 26,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.00033
-              ]
-            },
-            {
-              "team_id": 27,
-              "p_playoffs": 0.938837,
-              "p_division": 0.222747,
-              "p_championship": 0.012026,
-              "playoff_mc_interval": [
-                0.934337,
-                0.943047
-              ]
-            },
-            {
-              "team_id": 28,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.266644,
-              "playoff_mc_interval": [
-                0.99967,
-                1.0
-              ]
-            },
-            {
-              "team_id": 29,
-              "p_playoffs": 0.95533,
-              "p_division": 0.0,
-              "p_championship": 0.057727,
-              "playoff_mc_interval": [
-                0.951425,
-                0.958935
-              ]
-            },
-            {
-              "team_id": 30,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.00033
-              ]
-            },
-            {
-              "team_id": 31,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.00033
-              ]
-            },
-            {
-              "team_id": 32,
-              "p_playoffs": 0.144403,
-              "p_division": 0.144403,
-              "p_championship": 0.001289,
-              "playoff_mc_interval": [
-                0.138135,
-                0.150906
-              ]
-            }
-          ]
-        },
-        "away": {
-          "samples": 8274,
-          "available": true,
-          "teams": [
-            {
-              "team_id": 1,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000464
-              ]
-            },
-            {
-              "team_id": 2,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000464
-              ]
-            },
-            {
-              "team_id": 3,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000464
-              ]
-            },
-            {
-              "team_id": 4,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.323544,
-              "playoff_mc_interval": [
-                0.999536,
-                1
-              ]
-            },
-            {
-              "team_id": 5,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.010877,
-              "playoff_mc_interval": [
-                0.999536,
-                1
-              ]
-            },
-            {
-              "team_id": 6,
-              "p_playoffs": 1.0,
-              "p_division": 0.628475,
-              "p_championship": 0.090404,
-              "playoff_mc_interval": [
-                0.999536,
-                1
-              ]
-            },
-            {
-              "team_id": 7,
-              "p_playoffs": 0.985013,
-              "p_division": 0.832125,
-              "p_championship": 0.020184,
-              "playoff_mc_interval": [
-                0.982161,
-                0.987415
-              ]
-            },
-            {
-              "team_id": 8,
-              "p_playoffs": 0.532753,
-              "p_division": 0.145637,
-              "p_championship": 0.001209,
-              "playoff_mc_interval": [
-                0.52199,
-                0.543486
-              ]
-            },
-            {
-              "team_id": 9,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000464
+                0.000261
               ]
             },
             {
               "team_id": 10,
               "p_playoffs": 1.0,
-              "p_division": 0.923737,
-              "p_championship": 0.044598,
+              "p_division": 0.876255,
+              "p_championship": 0.046811,
               "playoff_mc_interval": [
-                0.999536,
+                0.999739,
                 1
               ]
             },
             {
               "team_id": 11,
               "p_playoffs": 1.0,
-              "p_division": 0.371525,
-              "p_championship": 0.062364,
-              "playoff_mc_interval": [
-                0.999536,
-                1
-              ]
-            },
-            {
-              "team_id": 12,
-              "p_playoffs": 0.043752,
-              "p_division": 0.0,
-              "p_championship": 0.000242,
-              "playoff_mc_interval": [
-                0.039552,
-                0.048375
-              ]
-            },
-            {
-              "team_id": 13,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000464
-              ]
-            },
-            {
-              "team_id": 14,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000464
-              ]
-            },
-            {
-              "team_id": 15,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
+              "p_division": 0.398168,
               "p_championship": 0.069132,
               "playoff_mc_interval": [
-                0.999536,
-                1
-              ]
-            },
-            {
-              "team_id": 16,
-              "p_playoffs": 0.934977,
-              "p_division": 0.076263,
-              "p_championship": 0.014987,
-              "playoff_mc_interval": [
-                0.92946,
-                0.940091
-              ]
-            },
-            {
-              "team_id": 17,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000464
-              ]
-            },
-            {
-              "team_id": 18,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000464
-              ]
-            },
-            {
-              "team_id": 19,
-              "p_playoffs": 0.033237,
-              "p_division": 0.0,
-              "p_championship": 0.000363,
-              "playoff_mc_interval": [
-                0.029586,
-                0.037321
-              ]
-            },
-            {
-              "team_id": 20,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000464
-              ]
-            },
-            {
-              "team_id": 21,
-              "p_playoffs": 0.966763,
-              "p_division": 0.0,
-              "p_championship": 0.018975,
-              "playoff_mc_interval": [
-                0.962679,
-                0.970414
-              ]
-            },
-            {
-              "team_id": 22,
-              "p_playoffs": 0.852913,
-              "p_division": 0.0,
-              "p_championship": 0.015712,
-              "playoff_mc_interval": [
-                0.845117,
-                0.860381
-              ]
-            },
-            {
-              "team_id": 23,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000464
-              ]
-            },
-            {
-              "team_id": 24,
-              "p_playoffs": 0.854605,
-              "p_division": 0.854605,
-              "p_championship": 0.006164,
-              "playoff_mc_interval": [
-                0.846845,
-                0.862036
-              ]
-            },
-            {
-              "team_id": 25,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000464
-              ]
-            },
-            {
-              "team_id": 26,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000464
-              ]
-            },
-            {
-              "team_id": 27,
-              "p_playoffs": 0.694344,
-              "p_division": 0.022238,
-              "p_championship": 0.007977,
-              "playoff_mc_interval": [
-                0.684329,
-                0.704178
-              ]
-            },
-            {
-              "team_id": 28,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.256587,
-              "playoff_mc_interval": [
-                0.999536,
-                1
-              ]
-            },
-            {
-              "team_id": 29,
-              "p_playoffs": 0.956248,
-              "p_division": 0.0,
-              "p_championship": 0.055717,
-              "playoff_mc_interval": [
-                0.951625,
-                0.960448
-              ]
-            },
-            {
-              "team_id": 30,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000464
-              ]
-            },
-            {
-              "team_id": 31,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000464
-              ]
-            },
-            {
-              "team_id": 32,
-              "p_playoffs": 0.145395,
-              "p_division": 0.145395,
-              "p_championship": 0.000967,
-              "playoff_mc_interval": [
-                0.137964,
-                0.153155
-              ]
-            }
-          ]
-        },
-        "tie": {
-          "samples": 85,
-          "available": false,
-          "teams": []
-        }
-      }
-    },
-    {
-      "game_id": "401873146",
-      "home_team_id": 2,
-      "away_team_id": 30,
-      "branches": {
-        "home": {
-          "samples": 9441,
-          "available": true,
-          "teams": [
-            {
-              "team_id": 1,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000407
-              ]
-            },
-            {
-              "team_id": 2,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000407
-              ]
-            },
-            {
-              "team_id": 3,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000407
-              ]
-            },
-            {
-              "team_id": 4,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.325495,
-              "playoff_mc_interval": [
-                0.999593,
-                1
-              ]
-            },
-            {
-              "team_id": 5,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.010062,
-              "playoff_mc_interval": [
-                0.999593,
-                1
-              ]
-            },
-            {
-              "team_id": 6,
-              "p_playoffs": 1.0,
-              "p_division": 0.635102,
-              "p_championship": 0.086537,
-              "playoff_mc_interval": [
-                0.999593,
-                1
-              ]
-            },
-            {
-              "team_id": 7,
-              "p_playoffs": 0.974049,
-              "p_division": 0.760301,
-              "p_championship": 0.018218,
-              "playoff_mc_interval": [
-                0.970644,
-                0.977069
-              ]
-            },
-            {
-              "team_id": 8,
-              "p_playoffs": 0.449105,
-              "p_division": 0.104332,
-              "p_championship": 0.001589,
-              "playoff_mc_interval": [
-                0.439094,
-                0.459157
-              ]
-            },
-            {
-              "team_id": 9,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000407
-              ]
-            },
-            {
-              "team_id": 10,
-              "p_playoffs": 0.999364,
-              "p_division": 0.921513,
-              "p_championship": 0.048194,
-              "playoff_mc_interval": [
-                0.998614,
-                0.999709
-              ]
-            },
-            {
-              "team_id": 11,
-              "p_playoffs": 1.0,
-              "p_division": 0.364898,
-              "p_championship": 0.058892,
-              "playoff_mc_interval": [
-                0.999593,
+                0.999739,
                 1
               ]
             },
             {
               "team_id": 12,
-              "p_playoffs": 0.046182,
+              "p_playoffs": 0.050475,
               "p_division": 0.0,
-              "p_championship": 0.000424,
+              "p_championship": 0.000271,
               "playoff_mc_interval": [
-                0.042129,
-                0.050603
+                0.047056,
+                0.054128
               ]
             },
             {
@@ -1069,7 +405,7 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.000407
+                0.000261
               ]
             },
             {
@@ -1079,27 +415,27 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.000407
+                0.000261
               ]
             },
             {
               "team_id": 15,
               "p_playoffs": 1.0,
               "p_division": 1.0,
-              "p_championship": 0.071497,
+              "p_championship": 0.086974,
               "playoff_mc_interval": [
-                0.999593,
+                0.999739,
                 1
               ]
             },
             {
               "team_id": 16,
-              "p_playoffs": 0.908908,
-              "p_division": 0.078487,
-              "p_championship": 0.014935,
+              "p_playoffs": 0.998643,
+              "p_division": 0.123745,
+              "p_championship": 0.028223,
               "playoff_mc_interval": [
-                0.902936,
-                0.914547
+                0.997905,
+                0.999121
               ]
             },
             {
@@ -1109,7 +445,7 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.000407
+                0.000261
               ]
             },
             {
@@ -1119,17 +455,17 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.000407
+                0.000261
               ]
             },
             {
               "team_id": 19,
-              "p_playoffs": 0.032306,
+              "p_playoffs": 0.039756,
               "p_division": 0.0,
-              "p_championship": 0.000212,
+              "p_championship": 0.000407,
               "playoff_mc_interval": [
-                0.028925,
-                0.036067
+                0.03672,
+                0.043032
               ]
             },
             {
@@ -1139,27 +475,27 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.000407
+                0.000261
               ]
             },
             {
               "team_id": 21,
-              "p_playoffs": 0.967694,
+              "p_playoffs": 0.960244,
               "p_division": 0.0,
-              "p_championship": 0.016206,
+              "p_championship": 0.015604,
               "playoff_mc_interval": [
-                0.963933,
-                0.971075
+                0.956968,
+                0.96328
               ]
             },
             {
               "team_id": 22,
-              "p_playoffs": 0.827984,
+              "p_playoffs": 0.808887,
               "p_division": 0.0,
-              "p_championship": 0.015041,
+              "p_championship": 0.005427,
               "playoff_mc_interval": [
-                0.820239,
-                0.835463
+                0.80246,
+                0.815154
               ]
             },
             {
@@ -1169,17 +505,17 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.000407
+                0.000261
               ]
             },
             {
               "team_id": 24,
-              "p_playoffs": 0.858913,
-              "p_division": 0.858913,
-              "p_championship": 0.005402,
+              "p_playoffs": 0.822727,
+              "p_division": 0.822727,
+              "p_championship": 0.006106,
               "playoff_mc_interval": [
-                0.851745,
-                0.865789
+                0.816478,
+                0.828808
               ]
             },
             {
@@ -1189,7 +525,7 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.000407
+                0.000261
               ]
             },
             {
@@ -1199,37 +535,37 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.000407
+                0.000261
               ]
             },
             {
               "team_id": 27,
-              "p_playoffs": 0.840589,
-              "p_division": 0.135367,
-              "p_championship": 0.010062,
+              "p_playoffs": 0.846676,
+              "p_division": 0.031275,
+              "p_championship": 0.005699,
               "playoff_mc_interval": [
-                0.833066,
-                0.847834
+                0.840769,
+                0.852402
               ]
             },
             {
               "team_id": 28,
               "p_playoffs": 1.0,
               "p_division": 1.0,
-              "p_championship": 0.260142,
+              "p_championship": 0.200814,
               "playoff_mc_interval": [
-                0.999593,
+                0.999739,
                 1
               ]
             },
             {
               "team_id": 29,
-              "p_playoffs": 0.953818,
+              "p_playoffs": 0.949525,
               "p_division": 0.0,
-              "p_championship": 0.055926,
+              "p_championship": 0.055767,
               "playoff_mc_interval": [
-                0.949397,
-                0.957871
+                0.945872,
+                0.952944
               ]
             },
             {
@@ -1239,7 +575,7 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.000407
+                0.000261
               ]
             },
             {
@@ -1249,23 +585,23 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.000407
+                0.000261
               ]
             },
             {
               "team_id": 32,
-              "p_playoffs": 0.141087,
-              "p_division": 0.141087,
-              "p_championship": 0.001165,
+              "p_playoffs": 0.177273,
+              "p_division": 0.177273,
+              "p_championship": 0.001085,
               "playoff_mc_interval": [
-                0.134211,
-                0.148255
+                0.171192,
+                0.183522
               ]
             }
           ]
         },
         "away": {
-          "samples": 10486,
+          "samples": 5192,
           "available": true,
           "teams": [
             {
@@ -1275,7 +611,7 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.000366
+                0.000739
               ]
             },
             {
@@ -1285,7 +621,7 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.000366
+                0.000739
               ]
             },
             {
@@ -1295,57 +631,57 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.000366
+                0.000739
               ]
             },
             {
               "team_id": 4,
               "p_playoffs": 1.0,
               "p_division": 1.0,
-              "p_championship": 0.315373,
+              "p_championship": 0.330894,
               "playoff_mc_interval": [
-                0.999634,
-                1
+                0.999261,
+                1.0
               ]
             },
             {
               "team_id": 5,
               "p_playoffs": 1.0,
               "p_division": 1.0,
-              "p_championship": 0.012016,
+              "p_championship": 0.020416,
               "playoff_mc_interval": [
-                0.999634,
-                1
+                0.999261,
+                1.0
               ]
             },
             {
               "team_id": 6,
               "p_playoffs": 1.0,
-              "p_division": 0.621877,
-              "p_championship": 0.091932,
+              "p_division": 0.69973,
+              "p_championship": 0.095917,
               "playoff_mc_interval": [
-                0.999634,
-                1
+                0.999261,
+                1.0
               ]
             },
             {
               "team_id": 7,
-              "p_playoffs": 0.974919,
-              "p_division": 0.750429,
-              "p_championship": 0.021266,
+              "p_playoffs": 0.99557,
+              "p_division": 0.933937,
+              "p_championship": 0.023883,
               "playoff_mc_interval": [
-                0.971748,
-                0.977743
+                0.993361,
+                0.997046
               ]
             },
             {
               "team_id": 8,
-              "p_playoffs": 0.459756,
-              "p_division": 0.106428,
-              "p_championship": 0.000668,
+              "p_playoffs": 0.346302,
+              "p_division": 0.038521,
+              "p_championship": 0.00077,
               "playoff_mc_interval": [
-                0.450233,
-                0.469308
+                0.333478,
+                0.359353
               ]
             },
             {
@@ -1355,37 +691,37 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.000366
+                0.000739
               ]
             },
             {
               "team_id": 10,
-              "p_playoffs": 0.999428,
-              "p_division": 0.921133,
-              "p_championship": 0.045012,
+              "p_playoffs": 1.0,
+              "p_division": 0.875193,
+              "p_championship": 0.051425,
               "playoff_mc_interval": [
-                0.998752,
-                0.999738
+                0.999261,
+                1.0
               ]
             },
             {
               "team_id": 11,
               "p_playoffs": 1.0,
-              "p_division": 0.378123,
-              "p_championship": 0.059508,
+              "p_division": 0.30027,
+              "p_championship": 0.056626,
               "playoff_mc_interval": [
-                0.999634,
-                1
+                0.999261,
+                1.0
               ]
             },
             {
               "team_id": 12,
-              "p_playoffs": 0.042724,
+              "p_playoffs": 0.050462,
               "p_division": 0.0,
-              "p_championship": 0.0,
+              "p_championship": 0.000193,
               "playoff_mc_interval": [
-                0.039017,
-                0.046765
+                0.044833,
+                0.056756
               ]
             },
             {
@@ -1395,7 +731,7 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.000366
+                0.000739
               ]
             },
             {
@@ -1405,27 +741,27 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.000366
+                0.000739
               ]
             },
             {
               "team_id": 15,
               "p_playoffs": 1.0,
               "p_division": 1.0,
-              "p_championship": 0.066851,
+              "p_championship": 0.085709,
               "playoff_mc_interval": [
-                0.999634,
-                1
+                0.999261,
+                1.0
               ]
             },
             {
               "team_id": 16,
-              "p_playoffs": 0.900248,
-              "p_division": 0.078867,
-              "p_championship": 0.014496,
+              "p_playoffs": 0.998844,
+              "p_division": 0.124807,
+              "p_championship": 0.027928,
               "playoff_mc_interval": [
-                0.894365,
-                0.905838
+                0.997481,
+                0.99947
               ]
             },
             {
@@ -1435,7 +771,7 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.000366
+                0.000739
               ]
             },
             {
@@ -1445,17 +781,17 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.000366
+                0.000739
               ]
             },
             {
               "team_id": 19,
-              "p_playoffs": 0.033282,
+              "p_playoffs": 0.036595,
               "p_division": 0.0,
-              "p_championship": 0.000477,
+              "p_championship": 0.000385,
               "playoff_mc_interval": [
-                0.030016,
-                0.03689
+                0.03182,
+                0.042054
               ]
             },
             {
@@ -1465,27 +801,27 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.000366
+                0.000739
               ]
             },
             {
               "team_id": 21,
-              "p_playoffs": 0.966718,
+              "p_playoffs": 0.963405,
               "p_division": 0.0,
-              "p_championship": 0.018978,
+              "p_championship": 0.016949,
               "playoff_mc_interval": [
-                0.96311,
-                0.969984
+                0.957946,
+                0.96818
               ]
             },
             {
               "team_id": 22,
-              "p_playoffs": 0.832539,
+              "p_playoffs": 0.8099,
               "p_division": 0.0,
-              "p_championship": 0.012779,
+              "p_championship": 0.0052,
               "playoff_mc_interval": [
-                0.82527,
-                0.839563
+                0.798999,
+                0.820342
               ]
             },
             {
@@ -1495,17 +831,17 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.000366
+                0.000739
               ]
             },
             {
               "team_id": 24,
-              "p_playoffs": 0.851802,
-              "p_division": 0.851802,
-              "p_championship": 0.006389,
+              "p_playoffs": 0.973035,
+              "p_division": 0.973035,
+              "p_championship": 0.0052,
               "playoff_mc_interval": [
-                0.844873,
-                0.858474
+                0.968267,
+                0.977104
               ]
             },
             {
@@ -1515,7 +851,7 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.000366
+                0.000739
               ]
             },
             {
@@ -1525,37 +861,37 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.000366
+                0.000739
               ]
             },
             {
               "team_id": 27,
-              "p_playoffs": 0.833111,
-              "p_division": 0.143143,
-              "p_championship": 0.010681,
+              "p_playoffs": 0.849384,
+              "p_division": 0.027542,
+              "p_championship": 0.005008,
               "playoff_mc_interval": [
-                0.825852,
-                0.840126
+                0.839396,
+                0.858854
               ]
             },
             {
               "team_id": 28,
               "p_playoffs": 1.0,
               "p_division": 1.0,
-              "p_championship": 0.264925,
+              "p_championship": 0.215331,
               "playoff_mc_interval": [
-                0.999634,
-                1
+                0.999261,
+                1.0
               ]
             },
             {
               "team_id": 29,
-              "p_playoffs": 0.957276,
+              "p_playoffs": 0.949538,
               "p_division": 0.0,
-              "p_championship": 0.057505,
+              "p_championship": 0.057589,
               "playoff_mc_interval": [
-                0.953235,
-                0.960983
+                0.943244,
+                0.955167
               ]
             },
             {
@@ -1565,7 +901,7 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.000366
+                0.000739
               ]
             },
             {
@@ -1575,5335 +911,23 @@
               "p_championship": 0.0,
               "playoff_mc_interval": [
                 0,
-                0.000366
+                0.000739
               ]
             },
             {
               "team_id": 32,
-              "p_playoffs": 0.148198,
-              "p_division": 0.148198,
-              "p_championship": 0.001144,
-              "playoff_mc_interval": [
-                0.141526,
-                0.155127
-              ]
-            }
-          ]
-        },
-        "tie": {
-          "samples": 73,
-          "available": false,
-          "teams": []
-        }
-      }
-    },
-    {
-      "game_id": "401873148",
-      "home_team_id": 23,
-      "away_team_id": 1,
-      "branches": {
-        "home": {
-          "samples": 13545,
-          "available": true,
-          "teams": [
-            {
-              "team_id": 1,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000284
-              ]
-            },
-            {
-              "team_id": 2,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000284
-              ]
-            },
-            {
-              "team_id": 3,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000284
-              ]
-            },
-            {
-              "team_id": 4,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.318863,
-              "playoff_mc_interval": [
-                0.999716,
-                1.0
-              ]
-            },
-            {
-              "team_id": 5,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.011222,
-              "playoff_mc_interval": [
-                0.999716,
-                1.0
-              ]
-            },
-            {
-              "team_id": 6,
-              "p_playoffs": 1.0,
-              "p_division": 0.628276,
-              "p_championship": 0.091178,
-              "playoff_mc_interval": [
-                0.999716,
-                1.0
-              ]
-            },
-            {
-              "team_id": 7,
-              "p_playoffs": 0.972757,
-              "p_division": 0.755408,
-              "p_championship": 0.019491,
-              "playoff_mc_interval": [
-                0.969879,
-                0.975368
-              ]
-            },
-            {
-              "team_id": 8,
-              "p_playoffs": 0.451089,
-              "p_division": 0.102473,
-              "p_championship": 0.00096,
-              "playoff_mc_interval": [
-                0.442724,
-                0.459482
-              ]
-            },
-            {
-              "team_id": 9,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000284
-              ]
-            },
-            {
-              "team_id": 10,
-              "p_playoffs": 0.999336,
-              "p_division": 0.920635,
-              "p_championship": 0.045404,
-              "playoff_mc_interval": [
-                0.998738,
-                0.99965
-              ]
-            },
-            {
-              "team_id": 11,
-              "p_playoffs": 1.0,
-              "p_division": 0.371724,
-              "p_championship": 0.060096,
-              "playoff_mc_interval": [
-                0.999716,
-                1.0
-              ]
-            },
-            {
-              "team_id": 12,
-              "p_playoffs": 0.043559,
-              "p_division": 0.0,
-              "p_championship": 7.4e-05,
-              "playoff_mc_interval": [
-                0.040249,
-                0.047127
-              ]
-            },
-            {
-              "team_id": 13,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000284
-              ]
-            },
-            {
-              "team_id": 14,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000284
-              ]
-            },
-            {
-              "team_id": 15,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.068069,
-              "playoff_mc_interval": [
-                0.999716,
-                1.0
-              ]
-            },
-            {
-              "team_id": 16,
-              "p_playoffs": 0.905131,
-              "p_division": 0.079365,
-              "p_championship": 0.015652,
-              "playoff_mc_interval": [
-                0.900081,
-                0.909952
-              ]
-            },
-            {
-              "team_id": 17,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000284
-              ]
-            },
-            {
-              "team_id": 18,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000284
-              ]
-            },
-            {
-              "team_id": 19,
-              "p_playoffs": 0.032189,
-              "p_division": 0.0,
-              "p_championship": 0.000369,
-              "playoff_mc_interval": [
-                0.029347,
-                0.035297
-              ]
-            },
-            {
-              "team_id": 20,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000284
-              ]
-            },
-            {
-              "team_id": 21,
-              "p_playoffs": 0.967811,
-              "p_division": 0.0,
-              "p_championship": 0.018531,
-              "playoff_mc_interval": [
-                0.964703,
-                0.970653
-              ]
-            },
-            {
-              "team_id": 22,
-              "p_playoffs": 0.833887,
-              "p_division": 0.0,
-              "p_championship": 0.014839,
-              "playoff_mc_interval": [
-                0.827525,
-                0.84006
-              ]
-            },
-            {
-              "team_id": 23,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000284
-              ]
-            },
-            {
-              "team_id": 24,
-              "p_playoffs": 0.854042,
-              "p_division": 0.854042,
-              "p_championship": 0.00598,
-              "playoff_mc_interval": [
-                0.847996,
-                0.859888
-              ]
-            },
-            {
-              "team_id": 25,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000284
-              ]
-            },
-            {
-              "team_id": 26,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000284
-              ]
-            },
-            {
-              "team_id": 27,
-              "p_playoffs": 0.8378,
-              "p_division": 0.142119,
-              "p_championship": 0.010557,
-              "playoff_mc_interval": [
-                0.831496,
-                0.843912
-              ]
-            },
-            {
-              "team_id": 28,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.261351,
-              "playoff_mc_interval": [
-                0.999716,
-                1.0
-              ]
-            },
-            {
-              "team_id": 29,
-              "p_playoffs": 0.956441,
-              "p_division": 0.0,
-              "p_championship": 0.056257,
-              "playoff_mc_interval": [
-                0.952873,
-                0.959751
-              ]
-            },
-            {
-              "team_id": 30,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000284
-              ]
-            },
-            {
-              "team_id": 31,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000284
-              ]
-            },
-            {
-              "team_id": 32,
-              "p_playoffs": 0.145958,
-              "p_division": 0.145958,
-              "p_championship": 0.001107,
-              "playoff_mc_interval": [
-                0.140112,
-                0.152004
-              ]
-            }
-          ]
-        },
-        "away": {
-          "samples": 6385,
-          "available": true,
-          "teams": [
-            {
-              "team_id": 1,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000601
-              ]
-            },
-            {
-              "team_id": 2,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000601
-              ]
-            },
-            {
-              "team_id": 3,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000601
-              ]
-            },
-            {
-              "team_id": 4,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.323101,
-              "playoff_mc_interval": [
-                0.999399,
-                1
-              ]
-            },
-            {
-              "team_id": 5,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.01112,
-              "playoff_mc_interval": [
-                0.999399,
-                1
-              ]
-            },
-            {
-              "team_id": 6,
-              "p_playoffs": 1.0,
-              "p_division": 0.627251,
-              "p_championship": 0.0852,
-              "playoff_mc_interval": [
-                0.999399,
-                1
-              ]
-            },
-            {
-              "team_id": 7,
-              "p_playoffs": 0.977917,
-              "p_division": 0.754268,
-              "p_championship": 0.02036,
-              "playoff_mc_interval": [
-                0.974015,
-                0.981245
-              ]
-            },
-            {
-              "team_id": 8,
-              "p_playoffs": 0.460611,
-              "p_division": 0.111198,
-              "p_championship": 0.00141,
-              "playoff_mc_interval": [
-                0.448412,
-                0.472857
-              ]
-            },
-            {
-              "team_id": 9,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000601
-              ]
-            },
-            {
-              "team_id": 10,
-              "p_playoffs": 0.99953,
-              "p_division": 0.922475,
-              "p_championship": 0.048865,
-              "playoff_mc_interval": [
-                0.998619,
-                0.99984
-              ]
-            },
-            {
-              "team_id": 11,
-              "p_playoffs": 1.0,
-              "p_division": 0.372749,
-              "p_championship": 0.057635,
-              "playoff_mc_interval": [
-                0.999399,
-                1
-              ]
-            },
-            {
-              "team_id": 12,
-              "p_playoffs": 0.045419,
-              "p_division": 0.0,
-              "p_championship": 0.00047,
-              "playoff_mc_interval": [
-                0.040579,
-                0.050805
-              ]
-            },
-            {
-              "team_id": 13,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000601
-              ]
-            },
-            {
-              "team_id": 14,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000601
-              ]
-            },
-            {
-              "team_id": 15,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.071261,
-              "playoff_mc_interval": [
-                0.999399,
-                1
-              ]
-            },
-            {
-              "team_id": 16,
-              "p_playoffs": 0.902897,
-              "p_division": 0.077525,
-              "p_championship": 0.012686,
-              "playoff_mc_interval": [
-                0.89539,
-                0.90992
-              ]
-            },
-            {
-              "team_id": 17,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000601
-              ]
-            },
-            {
-              "team_id": 18,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000601
-              ]
-            },
-            {
-              "team_id": 19,
-              "p_playoffs": 0.034143,
-              "p_division": 0.0,
-              "p_championship": 0.000313,
-              "playoff_mc_interval": [
-                0.029961,
-                0.038884
-              ]
-            },
-            {
-              "team_id": 20,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000601
-              ]
-            },
-            {
-              "team_id": 21,
-              "p_playoffs": 0.965857,
-              "p_division": 0.0,
-              "p_championship": 0.015975,
-              "playoff_mc_interval": [
-                0.961116,
-                0.970039
-              ]
-            },
-            {
-              "team_id": 22,
-              "p_playoffs": 0.823806,
-              "p_division": 0.0,
-              "p_championship": 0.01159,
-              "playoff_mc_interval": [
-                0.814267,
-                0.832955
-              ]
-            },
-            {
-              "team_id": 23,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000601
-              ]
-            },
-            {
-              "team_id": 24,
-              "p_playoffs": 0.857322,
-              "p_division": 0.857322,
-              "p_championship": 0.005951,
-              "playoff_mc_interval": [
-                0.848528,
-                0.865686
-              ]
-            },
-            {
-              "team_id": 25,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000601
-              ]
-            },
-            {
-              "team_id": 26,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000601
-              ]
-            },
-            {
-              "team_id": 27,
-              "p_playoffs": 0.835239,
-              "p_division": 0.134534,
-              "p_championship": 0.009867,
-              "playoff_mc_interval": [
-                0.825938,
-                0.844136
-              ]
-            },
-            {
-              "team_id": 28,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.265623,
-              "playoff_mc_interval": [
-                0.999399,
-                1
-              ]
-            },
-            {
-              "team_id": 29,
-              "p_playoffs": 0.954581,
-              "p_division": 0.0,
-              "p_championship": 0.057478,
-              "playoff_mc_interval": [
-                0.949195,
-                0.959421
-              ]
-            },
-            {
-              "team_id": 30,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000601
-              ]
-            },
-            {
-              "team_id": 31,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000601
-              ]
-            },
-            {
-              "team_id": 32,
-              "p_playoffs": 0.142678,
-              "p_division": 0.142678,
-              "p_championship": 0.001096,
-              "playoff_mc_interval": [
-                0.134314,
-                0.151472
-              ]
-            }
-          ]
-        },
-        "tie": {
-          "samples": 70,
-          "available": false,
-          "teams": []
-        }
-      }
-    },
-    {
-      "game_id": "401873149",
-      "home_team_id": 3,
-      "away_team_id": 8,
-      "branches": {
-        "home": {
-          "samples": 9400,
-          "available": true,
-          "teams": [
-            {
-              "team_id": 1,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000409
-              ]
-            },
-            {
-              "team_id": 2,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000409
-              ]
-            },
-            {
-              "team_id": 3,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000409
-              ]
-            },
-            {
-              "team_id": 4,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.316702,
-              "playoff_mc_interval": [
-                0.999591,
-                1.0
-              ]
-            },
-            {
-              "team_id": 5,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.010213,
-              "playoff_mc_interval": [
-                0.999591,
-                1.0
-              ]
-            },
-            {
-              "team_id": 6,
-              "p_playoffs": 1.0,
-              "p_division": 0.625106,
-              "p_championship": 0.084574,
-              "playoff_mc_interval": [
-                0.999591,
-                1.0
-              ]
-            },
-            {
-              "team_id": 7,
-              "p_playoffs": 0.98117,
-              "p_division": 0.826277,
-              "p_championship": 0.020106,
-              "playoff_mc_interval": [
-                0.978219,
-                0.983728
-              ]
-            },
-            {
-              "team_id": 8,
-              "p_playoffs": 0.24883,
-              "p_division": 0.020319,
-              "p_championship": 0.000532,
-              "playoff_mc_interval": [
-                0.240194,
-                0.257671
-              ]
-            },
-            {
-              "team_id": 9,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000409
-              ]
-            },
-            {
-              "team_id": 10,
-              "p_playoffs": 1.0,
-              "p_division": 0.921702,
-              "p_championship": 0.046809,
-              "playoff_mc_interval": [
-                0.999591,
-                1.0
-              ]
-            },
-            {
-              "team_id": 11,
-              "p_playoffs": 1.0,
-              "p_division": 0.374894,
-              "p_championship": 0.062766,
-              "playoff_mc_interval": [
-                0.999591,
-                1.0
-              ]
-            },
-            {
-              "team_id": 12,
-              "p_playoffs": 0.040638,
-              "p_division": 0.0,
-              "p_championship": 0.000106,
-              "playoff_mc_interval": [
-                0.036831,
-                0.044821
-              ]
-            },
-            {
-              "team_id": 13,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000409
-              ]
-            },
-            {
-              "team_id": 14,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000409
-              ]
-            },
-            {
-              "team_id": 15,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.072766,
-              "playoff_mc_interval": [
-                0.999591,
-                1.0
-              ]
-            },
-            {
-              "team_id": 16,
-              "p_playoffs": 0.941915,
-              "p_division": 0.078298,
-              "p_championship": 0.015,
-              "playoff_mc_interval": [
-                0.937003,
-                0.946465
-              ]
-            },
-            {
-              "team_id": 17,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000409
-              ]
-            },
-            {
-              "team_id": 18,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000409
-              ]
-            },
-            {
-              "team_id": 19,
-              "p_playoffs": 0.03383,
-              "p_division": 0.0,
-              "p_championship": 0.000426,
-              "playoff_mc_interval": [
-                0.030361,
-                0.037679
-              ]
-            },
-            {
-              "team_id": 20,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000409
-              ]
-            },
-            {
-              "team_id": 21,
-              "p_playoffs": 0.96617,
-              "p_division": 0.0,
-              "p_championship": 0.019043,
-              "playoff_mc_interval": [
-                0.962321,
-                0.969639
-              ]
-            },
-            {
-              "team_id": 22,
-              "p_playoffs": 0.917979,
-              "p_division": 0.0,
-              "p_championship": 0.013936,
-              "playoff_mc_interval": [
-                0.912259,
-                0.923357
-              ]
-            },
-            {
-              "team_id": 23,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000409
-              ]
-            },
-            {
-              "team_id": 24,
-              "p_playoffs": 0.855851,
-              "p_division": 0.855851,
-              "p_championship": 0.005,
-              "playoff_mc_interval": [
-                0.848605,
-                0.862806
-              ]
-            },
-            {
-              "team_id": 25,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000409
-              ]
-            },
-            {
-              "team_id": 26,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000409
-              ]
-            },
-            {
-              "team_id": 27,
-              "p_playoffs": 0.910106,
-              "p_division": 0.153404,
-              "p_championship": 0.012021,
-              "playoff_mc_interval": [
-                0.904155,
-                0.915722
-              ]
-            },
-            {
-              "team_id": 28,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.260957,
-              "playoff_mc_interval": [
-                0.999591,
-                1.0
-              ]
-            },
-            {
-              "team_id": 29,
-              "p_playoffs": 0.959362,
-              "p_division": 0.0,
-              "p_championship": 0.057553,
-              "playoff_mc_interval": [
-                0.955179,
-                0.963169
-              ]
-            },
-            {
-              "team_id": 30,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000409
-              ]
-            },
-            {
-              "team_id": 31,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000409
-              ]
-            },
-            {
-              "team_id": 32,
-              "p_playoffs": 0.144149,
-              "p_division": 0.144149,
-              "p_championship": 0.001489,
-              "playoff_mc_interval": [
-                0.137194,
-                0.151395
-              ]
-            }
-          ]
-        },
-        "away": {
-          "samples": 10511,
-          "available": true,
-          "teams": [
-            {
-              "team_id": 1,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000365
-              ]
-            },
-            {
-              "team_id": 2,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000365
-              ]
-            },
-            {
-              "team_id": 3,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000365
-              ]
-            },
-            {
-              "team_id": 4,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.322424,
-              "playoff_mc_interval": [
-                0.999635,
-                1
-              ]
-            },
-            {
-              "team_id": 5,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.011892,
-              "playoff_mc_interval": [
-                0.999635,
-                1
-              ]
-            },
-            {
-              "team_id": 6,
-              "p_playoffs": 1.0,
-              "p_division": 0.630387,
-              "p_championship": 0.093236,
-              "playoff_mc_interval": [
-                0.999635,
-                1
-              ]
-            },
-            {
-              "team_id": 7,
-              "p_playoffs": 0.968414,
-              "p_division": 0.6908,
-              "p_championship": 0.019503,
-              "playoff_mc_interval": [
-                0.964896,
-                0.97159
-              ]
-            },
-            {
-              "team_id": 8,
-              "p_playoffs": 0.637427,
-              "p_division": 0.181905,
-              "p_championship": 0.001617,
-              "playoff_mc_interval": [
-                0.628188,
-                0.646566
-              ]
-            },
-            {
-              "team_id": 9,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000365
-              ]
-            },
-            {
-              "team_id": 10,
-              "p_playoffs": 0.998858,
-              "p_division": 0.920655,
-              "p_championship": 0.046713,
-              "playoff_mc_interval": [
-                0.998005,
-                0.999347
-              ]
-            },
-            {
-              "team_id": 11,
-              "p_playoffs": 1.0,
-              "p_division": 0.369613,
-              "p_championship": 0.056607,
-              "playoff_mc_interval": [
-                0.999635,
-                1
-              ]
-            },
-            {
-              "team_id": 12,
-              "p_playoffs": 0.047189,
-              "p_division": 0.0,
-              "p_championship": 0.000285,
-              "playoff_mc_interval": [
-                0.043298,
-                0.05141
-              ]
-            },
-            {
-              "team_id": 13,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000365
-              ]
-            },
-            {
-              "team_id": 14,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000365
-              ]
-            },
-            {
-              "team_id": 15,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.065931,
-              "playoff_mc_interval": [
-                0.999635,
-                1
-              ]
-            },
-            {
-              "team_id": 16,
-              "p_playoffs": 0.870421,
-              "p_division": 0.079345,
-              "p_championship": 0.014461,
-              "playoff_mc_interval": [
-                0.863865,
-                0.876707
-              ]
-            },
-            {
-              "team_id": 17,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000365
-              ]
-            },
-            {
-              "team_id": 18,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000365
-              ]
-            },
-            {
-              "team_id": 19,
-              "p_playoffs": 0.031681,
-              "p_division": 0.0,
-              "p_championship": 0.000285,
-              "playoff_mc_interval": [
-                0.0285,
-                0.035204
-              ]
-            },
-            {
-              "team_id": 20,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000365
-              ]
-            },
-            {
-              "team_id": 21,
-              "p_playoffs": 0.968319,
-              "p_division": 0.0,
-              "p_championship": 0.016364,
-              "playoff_mc_interval": [
-                0.964796,
-                0.9715
-              ]
-            },
-            {
-              "team_id": 22,
-              "p_playoffs": 0.753021,
-              "p_division": 0.0,
-              "p_championship": 0.01351,
-              "playoff_mc_interval": [
-                0.744685,
-                0.761172
-              ]
-            },
-            {
-              "team_id": 23,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000365
-              ]
-            },
-            {
-              "team_id": 24,
-              "p_playoffs": 0.853963,
-              "p_division": 0.853963,
-              "p_championship": 0.00685,
-              "playoff_mc_interval": [
-                0.847082,
-                0.860584
-              ]
-            },
-            {
-              "team_id": 25,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000365
-              ]
-            },
-            {
-              "team_id": 26,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000365
-              ]
-            },
-            {
-              "team_id": 27,
-              "p_playoffs": 0.771858,
-              "p_division": 0.127295,
-              "p_championship": 0.008848,
-              "playoff_mc_interval": [
-                0.763737,
-                0.77978
-              ]
-            },
-            {
-              "team_id": 28,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.26458,
-              "playoff_mc_interval": [
-                0.999635,
-                1
-              ]
-            },
-            {
-              "team_id": 29,
-              "p_playoffs": 0.952811,
-              "p_division": 0.0,
-              "p_championship": 0.056037,
-              "playoff_mc_interval": [
-                0.94859,
-                0.956702
-              ]
-            },
-            {
-              "team_id": 30,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000365
-              ]
-            },
-            {
-              "team_id": 31,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000365
-              ]
-            },
-            {
-              "team_id": 32,
-              "p_playoffs": 0.146037,
-              "p_division": 0.146037,
-              "p_championship": 0.000856,
-              "playoff_mc_interval": [
-                0.139416,
-                0.152918
-              ]
-            }
-          ]
-        },
-        "tie": {
-          "samples": 89,
-          "available": false,
-          "teams": []
-        }
-      }
-    },
-    {
-      "game_id": "401873150",
-      "home_team_id": 20,
-      "away_team_id": 18,
-      "branches": {
-        "home": {
-          "samples": 9041,
-          "available": true,
-          "teams": [
-            {
-              "team_id": 1,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000425
-              ]
-            },
-            {
-              "team_id": 2,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000425
-              ]
-            },
-            {
-              "team_id": 3,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000425
-              ]
-            },
-            {
-              "team_id": 4,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.31877,
-              "playoff_mc_interval": [
-                0.999575,
-                1
-              ]
-            },
-            {
-              "team_id": 5,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.011282,
-              "playoff_mc_interval": [
-                0.999575,
-                1
-              ]
-            },
-            {
-              "team_id": 6,
-              "p_playoffs": 1.0,
-              "p_division": 0.632784,
-              "p_championship": 0.088928,
-              "playoff_mc_interval": [
-                0.999575,
-                1
-              ]
-            },
-            {
-              "team_id": 7,
-              "p_playoffs": 0.973454,
-              "p_division": 0.754563,
-              "p_championship": 0.017808,
-              "playoff_mc_interval": [
-                0.969934,
-                0.976572
-              ]
-            },
-            {
-              "team_id": 8,
-              "p_playoffs": 0.454375,
-              "p_division": 0.104856,
-              "p_championship": 0.000885,
-              "playoff_mc_interval": [
-                0.444132,
-                0.464655
-              ]
-            },
-            {
-              "team_id": 9,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000425
-              ]
-            },
-            {
-              "team_id": 10,
-              "p_playoffs": 1.0,
-              "p_division": 0.920695,
-              "p_championship": 0.046234,
-              "playoff_mc_interval": [
-                0.999575,
-                1
-              ]
-            },
-            {
-              "team_id": 11,
-              "p_playoffs": 1.0,
-              "p_division": 0.367216,
-              "p_championship": 0.055525,
-              "playoff_mc_interval": [
-                0.999575,
-                1
-              ]
-            },
-            {
-              "team_id": 12,
-              "p_playoffs": 0.042584,
-              "p_division": 0.0,
-              "p_championship": 0.000111,
-              "playoff_mc_interval": [
-                0.038612,
-                0.046944
-              ]
-            },
-            {
-              "team_id": 13,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000425
-              ]
-            },
-            {
-              "team_id": 14,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000425
-              ]
-            },
-            {
-              "team_id": 15,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.070125,
-              "playoff_mc_interval": [
-                0.999575,
-                1
-              ]
-            },
-            {
-              "team_id": 16,
-              "p_playoffs": 0.906205,
-              "p_division": 0.079305,
-              "p_championship": 0.014268,
-              "playoff_mc_interval": [
-                0.900022,
-                0.912043
-              ]
-            },
-            {
-              "team_id": 17,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000425
-              ]
-            },
-            {
-              "team_id": 18,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000425
-              ]
-            },
-            {
-              "team_id": 19,
-              "p_playoffs": 0.032076,
-              "p_division": 0.0,
-              "p_championship": 0.000442,
-              "playoff_mc_interval": [
-                0.028638,
-                0.035912
-              ]
-            },
-            {
-              "team_id": 20,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000425
-              ]
-            },
-            {
-              "team_id": 21,
-              "p_playoffs": 0.967924,
-              "p_division": 0.0,
-              "p_championship": 0.017255,
-              "playoff_mc_interval": [
-                0.964088,
-                0.971362
-              ]
-            },
-            {
-              "team_id": 22,
-              "p_playoffs": 0.828006,
-              "p_division": 0.0,
-              "p_championship": 0.016038,
-              "playoff_mc_interval": [
-                0.820088,
-                0.835645
-              ]
-            },
-            {
-              "team_id": 23,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000425
-              ]
-            },
-            {
-              "team_id": 24,
-              "p_playoffs": 0.851344,
-              "p_division": 0.851344,
-              "p_championship": 0.005199,
-              "playoff_mc_interval": [
-                0.843862,
-                0.858528
-              ]
-            },
-            {
-              "team_id": 25,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000425
-              ]
-            },
-            {
-              "team_id": 26,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000425
-              ]
-            },
-            {
-              "team_id": 27,
-              "p_playoffs": 0.83796,
-              "p_division": 0.140582,
-              "p_championship": 0.008959,
-              "playoff_mc_interval": [
-                0.830221,
-                0.845412
-              ]
-            },
-            {
-              "team_id": 28,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.26778,
-              "playoff_mc_interval": [
-                0.999575,
-                1
-              ]
-            },
-            {
-              "team_id": 29,
-              "p_playoffs": 0.957416,
-              "p_division": 0.0,
-              "p_championship": 0.059064,
-              "playoff_mc_interval": [
-                0.953056,
-                0.961388
-              ]
-            },
-            {
-              "team_id": 30,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000425
-              ]
-            },
-            {
-              "team_id": 31,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000425
-              ]
-            },
-            {
-              "team_id": 32,
-              "p_playoffs": 0.148656,
-              "p_division": 0.148656,
-              "p_championship": 0.001327,
-              "playoff_mc_interval": [
-                0.141472,
-                0.156138
-              ]
-            }
-          ]
-        },
-        "away": {
-          "samples": 10875,
-          "available": true,
-          "teams": [
-            {
-              "team_id": 1,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000353
-              ]
-            },
-            {
-              "team_id": 2,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000353
-              ]
-            },
-            {
-              "team_id": 3,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000353
-              ]
-            },
-            {
-              "team_id": 4,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.32092,
-              "playoff_mc_interval": [
-                0.999647,
-                1
-              ]
-            },
-            {
-              "team_id": 5,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.011126,
-              "playoff_mc_interval": [
-                0.999647,
-                1
-              ]
-            },
-            {
-              "team_id": 6,
-              "p_playoffs": 1.0,
-              "p_division": 0.623448,
-              "p_championship": 0.089931,
-              "playoff_mc_interval": [
-                0.999647,
-                1
-              ]
-            },
-            {
-              "team_id": 7,
-              "p_playoffs": 0.975264,
-              "p_division": 0.755218,
-              "p_championship": 0.021517,
-              "playoff_mc_interval": [
-                0.972173,
-                0.97802
-              ]
-            },
-            {
-              "team_id": 8,
-              "p_playoffs": 0.454069,
-              "p_division": 0.105563,
-              "p_championship": 0.001287,
-              "playoff_mc_interval": [
-                0.444729,
-                0.463441
-              ]
-            },
-            {
-              "team_id": 9,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000353
-              ]
-            },
-            {
-              "team_id": 10,
-              "p_playoffs": 0.998897,
-              "p_division": 0.921655,
-              "p_championship": 0.046897,
-              "playoff_mc_interval": [
-                0.998072,
-                0.999369
-              ]
-            },
-            {
-              "team_id": 11,
-              "p_playoffs": 1.0,
-              "p_division": 0.376552,
-              "p_championship": 0.062437,
-              "playoff_mc_interval": [
-                0.999647,
-                1
-              ]
-            },
-            {
-              "team_id": 12,
-              "p_playoffs": 0.045609,
-              "p_division": 0.0,
-              "p_championship": 0.000276,
-              "playoff_mc_interval": [
-                0.041846,
-                0.049694
-              ]
-            },
-            {
-              "team_id": 13,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000353
-              ]
-            },
-            {
-              "team_id": 14,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000353
-              ]
-            },
-            {
-              "team_id": 15,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.068322,
-              "playoff_mc_interval": [
-                0.999647,
-                1
-              ]
-            },
-            {
-              "team_id": 16,
-              "p_playoffs": 0.902897,
-              "p_division": 0.078345,
-              "p_championship": 0.014989,
-              "playoff_mc_interval": [
-                0.897188,
-                0.90832
-              ]
-            },
-            {
-              "team_id": 17,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000353
-              ]
-            },
-            {
-              "team_id": 18,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000353
-              ]
-            },
-            {
-              "team_id": 19,
-              "p_playoffs": 0.033287,
-              "p_division": 0.0,
-              "p_championship": 0.000184,
-              "playoff_mc_interval": [
-                0.030077,
-                0.036827
-              ]
-            },
-            {
-              "team_id": 20,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000353
-              ]
-            },
-            {
-              "team_id": 21,
-              "p_playoffs": 0.966713,
-              "p_division": 0.0,
-              "p_championship": 0.017931,
-              "playoff_mc_interval": [
-                0.963173,
-                0.969923
-              ]
-            },
-            {
-              "team_id": 22,
-              "p_playoffs": 0.833103,
-              "p_division": 0.0,
-              "p_championship": 0.011862,
-              "playoff_mc_interval": [
-                0.825978,
-                0.839994
-              ]
-            },
-            {
-              "team_id": 23,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000353
-              ]
-            },
-            {
-              "team_id": 24,
-              "p_playoffs": 0.858207,
-              "p_division": 0.858207,
-              "p_championship": 0.006437,
-              "playoff_mc_interval": [
-                0.851524,
-                0.864637
-              ]
-            },
-            {
-              "team_id": 25,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000353
-              ]
-            },
-            {
-              "team_id": 26,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000353
-              ]
-            },
-            {
-              "team_id": 27,
-              "p_playoffs": 0.83577,
-              "p_division": 0.139218,
-              "p_championship": 0.011586,
-              "playoff_mc_interval": [
-                0.828689,
-                0.842615
-              ]
-            },
-            {
-              "team_id": 28,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.258483,
-              "playoff_mc_interval": [
-                0.999647,
-                1
-              ]
-            },
-            {
-              "team_id": 29,
-              "p_playoffs": 0.954391,
-              "p_division": 0.0,
-              "p_championship": 0.054805,
-              "playoff_mc_interval": [
-                0.950306,
-                0.958154
-              ]
-            },
-            {
-              "team_id": 30,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000353
-              ]
-            },
-            {
-              "team_id": 31,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000353
-              ]
-            },
-            {
-              "team_id": 32,
-              "p_playoffs": 0.141793,
-              "p_division": 0.141793,
-              "p_championship": 0.001011,
-              "playoff_mc_interval": [
-                0.135363,
-                0.148476
-              ]
-            }
-          ]
-        },
-        "tie": {
-          "samples": 84,
-          "available": false,
-          "teams": []
-        }
-      }
-    },
-    {
-      "game_id": "401873151",
-      "home_team_id": 25,
-      "away_team_id": 22,
-      "branches": {
-        "home": {
-          "samples": 7775,
-          "available": true,
-          "teams": [
-            {
-              "team_id": 1,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000494
-              ]
-            },
-            {
-              "team_id": 2,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000494
-              ]
-            },
-            {
-              "team_id": 3,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000494
-              ]
-            },
-            {
-              "team_id": 4,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.316913,
-              "playoff_mc_interval": [
-                0.999506,
-                1
-              ]
-            },
-            {
-              "team_id": 5,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.010932,
-              "playoff_mc_interval": [
-                0.999506,
-                1
-              ]
-            },
-            {
-              "team_id": 6,
-              "p_playoffs": 1.0,
-              "p_division": 0.626109,
-              "p_championship": 0.09119,
-              "playoff_mc_interval": [
-                0.999506,
-                1
-              ]
-            },
-            {
-              "team_id": 7,
-              "p_playoffs": 0.985338,
-              "p_division": 0.752412,
-              "p_championship": 0.020193,
-              "playoff_mc_interval": [
-                0.982416,
-                0.98778
-              ]
-            },
-            {
-              "team_id": 8,
-              "p_playoffs": 0.528617,
-              "p_division": 0.108424,
-              "p_championship": 0.001158,
-              "playoff_mc_interval": [
-                0.51751,
-                0.539696
-              ]
-            },
-            {
-              "team_id": 9,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000494
-              ]
-            },
-            {
-              "team_id": 10,
-              "p_playoffs": 1.0,
-              "p_division": 0.9209,
-              "p_championship": 0.046431,
-              "playoff_mc_interval": [
-                0.999506,
-                1
-              ]
-            },
-            {
-              "team_id": 11,
-              "p_playoffs": 1.0,
-              "p_division": 0.373891,
-              "p_championship": 0.061479,
-              "playoff_mc_interval": [
-                0.999506,
-                1
-              ]
-            },
-            {
-              "team_id": 12,
-              "p_playoffs": 0.044887,
-              "p_division": 0.0,
-              "p_championship": 0.000129,
-              "playoff_mc_interval": [
-                0.040505,
-                0.049719
-              ]
-            },
-            {
-              "team_id": 13,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000494
-              ]
-            },
-            {
-              "team_id": 14,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000494
-              ]
-            },
-            {
-              "team_id": 15,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.068039,
-              "playoff_mc_interval": [
-                0.999506,
-                1
-              ]
-            },
-            {
-              "team_id": 16,
-              "p_playoffs": 0.936334,
-              "p_division": 0.0791,
-              "p_championship": 0.016463,
-              "playoff_mc_interval": [
-                0.930689,
-                0.941549
-              ]
-            },
-            {
-              "team_id": 17,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000494
-              ]
-            },
-            {
-              "team_id": 18,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000494
-              ]
-            },
-            {
-              "team_id": 19,
-              "p_playoffs": 0.033312,
-              "p_division": 0.0,
-              "p_championship": 0.000386,
-              "playoff_mc_interval": [
-                0.029548,
-                0.037537
-              ]
-            },
-            {
-              "team_id": 20,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000494
-              ]
-            },
-            {
-              "team_id": 21,
-              "p_playoffs": 0.966688,
-              "p_division": 0.0,
-              "p_championship": 0.018135,
-              "playoff_mc_interval": [
-                0.962463,
-                0.970452
-              ]
-            },
-            {
-              "team_id": 22,
-              "p_playoffs": 0.656849,
-              "p_division": 0.0,
-              "p_championship": 0.009003,
-              "playoff_mc_interval": [
-                0.646221,
-                0.667322
-              ]
-            },
-            {
-              "team_id": 23,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000494
-              ]
-            },
-            {
-              "team_id": 24,
-              "p_playoffs": 0.851318,
-              "p_division": 0.851318,
-              "p_championship": 0.005531,
-              "playoff_mc_interval": [
-                0.843237,
-                0.859053
-              ]
-            },
-            {
-              "team_id": 25,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000494
-              ]
-            },
-            {
-              "team_id": 26,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000494
-              ]
-            },
-            {
-              "team_id": 27,
-              "p_playoffs": 0.892862,
-              "p_division": 0.139164,
-              "p_championship": 0.010675,
-              "playoff_mc_interval": [
-                0.885792,
-                0.899544
-              ]
-            },
-            {
-              "team_id": 28,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.269453,
-              "playoff_mc_interval": [
-                0.999506,
-                1
-              ]
-            },
-            {
-              "team_id": 29,
-              "p_playoffs": 0.955113,
-              "p_division": 0.0,
-              "p_championship": 0.05299,
-              "playoff_mc_interval": [
-                0.950281,
-                0.959495
-              ]
-            },
-            {
-              "team_id": 30,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000494
-              ]
-            },
-            {
-              "team_id": 31,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000494
-              ]
-            },
-            {
-              "team_id": 32,
-              "p_playoffs": 0.148682,
-              "p_division": 0.148682,
-              "p_championship": 0.0009,
-              "playoff_mc_interval": [
-                0.140947,
-                0.156763
-              ]
-            }
-          ]
-        },
-        "away": {
-          "samples": 12146,
-          "available": true,
-          "teams": [
-            {
-              "team_id": 1,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000316
-              ]
-            },
-            {
-              "team_id": 2,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000316
-              ]
-            },
-            {
-              "team_id": 3,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000316
-              ]
-            },
-            {
-              "team_id": 4,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.321917,
-              "playoff_mc_interval": [
-                0.999684,
-                1
-              ]
-            },
-            {
-              "team_id": 5,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.011197,
-              "playoff_mc_interval": [
-                0.999684,
-                1
-              ]
-            },
-            {
-              "team_id": 6,
-              "p_playoffs": 1.0,
-              "p_division": 0.629425,
-              "p_championship": 0.08826,
-              "playoff_mc_interval": [
-                0.999684,
-                1
-              ]
-            },
-            {
-              "team_id": 7,
-              "p_playoffs": 0.967479,
-              "p_division": 0.756957,
-              "p_championship": 0.01943,
-              "playoff_mc_interval": [
-                0.964174,
-                0.970489
-              ]
-            },
-            {
-              "team_id": 8,
-              "p_playoffs": 0.406801,
-              "p_division": 0.103079,
-              "p_championship": 0.00107,
-              "playoff_mc_interval": [
-                0.398095,
-                0.415565
-              ]
-            },
-            {
-              "team_id": 9,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000316
-              ]
-            },
-            {
-              "team_id": 10,
-              "p_playoffs": 0.999012,
-              "p_division": 0.92162,
-              "p_championship": 0.046847,
-              "playoff_mc_interval": [
-                0.998274,
-                0.999435
-              ]
-            },
-            {
-              "team_id": 11,
-              "p_playoffs": 1.0,
-              "p_division": 0.370575,
-              "p_championship": 0.057879,
-              "playoff_mc_interval": [
-                0.999684,
-                1
-              ]
-            },
-            {
-              "team_id": 12,
-              "p_playoffs": 0.043965,
-              "p_division": 0.0,
-              "p_championship": 0.000247,
-              "playoff_mc_interval": [
-                0.040461,
-                0.047758
-              ]
-            },
-            {
-              "team_id": 13,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000316
-              ]
-            },
-            {
-              "team_id": 14,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000316
-              ]
-            },
-            {
-              "team_id": 15,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.070064,
-              "playoff_mc_interval": [
-                0.999684,
-                1
-              ]
-            },
-            {
-              "team_id": 16,
-              "p_playoffs": 0.883583,
-              "p_division": 0.07838,
-              "p_championship": 0.013667,
-              "playoff_mc_interval": [
-                0.877758,
-                0.889166
-              ]
-            },
-            {
-              "team_id": 17,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000316
-              ]
-            },
-            {
-              "team_id": 18,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000316
-              ]
-            },
-            {
-              "team_id": 19,
-              "p_playoffs": 0.032603,
-              "p_division": 0.0,
-              "p_championship": 0.000329,
-              "playoff_mc_interval": [
-                0.02959,
-                0.035913
-              ]
-            },
-            {
-              "team_id": 20,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000316
-              ]
-            },
-            {
-              "team_id": 21,
-              "p_playoffs": 0.967397,
-              "p_division": 0.0,
-              "p_championship": 0.017372,
-              "playoff_mc_interval": [
-                0.964087,
-                0.97041
-              ]
-            },
-            {
-              "team_id": 22,
-              "p_playoffs": 0.941874,
-              "p_division": 0.0,
-              "p_championship": 0.016878,
-              "playoff_mc_interval": [
-                0.937571,
-                0.945897
-              ]
-            },
-            {
-              "team_id": 23,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000316
-              ]
-            },
-            {
-              "team_id": 24,
-              "p_playoffs": 0.857566,
-              "p_division": 0.857566,
-              "p_championship": 0.006257,
-              "playoff_mc_interval": [
-                0.851238,
-                0.863669
-              ]
-            },
-            {
-              "team_id": 25,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000316
-              ]
-            },
-            {
-              "team_id": 26,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000316
-              ]
-            },
-            {
-              "team_id": 27,
-              "p_playoffs": 0.801251,
-              "p_division": 0.139964,
-              "p_championship": 0.010291,
-              "playoff_mc_interval": [
-                0.79406,
-                0.808253
-              ]
-            },
-            {
-              "team_id": 28,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.25778,
-              "playoff_mc_interval": [
-                0.999684,
-                1
-              ]
-            },
-            {
-              "team_id": 29,
-              "p_playoffs": 0.956035,
-              "p_division": 0.0,
-              "p_championship": 0.059196,
-              "playoff_mc_interval": [
-                0.952242,
-                0.959539
-              ]
-            },
-            {
-              "team_id": 30,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000316
-              ]
-            },
-            {
-              "team_id": 31,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000316
-              ]
-            },
-            {
-              "team_id": 32,
-              "p_playoffs": 0.142434,
-              "p_division": 0.142434,
-              "p_championship": 0.001317,
-              "playoff_mc_interval": [
-                0.136331,
-                0.148762
-              ]
-            }
-          ]
-        },
-        "tie": {
-          "samples": 79,
-          "available": false,
-          "teams": []
-        }
-      }
-    },
-    {
-      "game_id": "401873152",
-      "home_team_id": 17,
-      "away_team_id": 31,
-      "branches": {
-        "home": {
-          "samples": 11774,
-          "available": true,
-          "teams": [
-            {
-              "team_id": 1,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000326
-              ]
-            },
-            {
-              "team_id": 2,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000326
-              ]
-            },
-            {
-              "team_id": 3,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000326
-              ]
-            },
-            {
-              "team_id": 4,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.322151,
-              "playoff_mc_interval": [
-                0.999674,
-                1
-              ]
-            },
-            {
-              "team_id": 5,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.011381,
-              "playoff_mc_interval": [
-                0.999674,
-                1
-              ]
-            },
-            {
-              "team_id": 6,
-              "p_playoffs": 1.0,
-              "p_division": 0.630542,
-              "p_championship": 0.087566,
-              "playoff_mc_interval": [
-                0.999674,
-                1
-              ]
-            },
-            {
-              "team_id": 7,
-              "p_playoffs": 0.973756,
-              "p_division": 0.754374,
-              "p_championship": 0.021148,
-              "playoff_mc_interval": [
-                0.97071,
-                0.976492
-              ]
-            },
-            {
-              "team_id": 8,
-              "p_playoffs": 0.458468,
-              "p_division": 0.103618,
-              "p_championship": 0.001189,
-              "playoff_mc_interval": [
-                0.449482,
-                0.46748
-              ]
-            },
-            {
-              "team_id": 9,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000326
-              ]
-            },
-            {
-              "team_id": 10,
-              "p_playoffs": 0.999405,
-              "p_division": 0.924325,
-              "p_championship": 0.047308,
-              "playoff_mc_interval": [
-                0.998773,
-                0.999712
-              ]
-            },
-            {
-              "team_id": 11,
-              "p_playoffs": 1.0,
-              "p_division": 0.369458,
-              "p_championship": 0.056395,
-              "playoff_mc_interval": [
-                0.999674,
-                1
-              ]
-            },
-            {
-              "team_id": 12,
-              "p_playoffs": 0.044845,
-              "p_division": 0.0,
-              "p_championship": 0.00034,
-              "playoff_mc_interval": [
-                0.041252,
-                0.048734
-              ]
-            },
-            {
-              "team_id": 13,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000326
-              ]
-            },
-            {
-              "team_id": 14,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000326
-              ]
-            },
-            {
-              "team_id": 15,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.067267,
-              "playoff_mc_interval": [
-                0.999674,
-                1
-              ]
-            },
-            {
-              "team_id": 16,
-              "p_playoffs": 0.903346,
-              "p_division": 0.075675,
-              "p_championship": 0.014269,
-              "playoff_mc_interval": [
-                0.897877,
-                0.908553
-              ]
-            },
-            {
-              "team_id": 17,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000326
-              ]
-            },
-            {
-              "team_id": 18,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000326
-              ]
-            },
-            {
-              "team_id": 19,
-              "p_playoffs": 0.033803,
-              "p_division": 0.0,
-              "p_championship": 0.00034,
-              "playoff_mc_interval": [
-                0.030688,
-                0.037223
-              ]
-            },
-            {
-              "team_id": 20,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000326
-              ]
-            },
-            {
-              "team_id": 21,
-              "p_playoffs": 0.966197,
-              "p_division": 0.0,
-              "p_championship": 0.017836,
-              "playoff_mc_interval": [
-                0.962777,
-                0.969312
-              ]
-            },
-            {
-              "team_id": 22,
-              "p_playoffs": 0.829879,
-              "p_division": 0.0,
-              "p_championship": 0.015288,
-              "playoff_mc_interval": [
-                0.822985,
-                0.836559
-              ]
-            },
-            {
-              "team_id": 23,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000326
-              ]
-            },
-            {
-              "team_id": 24,
-              "p_playoffs": 0.855444,
-              "p_division": 0.855444,
-              "p_championship": 0.0062,
-              "playoff_mc_interval": [
-                0.848976,
-                0.86168
-              ]
-            },
-            {
-              "team_id": 25,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000326
-              ]
-            },
-            {
-              "team_id": 26,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000326
-              ]
-            },
-            {
-              "team_id": 27,
-              "p_playoffs": 0.835145,
-              "p_division": 0.142008,
-              "p_championship": 0.010532,
-              "playoff_mc_interval": [
-                0.828334,
-                0.841738
-              ]
-            },
-            {
-              "team_id": 28,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.263037,
-              "playoff_mc_interval": [
-                0.999674,
-                1
-              ]
-            },
-            {
-              "team_id": 29,
-              "p_playoffs": 0.955155,
-              "p_division": 0.0,
-              "p_championship": 0.056735,
-              "playoff_mc_interval": [
-                0.951266,
-                0.958748
-              ]
-            },
-            {
-              "team_id": 30,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000326
-              ]
-            },
-            {
-              "team_id": 31,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000326
-              ]
-            },
-            {
-              "team_id": 32,
-              "p_playoffs": 0.144556,
-              "p_division": 0.144556,
-              "p_championship": 0.001019,
-              "playoff_mc_interval": [
-                0.13832,
-                0.151024
-              ]
-            }
-          ]
-        },
-        "away": {
-          "samples": 8147,
-          "available": true,
-          "teams": [
-            {
-              "team_id": 1,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000471
-              ]
-            },
-            {
-              "team_id": 2,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000471
-              ]
-            },
-            {
-              "team_id": 3,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000471
-              ]
-            },
-            {
-              "team_id": 4,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.317663,
-              "playoff_mc_interval": [
-                0.999529,
-                1
-              ]
-            },
-            {
-              "team_id": 5,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.010802,
-              "playoff_mc_interval": [
-                0.999529,
-                1
-              ]
-            },
-            {
-              "team_id": 6,
-              "p_playoffs": 1.0,
-              "p_division": 0.623542,
-              "p_championship": 0.09169,
-              "playoff_mc_interval": [
-                0.999529,
-                1
-              ]
-            },
-            {
-              "team_id": 7,
-              "p_playoffs": 0.975451,
-              "p_division": 0.756352,
-              "p_championship": 0.017921,
-              "playoff_mc_interval": [
-                0.97186,
-                0.978594
-              ]
-            },
-            {
-              "team_id": 8,
-              "p_playoffs": 0.447281,
-              "p_division": 0.108015,
-              "p_championship": 0.000982,
-              "playoff_mc_interval": [
-                0.436512,
-                0.4581
-              ]
-            },
-            {
-              "team_id": 9,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000471
-              ]
-            },
-            {
-              "team_id": 10,
-              "p_playoffs": 0.999386,
-              "p_division": 0.917147,
-              "p_championship": 0.045661,
-              "playoff_mc_interval": [
-                0.998564,
-                0.999738
-              ]
-            },
-            {
-              "team_id": 11,
-              "p_playoffs": 1.0,
-              "p_division": 0.376458,
-              "p_championship": 0.063213,
-              "playoff_mc_interval": [
-                0.999529,
-                1
-              ]
-            },
-            {
-              "team_id": 12,
-              "p_playoffs": 0.043452,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.039236,
-                0.048098
-              ]
-            },
-            {
-              "team_id": 13,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000471
-              ]
-            },
-            {
-              "team_id": 14,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000471
-              ]
-            },
-            {
-              "team_id": 15,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.071437,
-              "playoff_mc_interval": [
-                0.999529,
-                1
-              ]
-            },
-            {
-              "team_id": 16,
-              "p_playoffs": 0.906591,
-              "p_division": 0.082853,
-              "p_championship": 0.015466,
-              "playoff_mc_interval": [
-                0.900079,
-                0.91272
-              ]
-            },
-            {
-              "team_id": 17,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000471
-              ]
-            },
-            {
-              "team_id": 18,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000471
-              ]
-            },
-            {
-              "team_id": 19,
-              "p_playoffs": 0.031054,
-              "p_division": 0.0,
-              "p_championship": 0.000368,
-              "playoff_mc_interval": [
-                0.027503,
-                0.035048
-              ]
-            },
-            {
-              "team_id": 20,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000471
-              ]
-            },
-            {
-              "team_id": 21,
-              "p_playoffs": 0.968946,
-              "p_division": 0.0,
-              "p_championship": 0.017552,
-              "playoff_mc_interval": [
-                0.964952,
-                0.972497
-              ]
-            },
-            {
-              "team_id": 22,
-              "p_playoffs": 0.832208,
-              "p_division": 0.0,
-              "p_championship": 0.011783,
-              "playoff_mc_interval": [
-                0.823938,
-                0.840166
-              ]
-            },
-            {
-              "team_id": 23,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000471
-              ]
-            },
-            {
-              "team_id": 24,
-              "p_playoffs": 0.85467,
-              "p_division": 0.85467,
-              "p_championship": 0.005524,
-              "playoff_mc_interval": [
-                0.84685,
-                0.862156
-              ]
-            },
-            {
-              "team_id": 25,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000471
-              ]
-            },
-            {
-              "team_id": 26,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000471
-              ]
-            },
-            {
-              "team_id": 27,
-              "p_playoffs": 0.839082,
-              "p_division": 0.135633,
-              "p_championship": 0.010188,
-              "playoff_mc_interval": [
-                0.830943,
-                0.846901
-              ]
-            },
-            {
-              "team_id": 28,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.261323,
-              "playoff_mc_interval": [
-                0.999529,
-                1
-              ]
-            },
-            {
-              "team_id": 29,
-              "p_playoffs": 0.956548,
-              "p_division": 0.0,
-              "p_championship": 0.057076,
-              "playoff_mc_interval": [
-                0.951902,
-                0.960764
-              ]
-            },
-            {
-              "team_id": 30,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000471
-              ]
-            },
-            {
-              "team_id": 31,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000471
-              ]
-            },
-            {
-              "team_id": 32,
-              "p_playoffs": 0.14533,
-              "p_division": 0.14533,
-              "p_championship": 0.00135,
-              "playoff_mc_interval": [
-                0.137844,
-                0.15315
-              ]
-            }
-          ]
-        },
-        "tie": {
-          "samples": 79,
-          "available": false,
-          "teams": []
-        }
-      }
-    },
-    {
-      "game_id": "401873153",
-      "home_team_id": 16,
-      "away_team_id": 28,
-      "branches": {
-        "home": {
-          "samples": 7836,
-          "available": true,
-          "teams": [
-            {
-              "team_id": 1,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.00049
-              ]
-            },
-            {
-              "team_id": 2,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.00049
-              ]
-            },
-            {
-              "team_id": 3,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.00049
-              ]
-            },
-            {
-              "team_id": 4,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.322358,
-              "playoff_mc_interval": [
-                0.99951,
-                1
-              ]
-            },
-            {
-              "team_id": 5,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.009954,
-              "playoff_mc_interval": [
-                0.99951,
-                1
-              ]
-            },
-            {
-              "team_id": 6,
-              "p_playoffs": 1.0,
-              "p_division": 0.62902,
-              "p_championship": 0.094819,
-              "playoff_mc_interval": [
-                0.99951,
-                1
-              ]
-            },
-            {
-              "team_id": 7,
-              "p_playoffs": 0.964012,
-              "p_division": 0.758423,
-              "p_championship": 0.020163,
-              "playoff_mc_interval": [
-                0.959656,
-                0.967914
-              ]
-            },
-            {
-              "team_id": 8,
-              "p_playoffs": 0.404543,
-              "p_division": 0.1012,
-              "p_championship": 0.001021,
-              "playoff_mc_interval": [
-                0.393725,
-                0.415455
-              ]
-            },
-            {
-              "team_id": 9,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.00049
-              ]
-            },
-            {
-              "team_id": 10,
-              "p_playoffs": 0.999362,
-              "p_division": 0.883231,
-              "p_championship": 0.046452,
-              "playoff_mc_interval": [
-                0.998507,
-                0.999727
-              ]
-            },
-            {
-              "team_id": 11,
-              "p_playoffs": 1.0,
-              "p_division": 0.37098,
-              "p_championship": 0.05998,
-              "playoff_mc_interval": [
-                0.99951,
-                1
-              ]
-            },
-            {
-              "team_id": 12,
-              "p_playoffs": 0.045431,
-              "p_division": 0.0,
-              "p_championship": 0.000128,
-              "playoff_mc_interval": [
-                0.041039,
-                0.050269
-              ]
-            },
-            {
-              "team_id": 13,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.00049
-              ]
-            },
-            {
-              "team_id": 14,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.00049
-              ]
-            },
-            {
-              "team_id": 15,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.067637,
-              "playoff_mc_interval": [
-                0.99951,
-                1
-              ]
-            },
-            {
-              "team_id": 16,
-              "p_playoffs": 0.985835,
-              "p_division": 0.116769,
-              "p_championship": 0.017866,
-              "playoff_mc_interval": [
-                0.98297,
-                0.988223
-              ]
-            },
-            {
-              "team_id": 17,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.00049
-              ]
-            },
-            {
-              "team_id": 18,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.00049
-              ]
-            },
-            {
-              "team_id": 19,
-              "p_playoffs": 0.032287,
-              "p_division": 0.0,
-              "p_championship": 0.000255,
-              "playoff_mc_interval": [
-                0.028597,
-                0.036436
-              ]
-            },
-            {
-              "team_id": 20,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.00049
-              ]
-            },
-            {
-              "team_id": 21,
-              "p_playoffs": 0.967713,
-              "p_division": 0.0,
-              "p_championship": 0.018504,
-              "playoff_mc_interval": [
-                0.963564,
-                0.971403
-              ]
-            },
-            {
-              "team_id": 22,
-              "p_playoffs": 0.817509,
-              "p_division": 0.0,
-              "p_championship": 0.014548,
-              "playoff_mc_interval": [
-                0.808802,
-                0.825905
-              ]
-            },
-            {
-              "team_id": 23,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.00049
-              ]
-            },
-            {
-              "team_id": 24,
-              "p_playoffs": 0.855666,
-              "p_division": 0.855666,
-              "p_championship": 0.005998,
-              "playoff_mc_interval": [
-                0.847711,
-                0.863273
-              ]
-            },
-            {
-              "team_id": 25,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.00049
-              ]
-            },
-            {
-              "team_id": 26,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.00049
-              ]
-            },
-            {
-              "team_id": 27,
-              "p_playoffs": 0.828739,
-              "p_division": 0.140378,
-              "p_championship": 0.010847,
-              "playoff_mc_interval": [
-                0.820237,
-                0.836919
-              ]
-            },
-            {
-              "team_id": 28,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.253828,
-              "playoff_mc_interval": [
-                0.99951,
-                1
-              ]
-            },
-            {
-              "team_id": 29,
-              "p_playoffs": 0.954569,
-              "p_division": 0.0,
-              "p_championship": 0.054747,
-              "playoff_mc_interval": [
-                0.949731,
-                0.958961
-              ]
-            },
-            {
-              "team_id": 30,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.00049
-              ]
-            },
-            {
-              "team_id": 31,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.00049
-              ]
-            },
-            {
-              "team_id": 32,
-              "p_playoffs": 0.144334,
-              "p_division": 0.144334,
-              "p_championship": 0.000893,
-              "playoff_mc_interval": [
-                0.136727,
-                0.152289
-              ]
-            }
-          ]
-        },
-        "away": {
-          "samples": 12089,
-          "available": true,
-          "teams": [
-            {
-              "team_id": 1,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000318
-              ]
-            },
-            {
-              "team_id": 2,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000318
-              ]
-            },
-            {
-              "team_id": 3,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000318
-              ]
-            },
-            {
-              "team_id": 4,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.318554,
-              "playoff_mc_interval": [
-                0.999682,
-                1.0
-              ]
-            },
-            {
-              "team_id": 5,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.011912,
-              "playoff_mc_interval": [
-                0.999682,
-                1.0
-              ]
-            },
-            {
-              "team_id": 6,
-              "p_playoffs": 1.0,
-              "p_division": 0.627513,
-              "p_championship": 0.085863,
-              "playoff_mc_interval": [
-                0.999682,
-                1.0
-              ]
-            },
-            {
-              "team_id": 7,
-              "p_playoffs": 0.981223,
-              "p_division": 0.752833,
-              "p_championship": 0.019522,
-              "playoff_mc_interval": [
-                0.978646,
-                0.983494
-              ]
-            },
-            {
-              "team_id": 8,
-              "p_playoffs": 0.487137,
-              "p_division": 0.108032,
-              "p_championship": 0.001158,
-              "playoff_mc_interval": [
-                0.478232,
-                0.49605
-              ]
-            },
-            {
-              "team_id": 9,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000318
-              ]
-            },
-            {
-              "team_id": 10,
-              "p_playoffs": 0.999421,
-              "p_division": 0.94557,
-              "p_championship": 0.046489,
-              "playoff_mc_interval": [
-                0.998805,
-                0.999719
-              ]
-            },
-            {
-              "team_id": 11,
-              "p_playoffs": 1.0,
-              "p_division": 0.372487,
-              "p_championship": 0.058897,
-              "playoff_mc_interval": [
-                0.999682,
-                1.0
-              ]
-            },
-            {
-              "team_id": 12,
-              "p_playoffs": 0.043593,
-              "p_division": 0.0,
-              "p_championship": 0.000248,
-              "playoff_mc_interval": [
-                0.040096,
-                0.047381
-              ]
-            },
-            {
-              "team_id": 13,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000318
-              ]
-            },
-            {
-              "team_id": 14,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000318
-              ]
-            },
-            {
-              "team_id": 15,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.070064,
-              "playoff_mc_interval": [
-                0.999682,
-                1.0
-              ]
-            },
-            {
-              "team_id": 16,
-              "p_playoffs": 0.85127,
-              "p_division": 0.05443,
-              "p_championship": 0.012656,
-              "playoff_mc_interval": [
-                0.844815,
-                0.857501
-              ]
-            },
-            {
-              "team_id": 17,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000318
-              ]
-            },
-            {
-              "team_id": 18,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000318
-              ]
-            },
-            {
-              "team_id": 19,
-              "p_playoffs": 0.033088,
-              "p_division": 0.0,
-              "p_championship": 0.000414,
-              "playoff_mc_interval": [
-                0.030045,
-                0.036428
-              ]
-            },
-            {
-              "team_id": 20,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000318
-              ]
-            },
-            {
-              "team_id": 21,
-              "p_playoffs": 0.966912,
-              "p_division": 0.0,
-              "p_championship": 0.017123,
-              "playoff_mc_interval": [
-                0.963572,
-                0.969955
-              ]
-            },
-            {
-              "team_id": 22,
-              "p_playoffs": 0.838862,
-              "p_division": 0.0,
-              "p_championship": 0.012904,
-              "playoff_mc_interval": [
-                0.8322,
-                0.845308
-              ]
-            },
-            {
-              "team_id": 23,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000318
-              ]
-            },
-            {
-              "team_id": 24,
-              "p_playoffs": 0.854992,
-              "p_division": 0.854992,
-              "p_championship": 0.005956,
-              "playoff_mc_interval": [
-                0.848603,
-                0.861156
-              ]
-            },
-            {
-              "team_id": 25,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000318
-              ]
-            },
-            {
-              "team_id": 26,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000318
-              ]
-            },
-            {
-              "team_id": 27,
-              "p_playoffs": 0.842088,
-              "p_division": 0.139135,
-              "p_championship": 0.010175,
-              "playoff_mc_interval": [
-                0.835479,
-                0.84848
-              ]
-            },
-            {
-              "team_id": 28,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.268757,
-              "playoff_mc_interval": [
-                0.999682,
-                1.0
-              ]
-            },
-            {
-              "team_id": 29,
-              "p_playoffs": 0.956407,
-              "p_division": 0.0,
-              "p_championship": 0.057987,
-              "playoff_mc_interval": [
-                0.952619,
-                0.959904
-              ]
-            },
-            {
-              "team_id": 30,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000318
-              ]
-            },
-            {
-              "team_id": 31,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000318
-              ]
-            },
-            {
-              "team_id": 32,
-              "p_playoffs": 0.145008,
-              "p_division": 0.145008,
-              "p_championship": 0.001324,
-              "playoff_mc_interval": [
-                0.138844,
-                0.151397
-              ]
-            }
-          ]
-        },
-        "tie": {
-          "samples": 75,
-          "available": false,
-          "teams": []
-        }
-      }
-    },
-    {
-      "game_id": "401873154",
-      "home_team_id": 9,
-      "away_team_id": 15,
-      "branches": {
-        "home": {
-          "samples": 6666,
-          "available": true,
-          "teams": [
-            {
-              "team_id": 1,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000576
-              ]
-            },
-            {
-              "team_id": 2,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000576
-              ]
-            },
-            {
-              "team_id": 3,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000576
-              ]
-            },
-            {
-              "team_id": 4,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.317582,
-              "playoff_mc_interval": [
-                0.999424,
-                1
-              ]
-            },
-            {
-              "team_id": 5,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.012451,
-              "playoff_mc_interval": [
-                0.999424,
-                1
-              ]
-            },
-            {
-              "team_id": 6,
-              "p_playoffs": 1.0,
-              "p_division": 0.627213,
-              "p_championship": 0.093309,
-              "playoff_mc_interval": [
-                0.999424,
-                1
-              ]
-            },
-            {
-              "team_id": 7,
-              "p_playoffs": 0.972847,
-              "p_division": 0.751725,
-              "p_championship": 0.021602,
-              "playoff_mc_interval": [
-                0.968665,
-                0.976485
-              ]
-            },
-            {
-              "team_id": 8,
-              "p_playoffs": 0.458746,
-              "p_division": 0.108161,
-              "p_championship": 0.0012,
-              "playoff_mc_interval": [
-                0.446811,
-                0.470728
-              ]
-            },
-            {
-              "team_id": 9,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000576
-              ]
-            },
-            {
-              "team_id": 10,
-              "p_playoffs": 0.9997,
-              "p_division": 0.921542,
-              "p_championship": 0.049205,
-              "playoff_mc_interval": [
-                0.998907,
-                0.999918
-              ]
-            },
-            {
-              "team_id": 11,
-              "p_playoffs": 1.0,
-              "p_division": 0.372787,
-              "p_championship": 0.061356,
-              "playoff_mc_interval": [
-                0.999424,
-                1
-              ]
-            },
-            {
-              "team_id": 12,
-              "p_playoffs": 0.043954,
-              "p_division": 0.0,
-              "p_championship": 0.0003,
-              "playoff_mc_interval": [
-                0.03929,
-                0.049144
-              ]
-            },
-            {
-              "team_id": 13,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000576
-              ]
-            },
-            {
-              "team_id": 14,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000576
-              ]
-            },
-            {
-              "team_id": 15,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.060606,
-              "playoff_mc_interval": [
-                0.999424,
-                1
-              ]
-            },
-            {
-              "team_id": 16,
-              "p_playoffs": 0.90039,
-              "p_division": 0.078458,
-              "p_championship": 0.014851,
-              "playoff_mc_interval": [
-                0.892968,
-                0.90735
-              ]
-            },
-            {
-              "team_id": 17,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000576
-              ]
-            },
-            {
-              "team_id": 18,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000576
-              ]
-            },
-            {
-              "team_id": 19,
-              "p_playoffs": 0.035704,
-              "p_division": 0.0,
-              "p_championship": 0.00015,
-              "playoff_mc_interval": [
-                0.03151,
-                0.040432
-              ]
-            },
-            {
-              "team_id": 20,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000576
-              ]
-            },
-            {
-              "team_id": 21,
-              "p_playoffs": 0.964296,
-              "p_division": 0.0,
-              "p_championship": 0.016202,
-              "playoff_mc_interval": [
-                0.959568,
-                0.96849
-              ]
-            },
-            {
-              "team_id": 22,
-              "p_playoffs": 0.830333,
-              "p_division": 0.0,
-              "p_championship": 0.014251,
-              "playoff_mc_interval": [
-                0.821133,
-                0.839153
-              ]
-            },
-            {
-              "team_id": 23,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000576
-              ]
-            },
-            {
-              "team_id": 24,
-              "p_playoffs": 0.853735,
-              "p_division": 0.853735,
-              "p_championship": 0.005851,
-              "playoff_mc_interval": [
-                0.845049,
-                0.862015
-              ]
-            },
-            {
-              "team_id": 25,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000576
-              ]
-            },
-            {
-              "team_id": 26,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000576
-              ]
-            },
-            {
-              "team_id": 27,
-              "p_playoffs": 0.837984,
-              "p_division": 0.140114,
-              "p_championship": 0.009151,
-              "playoff_mc_interval": [
-                0.828944,
-                0.846634
-              ]
-            },
-            {
-              "team_id": 28,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.262676,
-              "playoff_mc_interval": [
-                0.999424,
-                1
-              ]
-            },
-            {
-              "team_id": 29,
-              "p_playoffs": 0.956046,
-              "p_division": 0.0,
-              "p_championship": 0.058356,
-              "playoff_mc_interval": [
-                0.950856,
-                0.96071
-              ]
-            },
-            {
-              "team_id": 30,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000576
-              ]
-            },
-            {
-              "team_id": 31,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000576
-              ]
-            },
-            {
-              "team_id": 32,
-              "p_playoffs": 0.146265,
-              "p_division": 0.146265,
-              "p_championship": 0.0009,
-              "playoff_mc_interval": [
-                0.137985,
-                0.154951
-              ]
-            }
-          ]
-        },
-        "away": {
-          "samples": 13266,
-          "available": true,
-          "teams": [
-            {
-              "team_id": 1,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000289
-              ]
-            },
-            {
-              "team_id": 2,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000289
-              ]
-            },
-            {
-              "team_id": 3,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000289
-              ]
-            },
-            {
-              "team_id": 4,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.321499,
-              "playoff_mc_interval": [
-                0.999711,
-                1
-              ]
-            },
-            {
-              "team_id": 5,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.010553,
-              "playoff_mc_interval": [
-                0.999711,
-                1
-              ]
-            },
-            {
-              "team_id": 6,
-              "p_playoffs": 1.0,
-              "p_division": 0.628298,
-              "p_championship": 0.087291,
-              "playoff_mc_interval": [
-                0.999711,
-                1
-              ]
-            },
-            {
-              "team_id": 7,
-              "p_playoffs": 0.975351,
-              "p_division": 0.756897,
-              "p_championship": 0.018921,
-              "playoff_mc_interval": [
-                0.972571,
-                0.977855
-              ]
-            },
-            {
-              "team_id": 8,
-              "p_playoffs": 0.452586,
-              "p_division": 0.103648,
-              "p_championship": 0.001055,
-              "playoff_mc_interval": [
-                0.44413,
-                0.461068
-              ]
-            },
-            {
-              "team_id": 9,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000289
-              ]
-            },
-            {
-              "team_id": 10,
-              "p_playoffs": 0.999246,
-              "p_division": 0.921152,
-              "p_championship": 0.045455,
-              "playoff_mc_interval": [
-                0.998613,
-                0.99959
-              ]
-            },
-            {
-              "team_id": 11,
-              "p_playoffs": 1.0,
-              "p_division": 0.371702,
-              "p_championship": 0.058118,
-              "playoff_mc_interval": [
-                0.999711,
-                1
-              ]
-            },
-            {
-              "team_id": 12,
-              "p_playoffs": 0.04455,
-              "p_division": 0.0,
-              "p_championship": 0.000151,
-              "playoff_mc_interval": [
-                0.041169,
-                0.048195
-              ]
-            },
-            {
-              "team_id": 13,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000289
-              ]
-            },
-            {
-              "team_id": 14,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000289
-              ]
-            },
-            {
-              "team_id": 15,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.073345,
-              "playoff_mc_interval": [
-                0.999711,
-                1
-              ]
-            },
-            {
-              "team_id": 16,
-              "p_playoffs": 0.906076,
-              "p_division": 0.078848,
-              "p_championship": 0.014699,
-              "playoff_mc_interval": [
-                0.900993,
-                0.910923
-              ]
-            },
-            {
-              "team_id": 17,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000289
-              ]
-            },
-            {
-              "team_id": 18,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000289
-              ]
-            },
-            {
-              "team_id": 19,
-              "p_playoffs": 0.031358,
-              "p_division": 0.0,
-              "p_championship": 0.000452,
-              "playoff_mc_interval": [
-                0.028526,
-                0.034463
-              ]
-            },
-            {
-              "team_id": 20,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000289
-              ]
-            },
-            {
-              "team_id": 21,
-              "p_playoffs": 0.968642,
-              "p_division": 0.0,
-              "p_championship": 0.018393,
-              "playoff_mc_interval": [
-                0.965537,
-                0.971474
-              ]
-            },
-            {
-              "team_id": 22,
-              "p_playoffs": 0.830544,
-              "p_division": 0.0,
-              "p_championship": 0.013644,
-              "playoff_mc_interval": [
-                0.824065,
-                0.836832
-              ]
-            },
-            {
-              "team_id": 23,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000289
-              ]
-            },
-            {
-              "team_id": 24,
-              "p_playoffs": 0.855872,
-              "p_division": 0.855872,
-              "p_championship": 0.00603,
-              "playoff_mc_interval": [
-                0.849792,
-                0.861746
-              ]
-            },
-            {
-              "team_id": 25,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000289
-              ]
-            },
-            {
-              "team_id": 26,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000289
-              ]
-            },
-            {
-              "team_id": 27,
-              "p_playoffs": 0.836198,
-              "p_division": 0.139454,
-              "p_championship": 0.01093,
-              "playoff_mc_interval": [
-                0.829803,
-                0.842398
-              ]
-            },
-            {
-              "team_id": 28,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.262702,
-              "playoff_mc_interval": [
-                0.999711,
-                1
-              ]
-            },
-            {
-              "team_id": 29,
-              "p_playoffs": 0.95545,
-              "p_division": 0.0,
-              "p_championship": 0.05548,
-              "playoff_mc_interval": [
-                0.951805,
-                0.958831
-              ]
-            },
-            {
-              "team_id": 30,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000289
-              ]
-            },
-            {
-              "team_id": 31,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000289
-              ]
-            },
-            {
-              "team_id": 32,
-              "p_playoffs": 0.144128,
-              "p_division": 0.144128,
-              "p_championship": 0.001281,
-              "playoff_mc_interval": [
-                0.138254,
-                0.150208
+              "p_playoffs": 0.026965,
+              "p_division": 0.026965,
+              "p_championship": 0.000578,
+              "playoff_mc_interval": [
+                0.022896,
+                0.031733
               ]
             }
           ]
         },
         "tie": {
           "samples": 68,
-          "available": false,
-          "teams": []
-        }
-      }
-    },
-    {
-      "game_id": "401873155",
-      "home_team_id": 11,
-      "away_team_id": 24,
-      "branches": {
-        "home": {
-          "samples": 14813,
-          "available": true,
-          "teams": [
-            {
-              "team_id": 1,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000259
-              ]
-            },
-            {
-              "team_id": 2,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000259
-              ]
-            },
-            {
-              "team_id": 3,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000259
-              ]
-            },
-            {
-              "team_id": 4,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.319517,
-              "playoff_mc_interval": [
-                0.999741,
-                1.0
-              ]
-            },
-            {
-              "team_id": 5,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.011814,
-              "playoff_mc_interval": [
-                0.999741,
-                1.0
-              ]
-            },
-            {
-              "team_id": 6,
-              "p_playoffs": 1.0,
-              "p_division": 0.603389,
-              "p_championship": 0.089651,
-              "playoff_mc_interval": [
-                0.999741,
-                1.0
-              ]
-            },
-            {
-              "team_id": 7,
-              "p_playoffs": 0.974414,
-              "p_division": 0.755823,
-              "p_championship": 0.02005,
-              "playoff_mc_interval": [
-                0.971746,
-                0.976837
-              ]
-            },
-            {
-              "team_id": 8,
-              "p_playoffs": 0.449403,
-              "p_division": 0.106191,
-              "p_championship": 0.000878,
-              "playoff_mc_interval": [
-                0.441406,
-                0.457425
-              ]
-            },
-            {
-              "team_id": 9,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000259
-              ]
-            },
-            {
-              "team_id": 10,
-              "p_playoffs": 0.999392,
-              "p_division": 0.92115,
-              "p_championship": 0.046243,
-              "playoff_mc_interval": [
-                0.998846,
-                0.99968
-              ]
-            },
-            {
-              "team_id": 11,
-              "p_playoffs": 1.0,
-              "p_division": 0.396611,
-              "p_championship": 0.059947,
-              "playoff_mc_interval": [
-                0.999741,
-                1.0
-              ]
-            },
-            {
-              "team_id": 12,
-              "p_playoffs": 0.045231,
-              "p_division": 0.0,
-              "p_championship": 0.000135,
-              "playoff_mc_interval": [
-                0.042,
-                0.048697
-              ]
-            },
-            {
-              "team_id": 13,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000259
-              ]
-            },
-            {
-              "team_id": 14,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000259
-              ]
-            },
-            {
-              "team_id": 15,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.069939,
-              "playoff_mc_interval": [
-                0.999741,
-                1.0
-              ]
-            },
-            {
-              "team_id": 16,
-              "p_playoffs": 0.907514,
-              "p_division": 0.07885,
-              "p_championship": 0.014919,
-              "playoff_mc_interval": [
-                0.902742,
-                0.912074
-              ]
-            },
-            {
-              "team_id": 17,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000259
-              ]
-            },
-            {
-              "team_id": 18,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000259
-              ]
-            },
-            {
-              "team_id": 19,
-              "p_playoffs": 0.032674,
-              "p_division": 0.0,
-              "p_championship": 0.000473,
-              "playoff_mc_interval": [
-                0.02993,
-                0.03566
-              ]
-            },
-            {
-              "team_id": 20,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000259
-              ]
-            },
-            {
-              "team_id": 21,
-              "p_playoffs": 0.967326,
-              "p_division": 0.0,
-              "p_championship": 0.01789,
-              "playoff_mc_interval": [
-                0.96434,
-                0.97007
-              ]
-            },
-            {
-              "team_id": 22,
-              "p_playoffs": 0.831634,
-              "p_division": 0.0,
-              "p_championship": 0.013974,
-              "playoff_mc_interval": [
-                0.825523,
-                0.837574
-              ]
-            },
-            {
-              "team_id": 23,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000259
-              ]
-            },
-            {
-              "team_id": 24,
-              "p_playoffs": 0.812327,
-              "p_division": 0.812327,
-              "p_championship": 0.005603,
-              "playoff_mc_interval": [
-                0.805958,
-                0.818534
-              ]
-            },
-            {
-              "team_id": 25,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000259
-              ]
-            },
-            {
-              "team_id": 26,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000259
-              ]
-            },
-            {
-              "team_id": 27,
-              "p_playoffs": 0.837643,
-              "p_division": 0.137987,
-              "p_championship": 0.010464,
-              "playoff_mc_interval": [
-                0.831616,
-                0.843494
-              ]
-            },
-            {
-              "team_id": 28,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.260312,
-              "playoff_mc_interval": [
-                0.999741,
-                1.0
-              ]
-            },
-            {
-              "team_id": 29,
-              "p_playoffs": 0.954769,
-              "p_division": 0.0,
-              "p_championship": 0.056639,
-              "playoff_mc_interval": [
-                0.951303,
-                0.958
-              ]
-            },
-            {
-              "team_id": 30,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000259
-              ]
-            },
-            {
-              "team_id": 31,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.0,
-                0.000259
-              ]
-            },
-            {
-              "team_id": 32,
-              "p_playoffs": 0.187673,
-              "p_division": 0.187673,
-              "p_championship": 0.001553,
-              "playoff_mc_interval": [
-                0.181466,
-                0.194042
-              ]
-            }
-          ]
-        },
-        "away": {
-          "samples": 5122,
-          "available": true,
-          "teams": [
-            {
-              "team_id": 1,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000749
-              ]
-            },
-            {
-              "team_id": 2,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000749
-              ]
-            },
-            {
-              "team_id": 3,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000749
-              ]
-            },
-            {
-              "team_id": 4,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.321945,
-              "playoff_mc_interval": [
-                0.999251,
-                1
-              ]
-            },
-            {
-              "team_id": 5,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.009176,
-              "playoff_mc_interval": [
-                0.999251,
-                1
-              ]
-            },
-            {
-              "team_id": 6,
-              "p_playoffs": 1.0,
-              "p_division": 0.697579,
-              "p_championship": 0.088247,
-              "playoff_mc_interval": [
-                0.999251,
-                1
-              ]
-            },
-            {
-              "team_id": 7,
-              "p_playoffs": 0.974619,
-              "p_division": 0.753612,
-              "p_championship": 0.019133,
-              "playoff_mc_interval": [
-                0.969943,
-                0.978584
-              ]
-            },
-            {
-              "team_id": 8,
-              "p_playoffs": 0.468762,
-              "p_division": 0.102304,
-              "p_championship": 0.001757,
-              "playoff_mc_interval": [
-                0.455124,
-                0.482447
-              ]
-            },
-            {
-              "team_id": 9,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000749
-              ]
-            },
-            {
-              "team_id": 10,
-              "p_playoffs": 0.999414,
-              "p_division": 0.921515,
-              "p_championship": 0.048028,
-              "playoff_mc_interval": [
-                0.998279,
-                0.999801
-              ]
-            },
-            {
-              "team_id": 11,
-              "p_playoffs": 1.0,
-              "p_division": 0.302421,
-              "p_championship": 0.057399,
-              "playoff_mc_interval": [
-                0.999251,
-                1
-              ]
-            },
-            {
-              "team_id": 12,
-              "p_playoffs": 0.041781,
-              "p_division": 0.0,
-              "p_championship": 0.00039,
-              "playoff_mc_interval": [
-                0.036636,
-                0.047612
-              ]
-            },
-            {
-              "team_id": 13,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000749
-              ]
-            },
-            {
-              "team_id": 14,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000749
-              ]
-            },
-            {
-              "team_id": 15,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.066185,
-              "playoff_mc_interval": [
-                0.999251,
-                1
-              ]
-            },
-            {
-              "team_id": 16,
-              "p_playoffs": 0.894963,
-              "p_division": 0.078485,
-              "p_championship": 0.014057,
-              "playoff_mc_interval": [
-                0.886268,
-                0.903066
-              ]
-            },
-            {
-              "team_id": 17,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000749
-              ]
-            },
-            {
-              "team_id": 18,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000749
-              ]
-            },
-            {
-              "team_id": 19,
-              "p_playoffs": 0.03319,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.028624,
-                0.038456
-              ]
-            },
-            {
-              "team_id": 20,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000749
-              ]
-            },
-            {
-              "team_id": 21,
-              "p_playoffs": 0.96681,
-              "p_division": 0.0,
-              "p_championship": 0.016986,
-              "playoff_mc_interval": [
-                0.961544,
-                0.971376
-              ]
-            },
-            {
-              "team_id": 22,
-              "p_playoffs": 0.827411,
-              "p_division": 0.0,
-              "p_championship": 0.013471,
-              "playoff_mc_interval": [
-                0.816818,
-                0.837514
-              ]
-            },
-            {
-              "team_id": 23,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000749
-              ]
-            },
-            {
-              "team_id": 24,
-              "p_playoffs": 0.977353,
-              "p_division": 0.977353,
-              "p_championship": 0.007029,
-              "playoff_mc_interval": [
-                0.972906,
-                0.981083
-              ]
-            },
-            {
-              "team_id": 25,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000749
-              ]
-            },
-            {
-              "team_id": 26,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000749
-              ]
-            },
-            {
-              "team_id": 27,
-              "p_playoffs": 0.83483,
-              "p_division": 0.144084,
-              "p_championship": 0.010348,
-              "playoff_mc_interval": [
-                0.82441,
-                0.844748
-              ]
-            },
-            {
-              "team_id": 28,
-              "p_playoffs": 1.0,
-              "p_division": 1.0,
-              "p_championship": 0.268645,
-              "playoff_mc_interval": [
-                0.999251,
-                1
-              ]
-            },
-            {
-              "team_id": 29,
-              "p_playoffs": 0.958219,
-              "p_division": 0.0,
-              "p_championship": 0.057204,
-              "playoff_mc_interval": [
-                0.952388,
-                0.963364
-              ]
-            },
-            {
-              "team_id": 30,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000749
-              ]
-            },
-            {
-              "team_id": 31,
-              "p_playoffs": 0.0,
-              "p_division": 0.0,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0,
-                0.000749
-              ]
-            },
-            {
-              "team_id": 32,
-              "p_playoffs": 0.022647,
-              "p_division": 0.022647,
-              "p_championship": 0.0,
-              "playoff_mc_interval": [
-                0.018917,
-                0.027094
-              ]
-            }
-          ]
-        },
-        "tie": {
-          "samples": 65,
           "available": false,
           "teams": []
         }

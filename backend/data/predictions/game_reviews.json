@@ -10746,6 +10746,53 @@
         "yardsPerPlay": "5.1"
       }
     },
+    "401873144": {
+      "away": "CAR",
+      "away_periods": [
+        0,
+        7,
+        3,
+        6
+      ],
+      "away_score": 16,
+      "away_stats": {
+        "firstDowns": "18",
+        "fourthDownEff": "3-3",
+        "netPassingYards": "151",
+        "possessionTime": "36:17",
+        "redZoneAttempts": "2-4",
+        "rushingYards": "172",
+        "sacksYardsLost": "3-21",
+        "thirdDownEff": "3-17",
+        "totalPenaltiesYards": "6-51",
+        "totalYards": "323",
+        "turnovers": "3",
+        "yardsPerPlay": "4.2"
+      },
+      "game_id": "401873144",
+      "home": "PIT",
+      "home_periods": [
+        0,
+        0,
+        0,
+        6
+      ],
+      "home_score": 6,
+      "home_stats": {
+        "firstDowns": "15",
+        "fourthDownEff": "1-1",
+        "netPassingYards": "174",
+        "possessionTime": "23:43",
+        "redZoneAttempts": "1-3",
+        "rushingYards": "50",
+        "sacksYardsLost": "1-4",
+        "thirdDownEff": "1-11",
+        "totalPenaltiesYards": "8-55",
+        "totalYards": "224",
+        "turnovers": "5",
+        "yardsPerPlay": "3.9"
+      }
+    },
     "401873145": {
       "away": "CIN",
       "away_periods": [
@@ -10793,6 +10840,53 @@
         "yardsPerPlay": "5.9"
       }
     },
+    "401873146": {
+      "away": "TB",
+      "away_periods": [
+        7,
+        13,
+        3,
+        3
+      ],
+      "away_score": 26,
+      "away_stats": {
+        "firstDowns": "19",
+        "fourthDownEff": "0-0",
+        "netPassingYards": "202",
+        "possessionTime": "39:10",
+        "redZoneAttempts": "2-4",
+        "rushingYards": "158",
+        "sacksYardsLost": "1-10",
+        "thirdDownEff": "10-17",
+        "totalPenaltiesYards": "7-70",
+        "totalYards": "360",
+        "turnovers": "0",
+        "yardsPerPlay": "5.2"
+      },
+      "game_id": "401873146",
+      "home": "ATL",
+      "home_periods": [
+        3,
+        3,
+        3,
+        0
+      ],
+      "home_score": 9,
+      "home_stats": {
+        "firstDowns": "11",
+        "fourthDownEff": "0-0",
+        "netPassingYards": "166",
+        "possessionTime": "20:50",
+        "redZoneAttempts": "0-1",
+        "rushingYards": "33",
+        "sacksYardsLost": "4-30",
+        "thirdDownEff": "3-11",
+        "totalPenaltiesYards": "7-106",
+        "totalYards": "199",
+        "turnovers": "1",
+        "yardsPerPlay": "4.4"
+      }
+    },
     "401873147": {
       "away": "WSH",
       "away_periods": [
@@ -10838,6 +10932,337 @@
         "totalYards": "335",
         "turnovers": "2",
         "yardsPerPlay": "5.2"
+      }
+    },
+    "401873148": {
+      "away": "ARI",
+      "away_periods": [
+        3,
+        13,
+        0,
+        0
+      ],
+      "away_score": 16,
+      "away_stats": {
+        "firstDowns": "15",
+        "fourthDownEff": "0-2",
+        "netPassingYards": "131",
+        "possessionTime": "29:22",
+        "redZoneAttempts": "1-2",
+        "rushingYards": "167",
+        "sacksYardsLost": "2-15",
+        "thirdDownEff": "5-14",
+        "totalPenaltiesYards": "5-30",
+        "totalYards": "298",
+        "turnovers": "4",
+        "yardsPerPlay": "4.8"
+      },
+      "game_id": "401873148",
+      "home": "NO",
+      "home_periods": [
+        7,
+        14,
+        10,
+        10
+      ],
+      "home_score": 41,
+      "home_stats": {
+        "firstDowns": "21",
+        "fourthDownEff": "0-0",
+        "netPassingYards": "266",
+        "possessionTime": "30:38",
+        "redZoneAttempts": "4-4",
+        "rushingYards": "151",
+        "sacksYardsLost": "3-27",
+        "thirdDownEff": "8-15",
+        "totalPenaltiesYards": "5-25",
+        "totalYards": "417",
+        "turnovers": "0",
+        "yardsPerPlay": "6.7"
+      }
+    },
+    "401873149": {
+      "away": "CLE",
+      "away_periods": [
+        3,
+        3,
+        0,
+        14,
+        0
+      ],
+      "away_score": 20,
+      "away_stats": {
+        "firstDowns": "15",
+        "fourthDownEff": "2-2",
+        "netPassingYards": "175",
+        "possessionTime": "34:26",
+        "redZoneAttempts": "1-2",
+        "rushingYards": "81",
+        "sacksYardsLost": "7-57",
+        "thirdDownEff": "2-16",
+        "totalPenaltiesYards": "6-57",
+        "totalYards": "256",
+        "turnovers": "0",
+        "yardsPerPlay": "3.9"
+      },
+      "game_id": "401873149",
+      "home": "BAL",
+      "home_periods": [
+        7,
+        6,
+        7,
+        0,
+        3
+      ],
+      "home_score": 23,
+      "home_stats": {
+        "firstDowns": "22",
+        "fourthDownEff": "0-0",
+        "netPassingYards": "174",
+        "possessionTime": "35:28",
+        "redZoneAttempts": "1-2",
+        "rushingYards": "139",
+        "sacksYardsLost": "7-43",
+        "thirdDownEff": "6-15",
+        "totalPenaltiesYards": "3-16",
+        "totalYards": "313",
+        "turnovers": "2",
+        "yardsPerPlay": "4.1"
+      }
+    },
+    "401873150": {
+      "away": "LAC",
+      "away_periods": [
+        3,
+        9,
+        7,
+        3
+      ],
+      "away_score": 22,
+      "away_stats": {
+        "firstDowns": "18",
+        "fourthDownEff": "0-0",
+        "netPassingYards": "191",
+        "possessionTime": "33:29",
+        "redZoneAttempts": "2-5",
+        "rushingYards": "94",
+        "sacksYardsLost": "3-22",
+        "thirdDownEff": "9-17",
+        "totalPenaltiesYards": "9-60",
+        "totalYards": "285",
+        "turnovers": "0",
+        "yardsPerPlay": "4.5"
+      },
+      "game_id": "401873150",
+      "home": "MIA",
+      "home_periods": [
+        0,
+        7,
+        3,
+        10
+      ],
+      "home_score": 20,
+      "home_stats": {
+        "firstDowns": "19",
+        "fourthDownEff": "0-2",
+        "netPassingYards": "206",
+        "possessionTime": "26:31",
+        "redZoneAttempts": "2-3",
+        "rushingYards": "141",
+        "sacksYardsLost": "4-27",
+        "thirdDownEff": "3-12",
+        "totalPenaltiesYards": "4-37",
+        "totalYards": "347",
+        "turnovers": "2",
+        "yardsPerPlay": "5.8"
+      }
+    },
+    "401873151": {
+      "away": "NE",
+      "away_periods": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "away_score": 0,
+      "away_stats": {
+        "firstDowns": "5",
+        "fourthDownEff": "0-0",
+        "netPassingYards": "26",
+        "possessionTime": "17:51",
+        "redZoneAttempts": "0-0",
+        "rushingYards": "71",
+        "sacksYardsLost": "3-23",
+        "thirdDownEff": "2-9",
+        "totalPenaltiesYards": "8-65",
+        "totalYards": "97",
+        "turnovers": "1",
+        "yardsPerPlay": "2.9"
+      },
+      "game_id": "401873151",
+      "home": "NYJ",
+      "home_periods": [
+        7,
+        10,
+        14,
+        3
+      ],
+      "home_score": 34,
+      "home_stats": {
+        "firstDowns": "32",
+        "fourthDownEff": "2-2",
+        "netPassingYards": "269",
+        "possessionTime": "42:09",
+        "redZoneAttempts": "3-6",
+        "rushingYards": "181",
+        "sacksYardsLost": "2-26",
+        "thirdDownEff": "7-13",
+        "totalPenaltiesYards": "7-50",
+        "totalYards": "450",
+        "turnovers": "1",
+        "yardsPerPlay": "5.9"
+      }
+    },
+    "401873152": {
+      "away": "TEN",
+      "away_periods": [
+        0,
+        0,
+        3,
+        7
+      ],
+      "away_score": 10,
+      "away_stats": {
+        "firstDowns": "16",
+        "fourthDownEff": "0-2",
+        "netPassingYards": "203",
+        "possessionTime": "24:20",
+        "redZoneAttempts": "1-1",
+        "rushingYards": "66",
+        "sacksYardsLost": "4-22",
+        "thirdDownEff": "6-14",
+        "totalPenaltiesYards": "1-5",
+        "totalYards": "269",
+        "turnovers": "2",
+        "yardsPerPlay": "4.4"
+      },
+      "game_id": "401873152",
+      "home": "LV",
+      "home_periods": [
+        3,
+        10,
+        3,
+        0
+      ],
+      "home_score": 16,
+      "home_stats": {
+        "firstDowns": "21",
+        "fourthDownEff": "2-2",
+        "netPassingYards": "230",
+        "possessionTime": "35:40",
+        "redZoneAttempts": "1-3",
+        "rushingYards": "146",
+        "sacksYardsLost": "2-11",
+        "thirdDownEff": "4-14",
+        "totalPenaltiesYards": "4-35",
+        "totalYards": "376",
+        "turnovers": "1",
+        "yardsPerPlay": "5.4"
+      }
+    },
+    "401873153": {
+      "away": "SF",
+      "away_periods": [
+        3,
+        3,
+        0,
+        3
+      ],
+      "away_score": 9,
+      "away_stats": {
+        "firstDowns": "11",
+        "fourthDownEff": "1-2",
+        "netPassingYards": "184",
+        "possessionTime": "27:38",
+        "redZoneAttempts": "0-2",
+        "rushingYards": "37",
+        "sacksYardsLost": "3-22",
+        "thirdDownEff": "4-13",
+        "totalPenaltiesYards": "11-91",
+        "totalYards": "221",
+        "turnovers": "3",
+        "yardsPerPlay": "4.2"
+      },
+      "game_id": "401873153",
+      "home": "KC",
+      "home_periods": [
+        0,
+        6,
+        7,
+        7
+      ],
+      "home_score": 20,
+      "home_stats": {
+        "firstDowns": "21",
+        "fourthDownEff": "0-1",
+        "netPassingYards": "195",
+        "possessionTime": "32:22",
+        "redZoneAttempts": "2-5",
+        "rushingYards": "104",
+        "sacksYardsLost": "1-1",
+        "thirdDownEff": "5-13",
+        "totalPenaltiesYards": "2-15",
+        "totalYards": "299",
+        "turnovers": "1",
+        "yardsPerPlay": "4.5"
+      }
+    },
+    "401873154": {
+      "away": "JAX",
+      "away_periods": [
+        14,
+        6,
+        0,
+        10
+      ],
+      "away_score": 30,
+      "away_stats": {
+        "firstDowns": "21",
+        "fourthDownEff": "2-2",
+        "netPassingYards": "123",
+        "possessionTime": "30:34",
+        "redZoneAttempts": "3-3",
+        "rushingYards": "177",
+        "sacksYardsLost": "2-18",
+        "thirdDownEff": "3-10",
+        "totalPenaltiesYards": "10-58",
+        "totalYards": "300",
+        "turnovers": "1",
+        "yardsPerPlay": "4.9"
+      },
+      "game_id": "401873154",
+      "home": "DAL",
+      "home_periods": [
+        3,
+        14,
+        7,
+        0
+      ],
+      "home_score": 24,
+      "home_stats": {
+        "firstDowns": "21",
+        "fourthDownEff": "3-5",
+        "netPassingYards": "277",
+        "possessionTime": "29:26",
+        "redZoneAttempts": "3-5",
+        "rushingYards": "78",
+        "sacksYardsLost": "2-10",
+        "thirdDownEff": "2-11",
+        "totalPenaltiesYards": "12-73",
+        "totalYards": "355",
+        "turnovers": "2",
+        "yardsPerPlay": "5.5"
       }
     }
   },
