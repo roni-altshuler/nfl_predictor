@@ -11264,6 +11264,53 @@
         "turnovers": "2",
         "yardsPerPlay": "5.5"
       }
+    },
+    "401873155": {
+      "away": "NYG",
+      "away_periods": [
+        0,
+        0,
+        0,
+        10
+      ],
+      "away_score": 10,
+      "away_stats": {
+        "firstDowns": "12",
+        "fourthDownEff": "2-3",
+        "netPassingYards": "189",
+        "possessionTime": "24:24",
+        "redZoneAttempts": "0-1",
+        "rushingYards": "67",
+        "sacksYardsLost": "2-19",
+        "thirdDownEff": "1-12",
+        "totalPenaltiesYards": "5-29",
+        "totalYards": "256",
+        "turnovers": "0",
+        "yardsPerPlay": "4.7"
+      },
+      "game_id": "401873155",
+      "home": "DET",
+      "home_periods": [
+        0,
+        14,
+        0,
+        3
+      ],
+      "home_score": 17,
+      "home_stats": {
+        "firstDowns": "19",
+        "fourthDownEff": "0-0",
+        "netPassingYards": "240",
+        "possessionTime": "35:36",
+        "redZoneAttempts": "1-2",
+        "rushingYards": "113",
+        "sacksYardsLost": "3-35",
+        "thirdDownEff": "6-14",
+        "totalPenaltiesYards": "3-45",
+        "totalYards": "353",
+        "turnovers": "2",
+        "yardsPerPlay": "5.4"
+      }
     }
   },
   "season": 2026

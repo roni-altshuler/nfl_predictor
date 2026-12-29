@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "generated_at": "2026-12-28T21:24:56+00:00",
+  "generated_at": "2026-12-29T18:37:44+00:00",
   "carryover_applied": true,
   "teams": [
     {
@@ -36,20 +36,20 @@
       "elo": 1667.9
     },
     {
+      "team_id": 11,
+      "name": "Detroit Lions",
+      "abbreviation": "DET",
+      "conference": "National Football Conference",
+      "division": "NFC North",
+      "elo": 1652.4
+    },
+    {
       "team_id": 15,
       "name": "Jacksonville Jaguars",
       "abbreviation": "JAX",
       "conference": "American Football Conference",
       "division": "AFC South",
       "elo": 1651.9
-    },
-    {
-      "team_id": 11,
-      "name": "Detroit Lions",
-      "abbreviation": "DET",
-      "conference": "National Football Conference",
-      "division": "NFC North",
-      "elo": 1643.2
     },
     {
       "team_id": 10,
@@ -132,20 +132,20 @@
       "elo": 1512.0
     },
     {
-      "team_id": 24,
-      "name": "New York Giants",
-      "abbreviation": "NYG",
-      "conference": "National Football Conference",
-      "division": "NFC East",
-      "elo": 1493.5
-    },
-    {
       "team_id": 32,
       "name": "Washington Commanders",
       "abbreviation": "WSH",
       "conference": "National Football Conference",
       "division": "NFC East",
       "elo": 1486.9
+    },
+    {
+      "team_id": 24,
+      "name": "New York Giants",
+      "abbreviation": "NYG",
+      "conference": "National Football Conference",
+      "division": "NFC East",
+      "elo": 1484.3
     },
     {
       "team_id": 8,

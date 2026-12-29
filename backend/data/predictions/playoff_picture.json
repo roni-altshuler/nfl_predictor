@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "generated_at": "2026-12-28T21:24:56+00:00",
+  "generated_at": "2026-12-29T18:37:44+00:00",
   "seeds_per_conference": 7,
   "byes_per_conference": 1,
   "conferences": {
@@ -14,13 +14,13 @@
         "losses": 2.3,
         "p_division": 1.0,
         "p_playoffs": 1.0,
-        "p_bye": 0.9882,
-        "p_conference_title": 0.5542,
-        "p_championship": 0.3356,
+        "p_bye": 0.987,
+        "p_conference_title": 0.5629,
+        "p_championship": 0.3387,
         "seed_distribution": {
-          "1": 0.9882,
-          "2": 0.0073,
-          "3": 0.0046
+          "1": 0.987,
+          "2": 0.0083,
+          "3": 0.0047
         }
       },
       {
@@ -32,14 +32,14 @@
         "losses": 4.5,
         "p_division": 1.0,
         "p_playoffs": 1.0,
-        "p_bye": 0.0118,
-        "p_conference_title": 0.1772,
-        "p_championship": 0.0867,
+        "p_bye": 0.013,
+        "p_conference_title": 0.1747,
+        "p_championship": 0.0868,
         "seed_distribution": {
-          "1": 0.0118,
-          "2": 0.4072,
-          "3": 0.55,
-          "4": 0.0311
+          "1": 0.013,
+          "2": 0.4079,
+          "3": 0.5465,
+          "4": 0.0326
         }
       },
       {
@@ -49,16 +49,16 @@
         "division": "AFC West",
         "wins": 12.3,
         "losses": 4.7,
-        "p_division": 0.876,
+        "p_division": 0.8726,
         "p_playoffs": 1.0,
         "p_bye": 0.0,
-        "p_conference_title": 0.1072,
-        "p_championship": 0.048,
+        "p_conference_title": 0.1074,
+        "p_championship": 0.0459,
         "seed_distribution": {
-          "2": 0.5173,
-          "3": 0.1363,
-          "4": 0.2223,
-          "5": 0.124
+          "2": 0.5183,
+          "3": 0.1344,
+          "4": 0.2198,
+          "5": 0.1274
         }
       },
       {
@@ -68,18 +68,18 @@
         "division": "AFC West",
         "wins": 11.5,
         "losses": 5.5,
-        "p_division": 0.124,
-        "p_playoffs": 0.9987,
+        "p_division": 0.1274,
+        "p_playoffs": 0.9984,
         "p_bye": 0.0,
-        "p_conference_title": 0.0654,
-        "p_championship": 0.0281,
+        "p_conference_title": 0.0639,
+        "p_championship": 0.0262,
         "seed_distribution": {
-          "2": 0.0034,
-          "3": 0.0617,
-          "4": 0.0588,
-          "5": 0.8372,
-          "6": 0.0266,
-          "7": 0.0109
+          "2": 0.0046,
+          "3": 0.0684,
+          "4": 0.0544,
+          "5": 0.8376,
+          "6": 0.024,
+          "7": 0.0095
         }
       },
       {
@@ -89,18 +89,18 @@
         "division": "AFC North",
         "wins": 11.4,
         "losses": 5.6,
-        "p_division": 0.9285,
-        "p_playoffs": 0.9936,
+        "p_division": 0.9293,
+        "p_playoffs": 0.9938,
         "p_bye": 0.0,
-        "p_conference_title": 0.0573,
-        "p_championship": 0.0218,
+        "p_conference_title": 0.0555,
+        "p_championship": 0.0206,
         "seed_distribution": {
-          "2": 0.0648,
-          "3": 0.2474,
-          "4": 0.6163,
-          "5": 0.0021,
-          "6": 0.033,
-          "7": 0.03
+          "2": 0.0607,
+          "3": 0.246,
+          "4": 0.6226,
+          "5": 0.0017,
+          "6": 0.0331,
+          "7": 0.0297
         }
       },
       {
@@ -110,16 +110,16 @@
         "division": "AFC North",
         "wins": 9.2,
         "losses": 6.8,
-        "p_division": 0.0303,
-        "p_playoffs": 0.8474,
+        "p_division": 0.0317,
+        "p_playoffs": 0.8509,
         "p_bye": 0.0,
-        "p_conference_title": 0.0175,
-        "p_championship": 0.0055,
+        "p_conference_title": 0.0156,
+        "p_championship": 0.0044,
         "seed_distribution": {
-          "4": 0.0303,
-          "5": 0.0188,
-          "6": 0.5434,
-          "7": 0.2549
+          "4": 0.0317,
+          "5": 0.016,
+          "6": 0.5435,
+          "7": 0.2596
         }
       },
       {
@@ -130,14 +130,14 @@
         "wins": 9.2,
         "losses": 7.8,
         "p_division": 0.0,
-        "p_playoffs": 0.8093,
+        "p_playoffs": 0.8047,
         "p_bye": 0.0,
-        "p_conference_title": 0.0177,
-        "p_championship": 0.0054,
+        "p_conference_title": 0.0162,
+        "p_championship": 0.0048,
         "seed_distribution": {
-          "5": 0.014,
-          "6": 0.3034,
-          "7": 0.4919
+          "5": 0.0132,
+          "6": 0.3028,
+          "7": 0.4888
         }
       },
       {
@@ -147,16 +147,16 @@
         "division": "AFC North",
         "wins": 9.0,
         "losses": 8.0,
-        "p_division": 0.0411,
-        "p_playoffs": 0.351,
+        "p_division": 0.0391,
+        "p_playoffs": 0.3522,
         "p_bye": 0.0,
-        "p_conference_title": 0.0036,
+        "p_conference_title": 0.0039,
         "p_championship": 0.0011,
         "seed_distribution": {
-          "4": 0.0411,
-          "5": 0.004,
-          "6": 0.0936,
-          "7": 0.2123
+          "4": 0.0391,
+          "5": 0.0042,
+          "6": 0.0966,
+          "7": 0.2124
         }
       },
       {
@@ -282,12 +282,12 @@
         "losses": 2.3,
         "p_division": 1.0,
         "p_playoffs": 1.0,
-        "p_bye": 0.8655,
-        "p_conference_title": 0.4,
-        "p_championship": 0.2046,
+        "p_bye": 0.8514,
+        "p_conference_title": 0.3906,
+        "p_championship": 0.1966,
         "seed_distribution": {
-          "1": 0.8655,
-          "2": 0.1345
+          "1": 0.8514,
+          "2": 0.1486
         }
       },
       {
@@ -297,16 +297,16 @@
         "division": "NFC North",
         "wins": 13.2,
         "losses": 3.8,
-        "p_division": 0.6275,
+        "p_division": 0.5918,
         "p_playoffs": 1.0,
-        "p_bye": 0.0892,
-        "p_conference_title": 0.2039,
-        "p_championship": 0.0979,
+        "p_bye": 0.0854,
+        "p_conference_title": 0.1979,
+        "p_championship": 0.096,
         "seed_distribution": {
-          "1": 0.0892,
-          "2": 0.5383,
-          "5": 0.2831,
-          "6": 0.0894
+          "1": 0.0854,
+          "2": 0.5063,
+          "5": 0.3139,
+          "6": 0.0944
         }
       },
       {
@@ -314,19 +314,17 @@
         "abbreviation": "DET",
         "name": "Detroit Lions",
         "division": "NFC North",
-        "wins": 12.7,
-        "losses": 4.3,
-        "p_division": 0.3725,
+        "wins": 13.0,
+        "losses": 4.0,
+        "p_division": 0.4082,
         "p_playoffs": 1.0,
-        "p_bye": 0.0453,
-        "p_conference_title": 0.1472,
-        "p_championship": 0.0658,
+        "p_bye": 0.0631,
+        "p_conference_title": 0.1649,
+        "p_championship": 0.0772,
         "seed_distribution": {
-          "1": 0.0453,
-          "2": 0.3272,
-          "5": 0.5947,
-          "6": 0.0272,
-          "7": 0.0056
+          "1": 0.0631,
+          "2": 0.3451,
+          "5": 0.5918
         }
       },
       {
@@ -339,11 +337,11 @@
         "p_division": 1.0,
         "p_playoffs": 1.0,
         "p_bye": 0.0,
-        "p_conference_title": 0.059,
+        "p_conference_title": 0.057,
         "p_championship": 0.0198,
         "seed_distribution": {
-          "3": 0.604,
-          "4": 0.396
+          "3": 0.7165,
+          "4": 0.2835
         }
       },
       {
@@ -354,14 +352,14 @@
         "wins": 11.0,
         "losses": 6.0,
         "p_division": 0.0,
-        "p_playoffs": 0.961,
+        "p_playoffs": 0.9604,
         "p_bye": 0.0,
-        "p_conference_title": 0.0457,
+        "p_conference_title": 0.0448,
         "p_championship": 0.0159,
         "seed_distribution": {
-          "5": 0.1055,
-          "6": 0.5243,
-          "7": 0.3312
+          "5": 0.0944,
+          "6": 0.532,
+          "7": 0.3341
         }
       },
       {
@@ -372,14 +370,13 @@
         "wins": 11.1,
         "losses": 5.9,
         "p_division": 0.0,
-        "p_playoffs": 0.9495,
+        "p_playoffs": 0.9539,
         "p_bye": 0.0,
-        "p_conference_title": 0.1158,
-        "p_championship": 0.0563,
+        "p_conference_title": 0.1185,
+        "p_championship": 0.0582,
         "seed_distribution": {
-          "5": 0.0168,
-          "6": 0.359,
-          "7": 0.5737
+          "6": 0.3736,
+          "7": 0.5803
         }
       },
       {
@@ -387,16 +384,16 @@
         "abbreviation": "NYG",
         "name": "New York Giants",
         "division": "NFC East",
-        "wins": 9.5,
-        "losses": 6.5,
-        "p_division": 0.8623,
-        "p_playoffs": 0.8623,
+        "wins": 9.2,
+        "losses": 6.8,
+        "p_division": 0.8082,
+        "p_playoffs": 0.8082,
         "p_bye": 0.0,
-        "p_conference_title": 0.023,
-        "p_championship": 0.0059,
+        "p_conference_title": 0.0186,
+        "p_championship": 0.0053,
         "seed_distribution": {
-          "3": 0.3866,
-          "4": 0.4757
+          "3": 0.2712,
+          "4": 0.537
         }
       },
       {
@@ -406,14 +403,14 @@
         "division": "NFC East",
         "wins": 7.9,
         "losses": 8.1,
-        "p_division": 0.1377,
-        "p_playoffs": 0.1377,
+        "p_division": 0.1918,
+        "p_playoffs": 0.1918,
         "p_bye": 0.0,
-        "p_conference_title": 0.0029,
-        "p_championship": 0.0009,
+        "p_conference_title": 0.0044,
+        "p_championship": 0.0012,
         "seed_distribution": {
-          "3": 0.0094,
-          "4": 0.1283
+          "3": 0.0123,
+          "4": 0.1795
         }
       },
       {
@@ -424,12 +421,12 @@
         "wins": 9.0,
         "losses": 8.0,
         "p_division": 0.0,
-        "p_playoffs": 0.0505,
+        "p_playoffs": 0.0461,
         "p_bye": 0.0,
-        "p_conference_title": 0.0013,
-        "p_championship": 0.0003,
+        "p_conference_title": 0.0016,
+        "p_championship": 0.0004,
         "seed_distribution": {
-          "7": 0.0505
+          "7": 0.0461
         }
       },
       {
@@ -440,12 +437,12 @@
         "wins": 9.0,
         "losses": 8.0,
         "p_division": 0.0,
-        "p_playoffs": 0.0389,
+        "p_playoffs": 0.0396,
         "p_bye": 0.0,
-        "p_conference_title": 0.0013,
-        "p_championship": 0.0004,
+        "p_conference_title": 0.0017,
+        "p_championship": 0.0006,
         "seed_distribution": {
-          "7": 0.0389
+          "7": 0.0396
         }
       },
       {
@@ -467,7 +464,7 @@
         "abbreviation": "ATL",
         "name": "Atlanta Falcons",
         "division": "NFC South",
-        "wins": 4.7,
+        "wins": 4.6,
         "losses": 12.3,
         "p_division": 0.0,
         "p_playoffs": 0.0,
@@ -481,8 +478,8 @@
         "abbreviation": "DAL",
         "name": "Dallas Cowboys",
         "division": "NFC East",
-        "wins": 5.8,
-        "losses": 11.2,
+        "wins": 5.9,
+        "losses": 11.1,
         "p_division": 0.0,
         "p_playoffs": 0.0,
         "p_bye": 0.0,
