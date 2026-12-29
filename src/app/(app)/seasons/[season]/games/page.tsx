@@ -114,6 +114,7 @@ function GameRow({
   return (
     <Link
       href={`/games/${game.game_id}`}
+      prefetch={false}
       className="flex flex-wrap items-center gap-x-3 gap-y-1 p-3 transition-colors hover:bg-[var(--card-hover)]"
     >
       <span className="w-20 shrink-0 font-mono text-[11px] text-[var(--text-tertiary)]">

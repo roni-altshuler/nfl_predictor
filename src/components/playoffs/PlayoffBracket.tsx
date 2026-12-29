@@ -212,6 +212,7 @@ function GameCardCell({ game }: { game: BracketGame }) {
   return (
     <Link
       href={`/games/${game.game_id}`}
+      prefetch={false}
       className="flex h-full flex-col justify-center gap-0.5 rounded-sm border border-[var(--border-color)] bg-[var(--card-bg)] px-2 py-1 transition-colors hover:border-[var(--border-hover)] hover:bg-[var(--card-hover)]"
     >
       <SideRow

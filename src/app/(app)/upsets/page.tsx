@@ -129,6 +129,7 @@ function Board({
           <Link
             key={game.game_id}
             href={`/games/${game.game_id}`}
+            prefetch={false}
             className="rise flex flex-wrap items-center gap-x-3 gap-y-1 p-3 transition-colors hover:bg-[var(--card-hover)]"
             style={{ '--rise-i': Math.min(index, 11) } as React.CSSProperties}
           >
