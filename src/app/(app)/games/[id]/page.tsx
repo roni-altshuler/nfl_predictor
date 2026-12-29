@@ -26,17 +26,9 @@ import { stage } from '@/lib/results'
 import { forecastStamp, kickoff, moneyline, pct, signed, spread } from '@/lib/format'
 import { kickoffTime } from '@/lib/kickoff'
 
-// The 272 scheduled fixtures are prerendered. A played game resolves from
-// the published context at request time and is then cached UNTIL THE NEXT
-// DEPLOY (`revalidate = false`), so the archive is explorable without
-// prerendering thousands of pages that almost nobody opens.
-//
-// The revalidate used to be a day, and that was a billing bug, not a
-// freshness feature: an archived game never changes between deploys, but
-// every crawler visit after expiry re-rendered and re-cached the page — an
-// ISR write — across thousands of archive URLs, every day. The daily
-// forecast deploy already resets this cache, which is exactly the cadence
-// the underlying artifacts change at.
+// Prerender the saved slate and resolve archived IDs on demand. The summary
+// fetch can still lower the effective revalidation interval to one day.
+// Keep historical lists from generating detail pages just by scrolling.
 export const dynamic = 'force-static'
 export const dynamicParams = true
 export const revalidate = false
@@ -657,6 +649,7 @@ function HeadToHead({
             <li key={meeting.game_id}>
               <Link
                 href={`/games/${meeting.game_id}`}
+                prefetch={false}
                 className="flex items-baseline justify-between gap-3 border-b border-[var(--border-color)] pb-1.5 transition-colors hover:text-[var(--text-primary)]"
               >
                 <span className="numeric text-[11px] text-[var(--text-tertiary)]">
@@ -714,6 +707,7 @@ function FormList({ games }: { games: FormGame[] }) {
         <li key={game.game_id}>
           <Link
             href={`/games/${game.game_id}`}
+            prefetch={false}
             className="flex items-baseline justify-between gap-2 transition-colors hover:text-[var(--text-primary)]"
           >
             <span className="numeric text-[11px] text-[var(--text-tertiary)]">

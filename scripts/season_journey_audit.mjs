@@ -158,6 +158,33 @@ try {
 
   for (const width of [320, 1440]) {
     const { page, open, select, review } = await visitor(width)
+    // A season list can expose hundreds of cold archive pages. Only an
+    // intentional selection should request a game, including its RSC payload.
+    const archivePath = '/seasons/' + archived.season + '/games'
+    const requestedGames = []
+    const onGame = request => {
+      const url = new URL(request.url())
+      if (url.origin === base && /^\/games\/\d+$/.test(url.pathname)) requestedGames.push(url.pathname)
+    }
+    page.on('request', onGame)
+    await open(archivePath)
+    const cards = page.locator('#main a[href^="/games/"]')
+    await cards.first().waitFor()
+    assert.equal(await cards.count(), data('history/season_' + archived.season).games.length)
+    await cards.first().hover()
+    await page.waitForLoadState('networkidle')
+    assert.deepEqual(requestedGames, [], 'Viewing the archive must not prefetch game details')
+    const selectedPath = await cards.first().getAttribute('href')
+    await cards.first().focus()
+    await page.keyboard.press('Enter')
+    await page.waitForURL(base + selectedPath)
+    await page.locator('#main h1').first().waitFor()
+    assert.deepEqual([...new Set(requestedGames)], [selectedPath])
+    page.off('request', onGame)
+    await page.goBack()
+    await page.waitForURL(base + archivePath)
+    await cards.first().waitFor()
+    console.log(width, 'Archive prefetch and selected game return passed')
     await open('/')
     await page.locator('.pulse-bowl').waitFor()
     if (recent) {
