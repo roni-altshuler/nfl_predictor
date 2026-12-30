@@ -1,27 +1,25 @@
 # <img src="docs/gridiron-mark.png" alt="American football with yard lines and a rising probability curve" width="72" height="72" align="middle"> Gridiron
 
-Explore pregame win probabilities for NFL and FBS football, follow playoff scenarios and check how the earliest saved picks performed.
+[**Open the Gridiron forecast guide**](https://roni-altshuler.github.io/nfl_predictor/)
 
-[Open Gridiron](https://nfl-predictor-five.vercel.app/) · [Schedule](https://nfl-predictor-five.vercel.app/games) · [Forecast Lab](https://nfl-predictor-five.vercel.app/lab) · [Accuracy](https://nfl-predictor-five.vercel.app/accuracy) · [Forecast guide](docs/FORECAST_OPERATIONS.md)
+Score your own football predictions and learn how kickoff times, ties and playoff seeding affect forecast evaluation.
 
-**Live release · December 26, 2026** — [Revision `281b7158`](https://github.com/roni-altshuler/nfl_predictor/commit/281b715828bf0dc189a1b1f37df7daba9b5ca206) corrected kickoff displays and shared matchup links. The release reused saved forecasts without retraining the model. Automatic deployments are off, so the repository can contain newer data than the website.
+**The public site is a guide and calculator only.** It has no current forecasts, game schedule, results or playoff projections.
 
-## What the live release shows
+- [Score a prediction](https://roni-altshuler.github.io/nfl_predictor/#score) · Enter your pregame percentages for a home win, tie and away win, then choose the final outcome. The calculator runs in your browser without sending or saving your entries.
+- [Check the kickoff cutoff](https://roni-altshuler.github.io/nfl_predictor/#kickoff) · Learn what evidence establishes that a pick was available before kickoff.
+- [Follow the playoff rounds](https://roni-altshuler.github.io/nfl_predictor/#playoffs) · See how byes and reseeding work and how a clinched berth differs from a simulated path.
+- [Read the scorecard](https://roni-altshuler.github.io/nfl_predictor/#method) · Compare pick accuracy with Brier score and log loss, and learn why one game cannot establish calibration.
 
-The [December 24, 2026 NFL snapshot](https://github.com/roni-altshuler/nfl_predictor/blob/281b715828bf0dc189a1b1f37df7daba9b5ca206/backend/data/predictions/game_forecasts.json) contains 48 matchups. It was generated at **17:35 UTC**. The training cutoff is the latest included game’s scheduled kickoff, December 22 at 01:15 UTC. Scores can update before forecasts and standings.
+## Experimental models and validation
 
-The [Week 17 schedule](https://nfl-predictor-five.vercel.app/games?week=17) shows all 16 [NFL-confirmed kickoff times](https://media.nfl.com/news-and-releases/nfl-finalizes-week-17-schedule--broncos-patriots-to-sunday-night) in Eastern time. At release, the NFL had not assigned [Week 18 kickoff times](https://www.nfl.com/schedules/2026/by-week/week-18). The [schedule for Week 18](https://nfl-predictor-five.vercel.app/games?week=18) groups all 16 games under **Date and time TBD**. Their saved picks remain available on the schedule.
+The repository also contains a local Next.js research app and Python models. The NFL model estimates scoring margins from Elo strength, recent form, rest, venue and schedule context. Whole-point margins give ties their own probability. Season simulations approximate some tiebreakers. FBS uses a separate model and competition format.
 
-Forecast Lab opens a shared game only if its exact ID matches a saved forecast with a confirmed future kickoff. If the game is missing, unconfirmed or already underway, the link offers a return to the schedule without substituting another matchup. Playoff paths are simulations.
+The [scoring review](docs/FORECAST_COMPARISON_2026-10.md#selection-and-scoring) separates the earliest retained pick from later revisions. The unique highest probability determines the three-way pick. On decided games, Brier score and log loss use the home win probability divided by the sum of both teams’ win probabilities. The calculator withholds both scores if that sum is zero.
 
-## How forecasts are checked
+The [historical benchmark](docs/FORECAST_OPERATIONS.md#model-and-evidence) compares the margin model with Elo and a home-win baseline on the same decided games, using earlier games for training. A retrospective replay cannot establish when a pick was publicly available.
 
-The NFL model estimates scoring margins from Elo strength, recent form, rest, venue and schedule context. It assigns probability to whole-point margins, including ties. Season simulations apply division and playoff rules with approximate tiebreaks. FBS uses a separate model and competition format. The Next.js site reads saved forecasts. Opening a page never trains the model.
-
-- **Saved picks** · The [release record](https://github.com/roni-altshuler/nfl_predictor/blob/281b715828bf0dc189a1b1f37df7daba9b5ca206/backend/data/predictions/forecast_log.json) includes 224 finals. The site counts ties as outcomes and shows **133 of 224 correct (59.4%)**. Excluding the two ties, 133 of 222 picks were correct (59.9%) and the conditional Brier score was 0.22803. The [comparison](https://github.com/roni-altshuler/nfl_predictor/blob/281b715828bf0dc189a1b1f37df7daba9b5ca206/backend/data/predictions/forecast_comparison.json) keeps later revisions separate.
-- **Historical replay** · The [December 16 weekly benchmark](https://github.com/roni-altshuler/nfl_predictor/blob/281b715828bf0dc189a1b1f37df7daba9b5ca206/backend/data/diagnostics/market_benchmark.json) compared the same 5,834 decided games. Brier scores were 0.21988 for the margin model, 0.21978 for Elo and 0.24692 for the training-period home win rate. Lower is better. This retrospective comparison shows no clear advantage over Elo and is separate from the saved picks.
-
-## Run locally
+## Run the research app locally
 
 Use Node.js 20. The saved seasons work without a database download. Optional live scores and game details may contact ESPN.
 
@@ -30,7 +28,7 @@ npm ci
 npm run dev
 ```
 
-Open [the home page](http://localhost:3000/), [Forecast Lab](http://localhost:3000/lab), [the playoff bracket](http://localhost:3000/bracket), [past seasons](http://localhost:3000/seasons) or [college football](http://localhost:3000/college).
+Open `http://localhost:3000/` to explore the research app. Its schedule, Forecast Lab and season archives are separate from the public guide.
 
 ## Verify the project
 
@@ -47,10 +45,20 @@ npm run typecheck
 npm run build
 ```
 
-For browser checks, start the built site with `npm run start -- -p 3012`. In a second terminal, install Chromium with `npx playwright install chromium` if needed and run `AUDIT_USE_PUBLICATION_TIME=1 npm run test:browser`. The suite checks shared links before and after the page becomes interactive.
+For the research app’s browser tests, follow the [frontend checks](.github/actions/frontend-checks/action.yml) to use the same offline fixtures and browser settings as CI.
 
-## Data and limits
+To test the public guide locally after `npm ci`, install Chromium with `npx playwright install chromium` if needed. Stage only the guide files and project mark in a temporary directory.
 
-[ESPN](https://www.espn.com/nfl/) supplies schedules, results and available game details. [NFL standings](https://www.nfl.com/standings/) and league announcements provide cross-checks. The [source guide](docs/FORECAST_OPERATIONS.md) lists college schedule corrections and playoff rules. Historical injury reports, odds timestamps and venue evidence are incomplete. A small playoff sample limits precision. This independent analysis does not provide betting advice.
+```bash
+site=$(mktemp -d)
+install -m 644 methods-guide/{index.html,404.html,guide.css,score.js} "$site/"
+install -m 644 docs/gridiron-mark.png "$site/mark.png"
+touch "$site/.nojekyll"
+node scripts/methods_guide_audit.cjs "$site"
+```
+
+## Research data and limits
+
+For the research app, [ESPN](https://www.espn.com/nfl/) supplies schedules, results and available game details. [NFL standings](https://www.nfl.com/standings/) and league announcements provide cross-checks. The [source guide](docs/FORECAST_OPERATIONS.md) lists college schedule corrections and playoff rules. Historical injury reports, odds timestamps and venue evidence are incomplete. A small playoff sample limits precision. This independent analysis does not provide betting advice.
 
 [Publication safeguards](docs/FORECAST_OPERATIONS.md#nfl-publication-checks) · [Design system](docs/DESIGN.md)
