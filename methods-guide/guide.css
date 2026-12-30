@@ -1,0 +1,103 @@
+:root {
+  --ink: #112a42;
+  --rust: #933c18;
+  --rule: #c5c7c5;
+  --paper: #faf8f3;
+  --sand: #ffc88d;
+  font: 100%/1.55 system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, dl, dd, fieldset, legend { margin: 0; padding: 0 }
+a { color: var(--rust); text-underline-offset: .25em; font-weight: 650 }
+a:hover, summary:hover { text-decoration: underline; text-decoration-thickness: 2px }
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 4px }
+header :focus-visible, .card :focus-visible { outline-color: var(--sand) }
+.skip { position: absolute; top: -5rem; background: white; padding: .65rem }
+.skip:focus { top: .5rem; left: .5rem }
+.wrap { width: min(66rem, 90%); margin: auto }
+header, .card { background: var(--ink); color: white }
+header .wrap, nav, .brand, footer, .actions, #metrics div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+header .wrap, footer { flex-wrap: wrap; padding: 1rem 0 }
+header a { color: white; text-decoration: none }
+.brand { font-size: 1.45rem; letter-spacing: -.04em }
+.brand img { border-radius: 10px }
+nav { gap: 1.7rem }
+nav a { padding: .5rem 0 }
+nav a[aria-current] { color: var(--sand); text-decoration: underline }
+.hero { padding: clamp(1.6rem, 4vw, 3rem) 0 1.65rem }
+.label, legend { color: var(--rust); font-size: .79rem; text-transform: uppercase; font-weight: 750; letter-spacing: .1em }
+h1, h2, h3 { line-height: 1.12; letter-spacing: -.035em }
+h1 { font-size: clamp(2.15rem, 5.6vw, 4.2rem); margin: .35rem 0 .8rem }
+h2 { font-size: clamp(1.65rem, 4vw, 2.3rem); margin: .5rem 0 .85rem }
+h3 { font-size: 1.2rem; margin: .6rem 0 }
+p { max-width: 72ch; margin-bottom: .8rem }
+.label { margin: 0 }
+.notice { padding-left: .85rem; border-left: .23rem solid var(--rust); max-width: none; margin: 1.15rem 0 0 }
+section { padding: 2.4rem 0; border-top: 1px solid var(--rule); scroll-margin-top: .5rem }
+#score, .inputs, .steps, .rules { display: grid; gap: 1.6rem }
+#score { grid-template-columns: 1.15fr 1fr; gap: 6%; padding-top: 1.65rem }
+fieldset { border: none; min-width: 0; margin-bottom: 1rem }
+legend { margin-bottom: .55rem }
+.inputs, .steps { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.inputs { gap: .65rem }
+label, summary { font-weight: 650 }
+input, select, button {
+  font: inherit;
+  color: inherit;
+  padding: .6rem;
+  border-radius: .4rem;
+  border: 1px solid #647383;
+  background: white;
+  min-height: 46px;
+}
+input, select { display: block; width: 100%; margin-top: .25rem; font-weight: 500 }
+input, dd { font-variant-numeric: tabular-nums }
+.actions { justify-content: start; margin: 1rem 0 .5rem }
+button, select, summary { cursor: pointer }
+button { padding-inline: 1.15rem; font-weight: 700 }
+button:first-child { background: var(--rust); border-color: var(--rust); color: white }
+button:hover { box-shadow: 0 0 0 2px var(--ink) }
+#error { color: var(--rust); font-weight: 650; margin: .55rem 0 0 }
+.card {
+  border-radius: .85rem;
+  padding: clamp(1.3rem, 3vw, 2.15rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  background-image: repeating-linear-gradient(90deg, #ffffff36 0 2px, transparent 2px 5%);
+  background-repeat: no-repeat;
+  background-size: 100% 13px;
+  background-position: bottom;
+}
+.card a, .card .label { color: var(--sand) }
+.card a { margin-top: auto; align-self: flex-start }
+#summary { font-size: 1.22rem; line-height: 1.4; font-weight: 550 }
+#metrics div { padding: .65rem 0; border-top: 1px solid #53697e; flex-wrap: wrap }
+dd { font-size: 1.27rem; font-weight: 700 }
+.steps { list-style-position: inside; padding: 0; margin: 1.5rem 0 0 }
+li::marker { color: var(--rust); font-size: 1.1rem; font-weight: 700 }
+li h3 { display: inline; line-height: 1.6 }
+li h3::after { content: ""; display: block; margin-bottom: .35rem }
+details { border-bottom: 1px solid var(--rule) }
+summary { padding: 1rem .25rem }
+summary::marker { color: var(--rust) }
+.rules { grid-template-columns: 1fr 1fr; margin: 1.5rem 0; gap: 1rem 2.5rem }
+.rules div { border-top: 1px solid var(--rule); padding-top: .35rem }
+footer { border-top: 1px solid var(--rule); font-size: .9rem }
+@media (max-width: 48rem) {
+  #score, .steps, .rules { grid-template-columns: 1fr; gap: 1.25rem }
+  header .wrap { gap: .25rem; padding: .65rem 0 .35rem }
+  .brand img { width: 36px; height: 36px }
+  nav { width: 100%; font-size: .9rem; gap: .45rem; flex-wrap: wrap }
+  section { padding: 1.6rem 0 }
+  .inputs { gap: .45rem; font-size: .93rem }
+  input { font-size: 1rem; padding-inline: .32rem }
+  button { padding-inline: .85rem }
+}
