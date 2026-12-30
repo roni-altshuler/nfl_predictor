@@ -1,0 +1,84 @@
+name: Publish reviewed Gridiron guide
+on:
+  workflow_dispatch:
+    inputs:
+      source_sha:
+        description: Full reviewed main commit for the data-free guide
+        required: true
+        type: string
+
+permissions: {}
+concurrency:
+  group: gridiron-pages
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: >-
+      github.repository == 'roni-altshuler/nfl_predictor' &&
+      github.ref == 'refs/heads/main' &&
+      inputs.source_sha == github.sha &&
+      vars.GRIDIRON_PAGES_APPROVED_SHA == github.sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - name: Check out reviewed guide only
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          lfs: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /methods-guide/index.html
+            /methods-guide/404.html
+            /methods-guide/guide.css
+            /methods-guide/score.js
+            /docs/gridiron-mark.png
+          path: source
+      - name: Stage only reviewed files and verify the complete manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C source rev-parse HEAD)" = "$GITHUB_SHA"
+          site="$RUNNER_TEMP/site"
+          mkdir "$site"
+          for file in index.html 404.html guide.css score.js; do
+            test ! -L "source/methods-guide/$file"
+            install -m 644 "source/methods-guide/$file" "$site/$file"
+          done
+          test ! -L source/docs/gridiron-mark.png
+          install -m 644 source/docs/gridiron-mark.png "$site/mark.png"
+          touch "$site/.nojekyll"
+          cd "$site"
+          digest=$(find . -type f -printf '%P\0' | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum)
+          test "${digest%% *}" = 44e1d467d2cd9a995f588957cca60cde057fe14925895eac2bd9ea6d6a18c1dd
+      - name: Upload only the verified site directory
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: ${{ runner.temp }}/site
+          include-hidden-files: true
+          retention-days: 1
+
+  publish:
+    needs: package
+    if: >-
+      needs.package.result == 'success' &&
+      github.repository == 'roni-altshuler/nfl_predictor' &&
+      github.ref == 'refs/heads/main' &&
+      inputs.source_sha == github.sha &&
+      vars.GRIDIRON_PAGES_APPROVED_SHA == github.sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish this run's verified artifact
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

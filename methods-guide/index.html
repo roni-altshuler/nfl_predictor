@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Gridiron · Football forecast guide</title>
+  <link rel="icon" href="./mark.png">
+  <link rel="stylesheet" href="./guide.css">
+  <script defer src="./score.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+  <a class="brand" href="#top"><img src="./mark.png" alt="" width="48" height="48">Gridiron</a>
+  <nav aria-label="Guide"><a href="#score">Calculator</a><a href="#kickoff">Kickoff</a><a href="#playoffs">Playoffs</a><a href="#method">Method</a></nav>
+</div></header>
+<main class="wrap" id="main" tabindex="-1">
+  <div class="hero">
+    <p class="label">Football forecast guide</p>
+    <h1>How good was the pick?</h1>
+    <p>Picking the winner measures accuracy. Scoring the probability also tells you how much confidence the forecast put behind that pick.</p>
+    <p class="notice"><strong>Guide only.</strong> This page has no live games, upcoming picks, playoff projections or historical results.</p>
+  </div>
+  <section id="score" tabindex="-1" aria-labelledby="score-title">
+    <div>
+      <h2 id="score-title">Score your forecast</h2>
+      <p>Use the three percentages you recorded before a regular-season game. They must total 100%.</p>
+      <p id="unavailable">The calculator needs JavaScript. <a href="#method">Read the scoring rules.</a></p>
+      <form id="entry" hidden autocomplete="off">
+        <fieldset>
+          <legend>Pregame probabilities</legend>
+          <div class="inputs">
+            <label>Home %<input type="number" min="0" max="100" step="0.01" inputmode="decimal" required></label>
+            <label>Tie %<input type="number" min="0" max="100" step="0.01" inputmode="decimal" required></label>
+            <label>Away %<input type="number" min="0" max="100" step="0.01" inputmode="decimal" required></label>
+          </div>
+        </fieldset>
+        <label>Final outcome
+          <select required>
+            <option value="">Choose an outcome</option>
+            <option value="0">Home win</option><option value="1">Tie</option><option value="2">Away win</option>
+          </select>
+        </label>
+        <p id="error" role="alert"></p>
+        <div class="actions"><button>Calculate score</button><button type="reset">Clear</button></div>
+        <small>Calculated in this tab. The guide sends and saves nothing you enter.</small>
+      </form>
+    </div>
+    <div class="card">
+      <p class="label">Your scorecard</p>
+      <div role="status" aria-atomic="true">
+        <p id="summary">Enter your probabilities and the final outcome to see how your pick scored.</p>
+        <dl id="metrics" hidden>
+          <div><dt>Home win given no tie</dt><dd></dd></div>
+          <div><dt>Brier score</dt><dd></dd></div>
+          <div><dt>Log loss</dt><dd></dd></div>
+        </dl>
+      </div>
+      <a href="#method">How to read these scores</a>
+    </div>
+  </section>
+  <section id="kickoff" tabindex="-1" aria-labelledby="kickoff-title">
+    <p class="label">Upcoming games</p>
+    <h2 id="kickoff-title">When does a forecast count?</h2>
+    <ol class="steps">
+      <li><h3>Confirm the fixture</h3>Match the season, competition, event ID and teams. Verify the venue and kickoff time in UTC. A date marked TBD cannot establish a cutoff.</li>
+      <li><h3>Freeze the pick</h3>Record the model version, data cutoff and generation time. Keep the earliest eligible forecast. A generation timestamp alone cannot prove public availability.</li>
+      <li><h3>Check the result</h3>At kickoff, close the pregame window. After a reschedule, check the actual start. Only grade a matching final with reliable pregame evidence.</li>
+    </ol>
+  </section>
+  <section id="playoffs" tabindex="-1" aria-labelledby="rounds-title">
+    <p class="label">Postseason</p>
+    <h2 id="rounds-title">Follow the playoff rounds</h2>
+    <p>Keep the season’s starting year even when a round falls in January or February. A clinched berth guarantees entry. A seed determines placement. A simulation describes a possible path.</p>
+    <details><summary>Wild Card</summary><p>In the current NFL format, the top seed in each conference gets a bye. The other six teams in each conference play for three places in the next round.</p></details>
+    <details><summary>Divisional</summary><p>The top seed plays the lowest remaining seed in its conference. A fixed bracket drawn before the Wild Card games can put the wrong teams together.</p></details>
+    <details><summary>Conference championships</summary><p>The two teams left in each conference play for the conference title. Reaching this round and winning it are separate events.</p></details>
+    <details><summary>Super Bowl</summary><p>The conference champions meet for the league title. Check the venue separately from the designated home team. A playoff game must produce a winner.</p></details>
+  </section>
+  <section id="method" tabindex="-1" aria-labelledby="method-title">
+    <p class="label">Method</p>
+    <h2 id="method-title">Read the scorecard</h2>
+    <p>Gridiron’s margin model uses pregame signals such as Elo strength, recent form, rest and venue. The probability of a positive home margin represents a home win. Zero represents a tie, and a negative margin represents an away win.</p>
+    <div class="rules">
+      <div><h3>Three possible outcomes</h3><p>The single highest probability is the pick. Equal leaders mean no unique pick. A final tie counts for this check. A missing or disputed forecast stays ungraded.</p></div>
+      <div><h3>Two possible winners</h3><p>For a decided game, divide the home probability by the sum of home and away probabilities to get <var>q</var>. A tie or zero total win probability leaves both binary scores unavailable.</p></div>
+      <div><h3>Brier score</h3><p>Square the difference between <var>q</var> and the result, using 1 for a home win and 0 for an away win. Average over the same decided games when comparing forecasts.</p></div>
+      <div><h3>Log loss</h3><p>Take the negative natural log of the conditional probability given to the winner. Overconfident misses cost more. For finite logs the calculator bounds <var>q</var> between 10⁻¹⁵ and 1 − 10⁻¹⁵.</p></div>
+    </div>
+    <h3>What one game can’t tell you</h3>
+    <p>Lower average loss is better. Calibration takes many games. Group similar probabilities, count the games and compare each group’s average forecast with how often that outcome happened. Keep later seasons separate for evaluation and report how many games were excluded.</p>
+    <p>Compare against a simple home-win rate or Elo baseline using the same games and cutoff. Report postseason games separately because their sample is smaller and ties are impossible.</p>
+    <a href="#score">Return to the calculator</a>
+  </section>
+</main>
+<footer class="wrap">Gridiron · Independent football analysis <a href="#top">Back to top</a></footer>
+</body>
+</html>
