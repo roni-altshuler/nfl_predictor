@@ -23,438 +23,444 @@
     {
       "afc_id": 4,
       "nfc_id": 28,
-      "samples": 4441,
-      "afc_wins": 2541
+      "samples": 4371,
+      "afc_wins": 2468
     },
     {
       "afc_id": 4,
       "nfc_id": 6,
-      "samples": 2186,
-      "afc_wins": 1293
+      "samples": 2134,
+      "afc_wins": 1248
     },
     {
       "afc_id": 4,
       "nfc_id": 11,
-      "samples": 1862,
-      "afc_wins": 1112
+      "samples": 1817,
+      "afc_wins": 1114
     },
     {
       "afc_id": 15,
       "nfc_id": 28,
-      "samples": 1357,
-      "afc_wins": 611
+      "samples": 1373,
+      "afc_wins": 604
     },
     {
       "afc_id": 4,
       "nfc_id": 29,
-      "samples": 1306,
-      "afc_wins": 773
+      "samples": 1230,
+      "afc_wins": 684
     },
     {
       "afc_id": 10,
       "nfc_id": 28,
-      "samples": 846,
-      "afc_wins": 356
+      "samples": 869,
+      "afc_wins": 328
     },
     {
       "afc_id": 15,
       "nfc_id": 6,
-      "samples": 709,
-      "afc_wins": 341
+      "samples": 679,
+      "afc_wins": 310
     },
     {
       "afc_id": 4,
       "nfc_id": 5,
-      "samples": 659,
-      "afc_wins": 480
+      "samples": 653,
+      "afc_wins": 492
     },
     {
       "afc_id": 15,
       "nfc_id": 11,
-      "samples": 600,
-      "afc_wins": 308
+      "samples": 576,
+      "afc_wins": 296
+    },
+    {
+      "afc_id": 7,
+      "nfc_id": 28,
+      "samples": 518,
+      "afc_wins": 184
+    },
+    {
+      "afc_id": 16,
+      "nfc_id": 28,
+      "samples": 503,
+      "afc_wins": 191
     },
     {
       "afc_id": 4,
       "nfc_id": 21,
-      "samples": 505,
-      "afc_wins": 360
-    },
-    {
-      "afc_id": 16,
-      "nfc_id": 28,
-      "samples": 493,
-      "afc_wins": 190
-    },
-    {
-      "afc_id": 10,
-      "nfc_id": 6,
-      "samples": 436,
-      "afc_wins": 180
-    },
-    {
-      "afc_id": 7,
-      "nfc_id": 28,
-      "samples": 411,
-      "afc_wins": 118
+      "samples": 465,
+      "afc_wins": 325
     },
     {
       "afc_id": 15,
       "nfc_id": 29,
-      "samples": 398,
-      "afc_wins": 201
+      "samples": 427,
+      "afc_wins": 191
+    },
+    {
+      "afc_id": 10,
+      "nfc_id": 6,
+      "samples": 418,
+      "afc_wins": 172
     },
     {
       "afc_id": 10,
       "nfc_id": 11,
-      "samples": 318,
-      "afc_wins": 129
-    },
-    {
-      "afc_id": 10,
-      "nfc_id": 29,
-      "samples": 270,
-      "afc_wins": 95
+      "samples": 341,
+      "afc_wins": 160
     },
     {
       "afc_id": 16,
       "nfc_id": 6,
-      "samples": 251,
-      "afc_wins": 96
+      "samples": 272,
+      "afc_wins": 120
     },
     {
       "afc_id": 7,
       "nfc_id": 6,
-      "samples": 224,
+      "samples": 264,
+      "afc_wins": 103
+    },
+    {
+      "afc_id": 10,
+      "nfc_id": 29,
+      "samples": 256,
       "afc_wins": 90
+    },
+    {
+      "afc_id": 7,
+      "nfc_id": 11,
+      "samples": 242,
+      "afc_wins": 101
+    },
+    {
+      "afc_id": 15,
+      "nfc_id": 5,
+      "samples": 224,
+      "afc_wins": 146
+    },
+    {
+      "afc_id": 16,
+      "nfc_id": 11,
+      "samples": 197,
+      "afc_wins": 82
     },
     {
       "afc_id": 4,
       "nfc_id": 24,
-      "samples": 218,
-      "afc_wins": 159
-    },
-    {
-      "afc_id": 16,
-      "nfc_id": 11,
-      "samples": 214,
-      "afc_wins": 100
-    },
-    {
-      "afc_id": 7,
-      "nfc_id": 11,
-      "samples": 186,
-      "afc_wins": 64
-    },
-    {
-      "afc_id": 15,
-      "nfc_id": 5,
-      "samples": 183,
-      "afc_wins": 109
+      "samples": 189,
+      "afc_wins": 139
     },
     {
       "afc_id": 16,
       "nfc_id": 29,
-      "samples": 162,
-      "afc_wins": 58
+      "samples": 158,
+      "afc_wins": 71
     },
     {
       "afc_id": 15,
       "nfc_id": 21,
-      "samples": 157,
-      "afc_wins": 101
+      "samples": 148,
+      "afc_wins": 92
     },
     {
       "afc_id": 7,
       "nfc_id": 29,
-      "samples": 143,
-      "afc_wins": 58
+      "samples": 144,
+      "afc_wins": 49
     },
     {
       "afc_id": 27,
       "nfc_id": 28,
-      "samples": 125,
-      "afc_wins": 35
-    },
-    {
-      "afc_id": 22,
-      "nfc_id": 28,
-      "samples": 117,
-      "afc_wins": 27
-    },
-    {
-      "afc_id": 10,
-      "nfc_id": 5,
-      "samples": 117,
-      "afc_wins": 60
-    },
-    {
-      "afc_id": 10,
-      "nfc_id": 21,
-      "samples": 95,
-      "afc_wins": 55
-    },
-    {
-      "afc_id": 7,
-      "nfc_id": 5,
-      "samples": 76,
-      "afc_wins": 46
-    },
-    {
-      "afc_id": 16,
-      "nfc_id": 5,
-      "samples": 71,
+      "samples": 141,
       "afc_wins": 36
     },
     {
       "afc_id": 22,
-      "nfc_id": 11,
-      "samples": 67,
-      "afc_wins": 23
+      "nfc_id": 28,
+      "samples": 129,
+      "afc_wins": 41
     },
     {
-      "afc_id": 22,
-      "nfc_id": 6,
-      "samples": 65,
-      "afc_wins": 18
+      "afc_id": 10,
+      "nfc_id": 5,
+      "samples": 127,
+      "afc_wins": 76
+    },
+    {
+      "afc_id": 10,
+      "nfc_id": 21,
+      "samples": 110,
+      "afc_wins": 62
+    },
+    {
+      "afc_id": 16,
+      "nfc_id": 5,
+      "samples": 85,
+      "afc_wins": 51
+    },
+    {
+      "afc_id": 7,
+      "nfc_id": 5,
+      "samples": 77,
+      "afc_wins": 45
     },
     {
       "afc_id": 27,
       "nfc_id": 6,
       "samples": 61,
+      "afc_wins": 14
+    },
+    {
+      "afc_id": 27,
+      "nfc_id": 11,
+      "samples": 59,
       "afc_wins": 16
-    },
-    {
-      "afc_id": 15,
-      "nfc_id": 24,
-      "samples": 59,
-      "afc_wins": 43
-    },
-    {
-      "afc_id": 16,
-      "nfc_id": 21,
-      "samples": 59,
-      "afc_wins": 27
     },
     {
       "afc_id": 7,
       "nfc_id": 21,
+      "samples": 58,
+      "afc_wins": 24
+    },
+    {
+      "afc_id": 22,
+      "nfc_id": 11,
+      "samples": 57,
+      "afc_wins": 19
+    },
+    {
+      "afc_id": 15,
+      "nfc_id": 24,
+      "samples": 56,
+      "afc_wins": 31
+    },
+    {
+      "afc_id": 16,
+      "nfc_id": 21,
+      "samples": 53,
+      "afc_wins": 25
+    },
+    {
+      "afc_id": 27,
+      "nfc_id": 29,
+      "samples": 52,
+      "afc_wins": 17
+    },
+    {
+      "afc_id": 4,
+      "nfc_id": 32,
+      "samples": 52,
+      "afc_wins": 43
+    },
+    {
+      "afc_id": 22,
+      "nfc_id": 29,
+      "samples": 50,
+      "afc_wins": 16
+    },
+    {
+      "afc_id": 10,
+      "nfc_id": 24,
+      "samples": 48,
+      "afc_wins": 34
+    },
+    {
+      "afc_id": 22,
+      "nfc_id": 6,
       "samples": 47,
       "afc_wins": 19
     },
     {
-      "afc_id": 4,
-      "nfc_id": 32,
-      "samples": 46,
-      "afc_wins": 36
-    },
-    {
-      "afc_id": 10,
+      "afc_id": 7,
       "nfc_id": 24,
-      "samples": 45,
-      "afc_wins": 31
-    },
-    {
-      "afc_id": 27,
-      "nfc_id": 29,
-      "samples": 44,
-      "afc_wins": 11
-    },
-    {
-      "afc_id": 27,
-      "nfc_id": 11,
-      "samples": 39,
-      "afc_wins": 11
-    },
-    {
-      "afc_id": 22,
-      "nfc_id": 29,
-      "samples": 36,
-      "afc_wins": 7
-    },
-    {
-      "afc_id": 8,
-      "nfc_id": 6,
       "samples": 26,
-      "afc_wins": 3
+      "afc_wins": 20
     },
     {
       "afc_id": 8,
       "nfc_id": 28,
-      "samples": 21,
-      "afc_wins": 2
-    },
-    {
-      "afc_id": 4,
-      "nfc_id": 19,
-      "samples": 20,
-      "afc_wins": 11
+      "samples": 23,
+      "afc_wins": 6
     },
     {
       "afc_id": 15,
       "nfc_id": 32,
+      "samples": 22,
+      "afc_wins": 17
+    },
+    {
+      "afc_id": 27,
+      "nfc_id": 5,
       "samples": 19,
-      "afc_wins": 13
+      "afc_wins": 9
     },
     {
       "afc_id": 16,
       "nfc_id": 24,
-      "samples": 19,
-      "afc_wins": 13
-    },
-    {
-      "afc_id": 27,
-      "nfc_id": 5,
-      "samples": 17,
-      "afc_wins": 5
-    },
-    {
-      "afc_id": 27,
-      "nfc_id": 21,
-      "samples": 16,
-      "afc_wins": 6
-    },
-    {
-      "afc_id": 7,
-      "nfc_id": 24,
-      "samples": 15,
-      "afc_wins": 10
+      "samples": 18,
+      "afc_wins": 12
     },
     {
       "afc_id": 4,
-      "nfc_id": 12,
+      "nfc_id": 19,
       "samples": 15,
-      "afc_wins": 10
-    },
-    {
-      "afc_id": 22,
-      "nfc_id": 5,
-      "samples": 14,
-      "afc_wins": 5
-    },
-    {
-      "afc_id": 22,
-      "nfc_id": 21,
-      "samples": 14,
-      "afc_wins": 7
+      "afc_wins": 8
     },
     {
       "afc_id": 8,
       "nfc_id": 11,
+      "samples": 13,
+      "afc_wins": 3
+    },
+    {
+      "afc_id": 22,
+      "nfc_id": 21,
       "samples": 12,
-      "afc_wins": 6
-    },
-    {
-      "afc_id": 8,
-      "nfc_id": 29,
-      "samples": 11,
-      "afc_wins": 4
-    },
-    {
-      "afc_id": 10,
-      "nfc_id": 32,
-      "samples": 10,
-      "afc_wins": 5
-    },
-    {
-      "afc_id": 15,
-      "nfc_id": 12,
-      "samples": 9,
       "afc_wins": 7
     },
     {
       "afc_id": 27,
-      "nfc_id": 24,
-      "samples": 8,
-      "afc_wins": 4
+      "nfc_id": 21,
+      "samples": 12,
+      "afc_wins": 2
+    },
+    {
+      "afc_id": 8,
+      "nfc_id": 6,
+      "samples": 12,
+      "afc_wins": 3
+    },
+    {
+      "afc_id": 4,
+      "nfc_id": 12,
+      "samples": 10,
+      "afc_wins": 9
     },
     {
       "afc_id": 22,
-      "nfc_id": 24,
-      "samples": 7,
-      "afc_wins": 6
-    },
-    {
-      "afc_id": 7,
-      "nfc_id": 32,
-      "samples": 7,
-      "afc_wins": 6
-    },
-    {
-      "afc_id": 10,
-      "nfc_id": 19,
-      "samples": 5,
-      "afc_wins": 2
-    },
-    {
-      "afc_id": 10,
-      "nfc_id": 12,
-      "samples": 5,
+      "nfc_id": 5,
+      "samples": 10,
       "afc_wins": 5
     },
     {
-      "afc_id": 16,
-      "nfc_id": 12,
-      "samples": 4,
-      "afc_wins": 2
-    },
-    {
-      "afc_id": 16,
+      "afc_id": 10,
       "nfc_id": 32,
-      "samples": 4,
-      "afc_wins": 2
+      "samples": 9,
+      "afc_wins": 5
     },
     {
       "afc_id": 15,
       "nfc_id": 19,
-      "samples": 3,
-      "afc_wins": 3
+      "samples": 8,
+      "afc_wins": 6
+    },
+    {
+      "afc_id": 22,
+      "nfc_id": 24,
+      "samples": 8,
+      "afc_wins": 5
+    },
+    {
+      "afc_id": 8,
+      "nfc_id": 29,
+      "samples": 6,
+      "afc_wins": 2
     },
     {
       "afc_id": 8,
       "nfc_id": 21,
-      "samples": 3,
-      "afc_wins": 2
+      "samples": 5,
+      "afc_wins": 1
     },
     {
-      "afc_id": 8,
+      "afc_id": 16,
       "nfc_id": 32,
-      "samples": 2,
-      "afc_wins": 2
-    },
-    {
-      "afc_id": 8,
-      "nfc_id": 5,
-      "samples": 2,
-      "afc_wins": 2
-    },
-    {
-      "afc_id": 22,
-      "nfc_id": 19,
-      "samples": 2,
+      "samples": 4,
       "afc_wins": 2
     },
     {
       "afc_id": 27,
-      "nfc_id": 19,
-      "samples": 2,
+      "nfc_id": 24,
+      "samples": 4,
       "afc_wins": 1
     },
     {
       "afc_id": 16,
       "nfc_id": 19,
-      "samples": 1,
+      "samples": 4,
+      "afc_wins": 0
+    },
+    {
+      "afc_id": 15,
+      "nfc_id": 12,
+      "samples": 4,
+      "afc_wins": 3
+    },
+    {
+      "afc_id": 8,
+      "nfc_id": 5,
+      "samples": 4,
+      "afc_wins": 2
+    },
+    {
+      "afc_id": 16,
+      "nfc_id": 12,
+      "samples": 4,
+      "afc_wins": 2
+    },
+    {
+      "afc_id": 7,
+      "nfc_id": 32,
+      "samples": 3,
+      "afc_wins": 2
+    },
+    {
+      "afc_id": 10,
+      "nfc_id": 19,
+      "samples": 3,
       "afc_wins": 1
     },
     {
       "afc_id": 7,
       "nfc_id": 19,
-      "samples": 1,
+      "samples": 2,
+      "afc_wins": 2
+    },
+    {
+      "afc_id": 10,
+      "nfc_id": 12,
+      "samples": 2,
       "afc_wins": 1
     },
     {
       "afc_id": 8,
       "nfc_id": 24,
+      "samples": 2,
+      "afc_wins": 0
+    },
+    {
+      "afc_id": 27,
+      "nfc_id": 32,
+      "samples": 2,
+      "afc_wins": 0
+    },
+    {
+      "afc_id": 8,
+      "nfc_id": 12,
+      "samples": 1,
+      "afc_wins": 1
+    },
+    {
+      "afc_id": 22,
+      "nfc_id": 19,
+      "samples": 1,
+      "afc_wins": 0
+    },
+    {
+      "afc_id": 7,
+      "nfc_id": 12,
       "samples": 1,
       "afc_wins": 1
     },
@@ -462,411 +468,367 @@
       "afc_id": 22,
       "nfc_id": 32,
       "samples": 1,
-      "afc_wins": 1
+      "afc_wins": 0
     }
   ],
   "win_paths": {
     "1": [
       {
         "wins": 4,
-        "samples": 9254,
+        "samples": 9218,
         "playoffs": 0
       },
       {
         "wins": 5,
-        "samples": 9439,
+        "samples": 9461,
         "playoffs": 0
       },
       {
         "wins": 6,
-        "samples": 1307,
+        "samples": 1321,
         "playoffs": 0
       }
     ],
     "2": [
       {
         "wins": 4,
-        "samples": 8861,
+        "samples": 8809,
         "playoffs": 0
       },
       {
         "wins": 5,
-        "samples": 9308,
+        "samples": 9330,
         "playoffs": 0
       },
       {
         "wins": 6,
-        "samples": 1831,
+        "samples": 1861,
         "playoffs": 0
       }
     ],
     "3": [
       {
         "wins": 5,
-        "samples": 7478,
+        "samples": 10553,
         "playoffs": 0
       },
       {
         "wins": 6,
-        "samples": 9824,
-        "playoffs": 0
-      },
-      {
-        "wins": 7,
-        "samples": 2698,
+        "samples": 9447,
         "playoffs": 0
       }
     ],
     "4": [
       {
         "wins": 13,
-        "samples": 466,
-        "playoffs": 466
+        "samples": 426,
+        "playoffs": 426
       },
       {
         "wins": 14,
-        "samples": 5169,
-        "playoffs": 5169
+        "samples": 5205,
+        "playoffs": 5205
       },
       {
         "wins": 15,
-        "samples": 14365,
-        "playoffs": 14365
+        "samples": 14369,
+        "playoffs": 14369
       }
     ],
     "5": [
       {
         "wins": 9,
-        "samples": 2318,
-        "playoffs": 2318
+        "samples": 2342,
+        "playoffs": 2342
       },
       {
         "wins": 10,
-        "samples": 10639,
-        "playoffs": 10639
+        "samples": 10681,
+        "playoffs": 10681
       },
       {
         "wins": 11,
-        "samples": 7043,
-        "playoffs": 7043
+        "samples": 6977,
+        "playoffs": 6977
       }
     ],
     "6": [
       {
         "wins": 12,
-        "samples": 3587,
-        "playoffs": 3587
+        "samples": 3673,
+        "playoffs": 3673
       },
       {
         "wins": 13,
-        "samples": 9770,
-        "playoffs": 9770
+        "samples": 9744,
+        "playoffs": 9744
       },
       {
         "wins": 14,
-        "samples": 6643,
-        "playoffs": 6643
+        "samples": 6583,
+        "playoffs": 6583
       }
     ],
     "7": [
       {
-        "wins": 10,
-        "samples": 1836,
-        "playoffs": 1711
-      },
-      {
         "wins": 11,
-        "samples": 8490,
-        "playoffs": 8490
+        "samples": 6138,
+        "playoffs": 6138
       },
       {
         "wins": 12,
-        "samples": 9674,
-        "playoffs": 9674
+        "samples": 13862,
+        "playoffs": 13862
       }
     ],
     "8": [
       {
         "wins": 8,
-        "samples": 4522,
-        "playoffs": 23
+        "samples": 4436,
+        "playoffs": 11
       },
       {
         "wins": 9,
-        "samples": 11183,
-        "playoffs": 3064
+        "samples": 11470,
+        "playoffs": 3168
       },
       {
         "wins": 10,
-        "samples": 4295,
-        "playoffs": 3957
+        "samples": 4094,
+        "playoffs": 3659
       }
     ],
     "9": [
       {
         "wins": 5,
-        "samples": 6414,
+        "samples": 6380,
         "playoffs": 0
       },
       {
         "wins": 6,
-        "samples": 9978,
+        "samples": 10000,
         "playoffs": 0
       },
       {
         "wins": 7,
-        "samples": 3608,
+        "samples": 3620,
         "playoffs": 0
       }
     ],
     "10": [
       {
         "wins": 11,
-        "samples": 1978,
-        "playoffs": 1978
+        "samples": 1965,
+        "playoffs": 1965
       },
       {
         "wins": 12,
-        "samples": 9469,
-        "playoffs": 9469
+        "samples": 9358,
+        "playoffs": 9358
       },
       {
         "wins": 13,
-        "samples": 8553,
-        "playoffs": 8553
+        "samples": 8677,
+        "playoffs": 8677
       }
     ],
     "11": [
       {
         "wins": 12,
-        "samples": 5090,
-        "playoffs": 5090
+        "samples": 5054,
+        "playoffs": 5054
       },
       {
         "wins": 13,
-        "samples": 10233,
-        "playoffs": 10233
+        "samples": 10201,
+        "playoffs": 10201
       },
       {
         "wins": 14,
-        "samples": 4677,
-        "playoffs": 4677
+        "samples": 4745,
+        "playoffs": 4745
       }
     ],
     "12": [
       {
         "wins": 8,
-        "samples": 4770,
+        "samples": 4764,
         "playoffs": 0
       },
       {
         "wins": 9,
-        "samples": 10243,
+        "samples": 10241,
         "playoffs": 0
       },
       {
         "wins": 10,
-        "samples": 4987,
-        "playoffs": 921
+        "samples": 4995,
+        "playoffs": 974
       }
     ],
     "13": [
       {
         "wins": 6,
-        "samples": 2753,
+        "samples": 2864,
         "playoffs": 0
       },
       {
         "wins": 7,
-        "samples": 11015,
+        "samples": 10910,
         "playoffs": 0
       },
       {
         "wins": 8,
-        "samples": 6232,
+        "samples": 6226,
         "playoffs": 0
       }
     ],
     "14": [
       {
         "wins": 4,
-        "samples": 10294,
+        "samples": 10384,
         "playoffs": 0
       },
       {
         "wins": 5,
-        "samples": 8220,
+        "samples": 8114,
         "playoffs": 0
       },
       {
         "wins": 6,
-        "samples": 1486,
+        "samples": 1502,
         "playoffs": 0
       }
     ],
     "15": [
       {
         "wins": 11,
-        "samples": 1321,
-        "playoffs": 1321
+        "samples": 1259,
+        "playoffs": 1259
       },
       {
         "wins": 12,
-        "samples": 7349,
-        "playoffs": 7349
+        "samples": 7493,
+        "playoffs": 7493
       },
       {
         "wins": 13,
-        "samples": 11330,
-        "playoffs": 11330
+        "samples": 11248,
+        "playoffs": 11248
       }
     ],
     "16": [
       {
         "wins": 10,
-        "samples": 1081,
-        "playoffs": 1050
+        "samples": 1199,
+        "playoffs": 1165
       },
       {
         "wins": 11,
-        "samples": 7591,
-        "playoffs": 7591
+        "samples": 7374,
+        "playoffs": 7374
       },
       {
         "wins": 12,
-        "samples": 11328,
-        "playoffs": 11328
+        "samples": 11427,
+        "playoffs": 11427
       }
     ],
     "17": [
       {
         "wins": 6,
-        "samples": 7547,
+        "samples": 7500,
         "playoffs": 0
       },
       {
         "wins": 7,
-        "samples": 10471,
+        "samples": 10481,
         "playoffs": 0
       },
       {
         "wins": 8,
-        "samples": 1982,
+        "samples": 2019,
         "playoffs": 0
       }
     ],
     "18": [
       {
         "wins": 3,
-        "samples": 10965,
+        "samples": 11145,
         "playoffs": 0
       },
       {
         "wins": 4,
-        "samples": 7707,
+        "samples": 7539,
         "playoffs": 0
       },
       {
         "wins": 5,
-        "samples": 1328,
+        "samples": 1316,
         "playoffs": 0
       }
     ],
     "19": [
       {
         "wins": 8,
-        "samples": 4668,
+        "samples": 4570,
         "playoffs": 0
       },
       {
         "wins": 9,
-        "samples": 10172,
+        "samples": 10234,
         "playoffs": 0
       },
       {
         "wins": 10,
-        "samples": 5160,
-        "playoffs": 792
+        "samples": 5196,
+        "playoffs": 754
       }
     ],
     "20": [
       {
         "wins": 1,
-        "samples": 13924,
+        "samples": 13802,
         "playoffs": 0
       },
       {
         "wins": 2,
-        "samples": 5575,
+        "samples": 5725,
         "playoffs": 0
       },
       {
         "wins": 3,
-        "samples": 501,
+        "samples": 473,
         "playoffs": 0
       }
     ],
     "21": [
       {
         "wins": 10,
-        "samples": 5359,
-        "playoffs": 4567
+        "samples": 5229,
+        "playoffs": 4475
       },
       {
         "wins": 11,
-        "samples": 10027,
-        "playoffs": 10027
+        "samples": 10121,
+        "playoffs": 10121
       },
       {
         "wins": 12,
-        "samples": 4614,
-        "playoffs": 4614
+        "samples": 4650,
+        "playoffs": 4650
       }
     ],
     "22": [
       {
         "wins": 8,
-        "samples": 2477,
-        "playoffs": 554
+        "samples": 2503,
+        "playoffs": 572
       },
       {
         "wins": 9,
-        "samples": 10585,
-        "playoffs": 8602
-      },
-      {
-        "wins": 10,
-        "samples": 6938,
-        "playoffs": 6938
-      }
-    ],
-    "23": [
-      {
-        "wins": 5,
-        "samples": 4473,
-        "playoffs": 0
-      },
-      {
-        "wins": 6,
-        "samples": 9902,
-        "playoffs": 0
-      },
-      {
-        "wins": 7,
-        "samples": 5625,
-        "playoffs": 0
-      }
-    ],
-    "24": [
-      {
-        "wins": 8,
-        "samples": 3104,
-        "playoffs": 869
-      },
-      {
-        "wins": 9,
-        "samples": 10018,
-        "playoffs": 8417
+        "samples": 10619,
+        "playoffs": 8797
       },
       {
         "wins": 10,
@@ -874,148 +836,182 @@
         "playoffs": 6878
       }
     ],
-    "25": [
+    "23": [
+      {
+        "wins": 5,
+        "samples": 4519,
+        "playoffs": 0
+      },
       {
         "wins": 6,
-        "samples": 8715,
+        "samples": 9821,
         "playoffs": 0
       },
       {
         "wins": 7,
-        "samples": 9511,
+        "samples": 5660,
+        "playoffs": 0
+      }
+    ],
+    "24": [
+      {
+        "wins": 8,
+        "samples": 3129,
+        "playoffs": 875
+      },
+      {
+        "wins": 9,
+        "samples": 9909,
+        "playoffs": 8375
+      },
+      {
+        "wins": 10,
+        "samples": 6962,
+        "playoffs": 6962
+      }
+    ],
+    "25": [
+      {
+        "wins": 6,
+        "samples": 8789,
+        "playoffs": 0
+      },
+      {
+        "wins": 7,
+        "samples": 9516,
         "playoffs": 0
       },
       {
         "wins": 8,
-        "samples": 1774,
+        "samples": 1695,
         "playoffs": 0
       }
     ],
     "26": [
       {
         "wins": 4,
-        "samples": 12228,
+        "samples": 12241,
         "playoffs": 0
       },
       {
         "wins": 5,
-        "samples": 7003,
+        "samples": 7000,
         "playoffs": 0
       },
       {
         "wins": 6,
-        "samples": 769,
+        "samples": 759,
         "playoffs": 0
       }
     ],
     "27": [
       {
         "wins": 8,
-        "samples": 3394,
-        "playoffs": 1125
+        "samples": 3397,
+        "playoffs": 1054
       },
       {
         "wins": 9,
-        "samples": 9848,
-        "playoffs": 9135
+        "samples": 9870,
+        "playoffs": 9162
       },
       {
         "wins": 10,
-        "samples": 6758,
-        "playoffs": 6758
+        "samples": 6733,
+        "playoffs": 6733
       }
     ],
     "28": [
       {
         "wins": 13,
-        "samples": 369,
-        "playoffs": 369
+        "samples": 371,
+        "playoffs": 371
       },
       {
         "wins": 14,
-        "samples": 4704,
-        "playoffs": 4704
+        "samples": 4708,
+        "playoffs": 4708
       },
       {
         "wins": 15,
-        "samples": 14927,
-        "playoffs": 14927
+        "samples": 14921,
+        "playoffs": 14921
       }
     ],
     "29": [
       {
         "wins": 10,
-        "samples": 3992,
-        "playoffs": 3071
+        "samples": 4008,
+        "playoffs": 3034
       },
       {
         "wins": 11,
-        "samples": 9880,
-        "playoffs": 9880
+        "samples": 9947,
+        "playoffs": 9947
       },
       {
         "wins": 12,
-        "samples": 6128,
-        "playoffs": 6128
+        "samples": 6045,
+        "playoffs": 6045
       }
     ],
     "30": [
       {
         "wins": 6,
-        "samples": 5956,
+        "samples": 6051,
         "playoffs": 0
       },
       {
         "wins": 7,
-        "samples": 9996,
+        "samples": 9837,
         "playoffs": 0
       },
       {
         "wins": 8,
-        "samples": 4048,
+        "samples": 4112,
         "playoffs": 0
       }
     ],
     "31": [
       {
         "wins": 3,
-        "samples": 10003,
+        "samples": 9900,
         "playoffs": 0
       },
       {
         "wins": 4,
-        "samples": 8387,
+        "samples": 8433,
         "playoffs": 0
       },
       {
         "wins": 5,
-        "samples": 1610,
+        "samples": 1667,
         "playoffs": 0
       }
     ],
     "32": [
       {
         "wins": 7,
-        "samples": 5345,
+        "samples": 5414,
         "playoffs": 0
       },
       {
         "wins": 8,
-        "samples": 11397,
-        "playoffs": 1707
+        "samples": 11402,
+        "playoffs": 1744
       },
       {
         "wins": 9,
-        "samples": 3258,
-        "playoffs": 2129
+        "samples": 3184,
+        "playoffs": 2044
       }
     ]
   },
   "season": 2026,
   "simulations": 20000,
-  "games_played": 240,
-  "games_remaining": 32,
-  "generated_at": "2026-12-31T18:30:10+00:00",
+  "games_played": 241,
+  "games_remaining": 31,
+  "generated_at": "2027-01-01T18:46:54+00:00",
   "teams": [
     {
       "team_id": 4,
@@ -1023,23 +1019,23 @@
       "abbreviation": "BUF",
       "conference": "American Football Conference",
       "division": "AFC East",
-      "wins": 14.69,
+      "wins": 14.7,
       "losses": 2.3,
       "ties": 0.005,
       "wins_p10": 14.0,
       "wins_p90": 15.0,
       "p_division": 1.0,
       "p_playoffs": 1.0,
-      "p_bye": 0.987,
-      "p_top_seed": 0.987,
-      "p_divisional_round": 0.9978,
-      "p_conference_game": 0.7853,
-      "p_conference_title": 0.5629,
-      "p_championship": 0.3387,
+      "p_bye": 0.9889,
+      "p_top_seed": 0.9889,
+      "p_divisional_round": 0.9973,
+      "p_conference_game": 0.7737,
+      "p_conference_title": 0.5468,
+      "p_championship": 0.3265,
       "seed_distribution": {
-        "1": 0.987,
-        "2": 0.0083,
-        "3": 0.0047
+        "1": 0.9889,
+        "2": 0.0063,
+        "3": 0.0048
       },
       "current_wins": 13.0,
       "current_losses": 2.0,
@@ -1060,15 +1056,15 @@
       "wins_p90": 15.0,
       "p_division": 1.0,
       "p_playoffs": 1.0,
-      "p_bye": 0.8514,
-      "p_top_seed": 0.8514,
-      "p_divisional_round": 0.9495,
-      "p_conference_game": 0.6145,
-      "p_conference_title": 0.3906,
-      "p_championship": 0.1966,
+      "p_bye": 0.8513,
+      "p_top_seed": 0.8513,
+      "p_divisional_round": 0.9457,
+      "p_conference_game": 0.62,
+      "p_conference_title": 0.3963,
+      "p_championship": 0.2034,
       "seed_distribution": {
-        "1": 0.8514,
-        "2": 0.1486
+        "1": 0.8513,
+        "2": 0.1487
       },
       "current_wins": 13.0,
       "current_losses": 2.0,
@@ -1083,23 +1079,23 @@
       "conference": "National Football Conference",
       "division": "NFC North",
       "wins": 13.15,
-      "losses": 3.84,
+      "losses": 3.85,
       "ties": 0.007,
       "wins_p10": 12.0,
       "wins_p90": 14.0,
-      "p_division": 0.5918,
+      "p_division": 0.589,
       "p_playoffs": 1.0,
-      "p_bye": 0.0854,
-      "p_top_seed": 0.0854,
-      "p_divisional_round": 0.6536,
-      "p_conference_game": 0.3945,
-      "p_conference_title": 0.1979,
-      "p_championship": 0.096,
+      "p_bye": 0.0867,
+      "p_top_seed": 0.0867,
+      "p_divisional_round": 0.6613,
+      "p_conference_game": 0.3985,
+      "p_conference_title": 0.1943,
+      "p_championship": 0.0949,
       "seed_distribution": {
-        "1": 0.0854,
-        "2": 0.5063,
-        "5": 0.3139,
-        "6": 0.0944
+        "1": 0.0867,
+        "2": 0.5024,
+        "5": 0.314,
+        "6": 0.0969
       },
       "current_wins": 12.0,
       "current_losses": 3.0,
@@ -1120,17 +1116,17 @@
       "wins_p90": 13.0,
       "p_division": 1.0,
       "p_playoffs": 1.0,
-      "p_bye": 0.013,
-      "p_top_seed": 0.013,
-      "p_divisional_round": 0.7401,
-      "p_conference_game": 0.4353,
-      "p_conference_title": 0.1747,
-      "p_championship": 0.0868,
+      "p_bye": 0.0112,
+      "p_top_seed": 0.0112,
+      "p_divisional_round": 0.7413,
+      "p_conference_game": 0.4306,
+      "p_conference_title": 0.1759,
+      "p_championship": 0.0848,
       "seed_distribution": {
-        "1": 0.013,
-        "2": 0.4079,
-        "3": 0.5465,
-        "4": 0.0326
+        "1": 0.0112,
+        "2": 0.4118,
+        "3": 0.5322,
+        "4": 0.0449
       },
       "current_wins": 11.0,
       "current_losses": 4.0,
@@ -1149,18 +1145,18 @@
       "ties": 0.008,
       "wins_p10": 12.0,
       "wins_p90": 14.0,
-      "p_division": 0.4082,
+      "p_division": 0.4109,
       "p_playoffs": 1.0,
-      "p_bye": 0.0631,
-      "p_top_seed": 0.0631,
-      "p_divisional_round": 0.6428,
-      "p_conference_game": 0.3552,
-      "p_conference_title": 0.1649,
-      "p_championship": 0.0772,
+      "p_bye": 0.0621,
+      "p_top_seed": 0.0621,
+      "p_divisional_round": 0.6437,
+      "p_conference_game": 0.3548,
+      "p_conference_title": 0.1651,
+      "p_championship": 0.0756,
       "seed_distribution": {
-        "1": 0.0631,
-        "2": 0.3451,
-        "5": 0.5918
+        "1": 0.0621,
+        "2": 0.3489,
+        "5": 0.589
       },
       "current_wins": 12.0,
       "current_losses": 3.0,
@@ -1174,22 +1170,22 @@
       "abbreviation": "SEA",
       "conference": "National Football Conference",
       "division": "NFC West",
-      "wins": 11.11,
+      "wins": 11.1,
       "losses": 5.89,
-      "ties": 0.007,
+      "ties": 0.008,
       "wins_p10": 10.0,
       "wins_p90": 12.0,
       "p_division": 0.0,
-      "p_playoffs": 0.9539,
+      "p_playoffs": 0.9513,
       "p_bye": 0.0,
       "p_top_seed": 0.0,
-      "p_divisional_round": 0.5004,
-      "p_conference_game": 0.2253,
-      "p_conference_title": 0.1185,
-      "p_championship": 0.0582,
+      "p_divisional_round": 0.5012,
+      "p_conference_game": 0.22,
+      "p_conference_title": 0.1162,
+      "p_championship": 0.0602,
       "seed_distribution": {
-        "6": 0.3736,
-        "7": 0.5803
+        "6": 0.3648,
+        "7": 0.5865
       },
       "current_wins": 10.0,
       "current_losses": 5.0,
@@ -1203,24 +1199,24 @@
       "abbreviation": "DEN",
       "conference": "American Football Conference",
       "division": "AFC West",
-      "wins": 12.33,
+      "wins": 12.34,
       "losses": 4.66,
       "ties": 0.007,
       "wins_p10": 12.0,
       "wins_p90": 13.0,
-      "p_division": 0.8726,
+      "p_division": 0.8772,
       "p_playoffs": 1.0,
       "p_bye": 0.0,
       "p_top_seed": 0.0,
-      "p_divisional_round": 0.6378,
-      "p_conference_game": 0.299,
-      "p_conference_title": 0.1074,
-      "p_championship": 0.0459,
+      "p_divisional_round": 0.6359,
+      "p_conference_game": 0.2994,
+      "p_conference_title": 0.1091,
+      "p_championship": 0.0464,
       "seed_distribution": {
-        "2": 0.5183,
-        "3": 0.1344,
-        "4": 0.2198,
-        "5": 0.1274
+        "2": 0.4901,
+        "3": 0.0905,
+        "4": 0.2967,
+        "5": 0.1228
       },
       "current_wins": 11.0,
       "current_losses": 4.0,
@@ -1236,24 +1232,24 @@
       "division": "AFC West",
       "wins": 11.51,
       "losses": 5.48,
-      "ties": 0.005,
+      "ties": 0.006,
       "wins_p10": 11.0,
       "wins_p90": 12.0,
-      "p_division": 0.1274,
-      "p_playoffs": 0.9984,
+      "p_division": 0.1228,
+      "p_playoffs": 0.9983,
       "p_bye": 0.0,
       "p_top_seed": 0.0,
-      "p_divisional_round": 0.4863,
-      "p_conference_game": 0.1772,
-      "p_conference_title": 0.0639,
-      "p_championship": 0.0262,
+      "p_divisional_round": 0.4712,
+      "p_conference_game": 0.1726,
+      "p_conference_title": 0.0649,
+      "p_championship": 0.0278,
       "seed_distribution": {
-        "2": 0.0046,
-        "3": 0.0684,
-        "4": 0.0544,
-        "5": 0.8376,
-        "6": 0.024,
-        "7": 0.0095
+        "2": 0.002,
+        "3": 0.0394,
+        "4": 0.0814,
+        "5": 0.8384,
+        "6": 0.026,
+        "7": 0.0112
       },
       "current_wins": 10.0,
       "current_losses": 5.0,
@@ -1267,32 +1263,29 @@
       "abbreviation": "CIN",
       "conference": "American Football Conference",
       "division": "AFC North",
-      "wins": 11.39,
-      "losses": 5.6,
-      "ties": 0.007,
+      "wins": 11.69,
+      "losses": 5.3,
+      "ties": 0.003,
       "wins_p10": 11.0,
       "wins_p90": 12.0,
-      "p_division": 0.9293,
-      "p_playoffs": 0.9938,
+      "p_division": 1.0,
+      "p_playoffs": 1.0,
       "p_bye": 0.0,
       "p_top_seed": 0.0,
-      "p_divisional_round": 0.5394,
-      "p_conference_game": 0.183,
-      "p_conference_title": 0.0555,
-      "p_championship": 0.0206,
+      "p_divisional_round": 0.5759,
+      "p_conference_game": 0.2041,
+      "p_conference_title": 0.0668,
+      "p_championship": 0.0266,
       "seed_distribution": {
-        "2": 0.0607,
-        "3": 0.246,
-        "4": 0.6226,
-        "5": 0.0017,
-        "6": 0.0331,
-        "7": 0.0297
+        "2": 0.0898,
+        "3": 0.3332,
+        "4": 0.5769
       },
-      "current_wins": 10.0,
+      "current_wins": 11.0,
       "current_losses": 5.0,
       "current_ties": 0.0,
-      "games_left": 2,
-      "elo": 1567.4
+      "games_left": 1,
+      "elo": 1577.7
     },
     {
       "team_id": 5,
@@ -1300,22 +1293,22 @@
       "abbreviation": "CAR",
       "conference": "National Football Conference",
       "division": "NFC South",
-      "wins": 10.24,
+      "wins": 10.23,
       "losses": 6.76,
-      "ties": 0.006,
+      "ties": 0.007,
       "wins_p10": 9.0,
       "wins_p90": 11.0,
       "p_division": 1.0,
       "p_playoffs": 1.0,
       "p_bye": 0.0,
       "p_top_seed": 0.0,
-      "p_divisional_round": 0.4735,
-      "p_conference_game": 0.1795,
-      "p_conference_title": 0.057,
-      "p_championship": 0.0198,
+      "p_divisional_round": 0.477,
+      "p_conference_game": 0.1791,
+      "p_conference_title": 0.06,
+      "p_championship": 0.0186,
       "seed_distribution": {
-        "3": 0.7165,
-        "4": 0.2835
+        "3": 0.716,
+        "4": 0.284
       },
       "current_wins": 9.0,
       "current_losses": 6.0,
@@ -1329,29 +1322,59 @@
       "abbreviation": "MIN",
       "conference": "National Football Conference",
       "division": "NFC North",
-      "wins": 10.96,
-      "losses": 6.03,
+      "wins": 10.97,
+      "losses": 6.02,
       "ties": 0.007,
       "wins_p10": 10.0,
       "wins_p90": 12.0,
       "p_division": 0.0,
-      "p_playoffs": 0.9604,
+      "p_playoffs": 0.9623,
       "p_bye": 0.0,
       "p_top_seed": 0.0,
-      "p_divisional_round": 0.4069,
-      "p_conference_game": 0.131,
-      "p_conference_title": 0.0448,
-      "p_championship": 0.0159,
+      "p_divisional_round": 0.4043,
+      "p_conference_game": 0.1271,
+      "p_conference_title": 0.0432,
+      "p_championship": 0.0163,
       "seed_distribution": {
-        "5": 0.0944,
-        "6": 0.532,
-        "7": 0.3341
+        "5": 0.0969,
+        "6": 0.5383,
+        "7": 0.3271
       },
       "current_wins": 10.0,
       "current_losses": 5.0,
       "current_ties": 0.0,
       "games_left": 2,
       "elo": 1569.7
+    },
+    {
+      "team_id": 22,
+      "name": "New England Patriots",
+      "abbreviation": "NE",
+      "conference": "American Football Conference",
+      "division": "AFC East",
+      "wins": 9.22,
+      "losses": 7.77,
+      "ties": 0.008,
+      "wins_p10": 8.0,
+      "wins_p90": 10.0,
+      "p_division": 0.0,
+      "p_playoffs": 0.8124,
+      "p_bye": 0.0,
+      "p_top_seed": 0.0,
+      "p_divisional_round": 0.2482,
+      "p_conference_game": 0.0513,
+      "p_conference_title": 0.0158,
+      "p_championship": 0.0056,
+      "seed_distribution": {
+        "5": 0.0134,
+        "6": 0.2961,
+        "7": 0.5029
+      },
+      "current_wins": 8.0,
+      "current_losses": 7.0,
+      "current_ties": 0.0,
+      "games_left": 2,
+      "elo": 1526.7
     },
     {
       "team_id": 24,
@@ -1364,17 +1387,17 @@
       "ties": 1.007,
       "wins_p10": 8.0,
       "wins_p90": 10.0,
-      "p_division": 0.8082,
-      "p_playoffs": 0.8082,
+      "p_division": 0.8106,
+      "p_playoffs": 0.8106,
       "p_bye": 0.0,
       "p_top_seed": 0.0,
-      "p_divisional_round": 0.2788,
-      "p_conference_game": 0.0745,
-      "p_conference_title": 0.0186,
-      "p_championship": 0.0053,
+      "p_divisional_round": 0.2811,
+      "p_conference_game": 0.0776,
+      "p_conference_title": 0.0175,
+      "p_championship": 0.0054,
       "seed_distribution": {
-        "3": 0.2712,
-        "4": 0.537
+        "3": 0.2728,
+        "4": 0.5378
       },
       "current_wins": 8.0,
       "current_losses": 6.0,
@@ -1383,59 +1406,28 @@
       "elo": 1484.3
     },
     {
-      "team_id": 22,
-      "name": "New England Patriots",
-      "abbreviation": "NE",
-      "conference": "American Football Conference",
-      "division": "AFC East",
-      "wins": 9.22,
-      "losses": 7.77,
-      "ties": 0.007,
-      "wins_p10": 8.0,
-      "wins_p90": 10.0,
-      "p_division": 0.0,
-      "p_playoffs": 0.8047,
-      "p_bye": 0.0,
-      "p_top_seed": 0.0,
-      "p_divisional_round": 0.2531,
-      "p_conference_game": 0.0513,
-      "p_conference_title": 0.0162,
-      "p_championship": 0.0048,
-      "seed_distribution": {
-        "5": 0.0132,
-        "6": 0.3028,
-        "7": 0.4888
-      },
-      "current_wins": 8.0,
-      "current_losses": 7.0,
-      "current_ties": 0.0,
-      "games_left": 2,
-      "elo": 1526.7
-    },
-    {
       "team_id": 27,
       "name": "Pittsburgh Steelers",
       "abbreviation": "PIT",
       "conference": "American Football Conference",
       "division": "AFC North",
       "wins": 9.17,
-      "losses": 6.82,
+      "losses": 6.83,
       "ties": 1.008,
       "wins_p10": 8.0,
       "wins_p90": 10.0,
-      "p_division": 0.0317,
-      "p_playoffs": 0.8509,
+      "p_division": 0.0,
+      "p_playoffs": 0.8475,
       "p_bye": 0.0,
       "p_top_seed": 0.0,
-      "p_divisional_round": 0.2551,
-      "p_conference_game": 0.0553,
-      "p_conference_title": 0.0156,
-      "p_championship": 0.0044,
+      "p_divisional_round": 0.2545,
+      "p_conference_game": 0.0567,
+      "p_conference_title": 0.0175,
+      "p_championship": 0.0047,
       "seed_distribution": {
-        "4": 0.0317,
-        "5": 0.016,
-        "6": 0.5435,
-        "7": 0.2596
+        "5": 0.0198,
+        "6": 0.5754,
+        "7": 0.2524
       },
       "current_wins": 8.0,
       "current_losses": 6.0,
@@ -1449,22 +1441,22 @@
       "abbreviation": "WSH",
       "conference": "National Football Conference",
       "division": "NFC East",
-      "wins": 7.9,
+      "wins": 7.89,
       "losses": 8.1,
       "ties": 1.007,
       "wins_p10": 7.0,
       "wins_p90": 9.0,
-      "p_division": 0.1918,
-      "p_playoffs": 0.1918,
+      "p_division": 0.1894,
+      "p_playoffs": 0.1894,
       "p_bye": 0.0,
       "p_top_seed": 0.0,
-      "p_divisional_round": 0.0689,
-      "p_conference_game": 0.0179,
-      "p_conference_title": 0.0044,
+      "p_divisional_round": 0.0624,
+      "p_conference_game": 0.0162,
+      "p_conference_title": 0.0046,
       "p_championship": 0.0012,
       "seed_distribution": {
-        "3": 0.0123,
-        "4": 0.1795
+        "3": 0.0112,
+        "4": 0.1782
       },
       "current_wins": 7.0,
       "current_losses": 7.0,
@@ -1478,24 +1470,23 @@
       "abbreviation": "CLE",
       "conference": "American Football Conference",
       "division": "AFC North",
-      "wins": 8.99,
-      "losses": 8.0,
+      "wins": 8.98,
+      "losses": 8.01,
       "ties": 0.007,
       "wins_p10": 8.0,
       "wins_p90": 10.0,
-      "p_division": 0.0391,
-      "p_playoffs": 0.3522,
+      "p_division": 0.0,
+      "p_playoffs": 0.3419,
       "p_bye": 0.0,
       "p_top_seed": 0.0,
-      "p_divisional_round": 0.0905,
-      "p_conference_game": 0.0137,
-      "p_conference_title": 0.0039,
-      "p_championship": 0.0011,
+      "p_divisional_round": 0.0756,
+      "p_conference_game": 0.0117,
+      "p_conference_title": 0.0033,
+      "p_championship": 0.0009,
       "seed_distribution": {
-        "4": 0.0391,
-        "5": 0.0042,
-        "6": 0.0966,
-        "7": 0.2124
+        "5": 0.0057,
+        "6": 0.1026,
+        "7": 0.2336
       },
       "current_wins": 8.0,
       "current_losses": 7.0,
@@ -1509,21 +1500,21 @@
       "abbreviation": "LAR",
       "conference": "National Football Conference",
       "division": "NFC West",
-      "wins": 9.02,
-      "losses": 7.97,
+      "wins": 9.03,
+      "losses": 7.96,
       "ties": 0.008,
       "wins_p10": 8.0,
       "wins_p90": 10.0,
       "p_division": 0.0,
-      "p_playoffs": 0.0396,
+      "p_playoffs": 0.0377,
       "p_bye": 0.0,
       "p_top_seed": 0.0,
-      "p_divisional_round": 0.0129,
-      "p_conference_game": 0.004,
-      "p_conference_title": 0.0017,
-      "p_championship": 0.0006,
+      "p_divisional_round": 0.0111,
+      "p_conference_game": 0.0037,
+      "p_conference_title": 0.0016,
+      "p_championship": 0.0008,
       "seed_distribution": {
-        "7": 0.0396
+        "7": 0.0377
       },
       "current_wins": 8.0,
       "current_losses": 7.0,
@@ -1543,15 +1534,15 @@
       "wins_p10": 8.0,
       "wins_p90": 10.0,
       "p_division": 0.0,
-      "p_playoffs": 0.0461,
+      "p_playoffs": 0.0487,
       "p_bye": 0.0,
       "p_top_seed": 0.0,
-      "p_divisional_round": 0.0126,
-      "p_conference_game": 0.0037,
-      "p_conference_title": 0.0016,
-      "p_championship": 0.0004,
+      "p_divisional_round": 0.0123,
+      "p_conference_game": 0.0031,
+      "p_conference_title": 0.0011,
+      "p_championship": 0.0003,
       "seed_distribution": {
-        "7": 0.0461
+        "7": 0.0487
       },
       "current_wins": 8.0,
       "current_losses": 7.0,
@@ -1565,7 +1556,7 @@
       "abbreviation": "ARI",
       "conference": "National Football Conference",
       "division": "NFC West",
-      "wins": 4.6,
+      "wins": 4.61,
       "losses": 12.39,
       "ties": 0.006,
       "wins_p10": 4.0,
@@ -1592,8 +1583,8 @@
       "conference": "National Football Conference",
       "division": "NFC South",
       "wins": 4.65,
-      "losses": 12.35,
-      "ties": 0.006,
+      "losses": 12.34,
+      "ties": 0.007,
       "wins_p10": 4.0,
       "wins_p90": 5.0,
       "p_division": 0.0,
@@ -1617,11 +1608,11 @@
       "abbreviation": "BAL",
       "conference": "American Football Conference",
       "division": "AFC North",
-      "wins": 5.76,
-      "losses": 10.23,
-      "ties": 1.008,
+      "wins": 5.47,
+      "losses": 10.52,
+      "ties": 1.004,
       "wins_p10": 5.0,
-      "wins_p90": 7.0,
+      "wins_p90": 6.0,
       "p_division": 0.0,
       "p_playoffs": 0.0,
       "p_bye": 0.0,
@@ -1632,10 +1623,10 @@
       "p_championship": 0.0,
       "seed_distribution": {},
       "current_wins": 5.0,
-      "current_losses": 9.0,
+      "current_losses": 10.0,
       "current_ties": 1.0,
-      "games_left": 2,
-      "elo": 1441.8
+      "games_left": 1,
+      "elo": 1431.5
     },
     {
       "team_id": 9,
@@ -1645,7 +1636,7 @@
       "division": "NFC East",
       "wins": 5.86,
       "losses": 11.13,
-      "ties": 0.008,
+      "ties": 0.007,
       "wins_p10": 5.0,
       "wins_p90": 7.0,
       "p_division": 0.0,
@@ -1671,7 +1662,7 @@
       "division": "AFC South",
       "wins": 7.17,
       "losses": 9.82,
-      "ties": 0.008,
+      "ties": 0.007,
       "wins_p10": 6.0,
       "wins_p90": 8.0,
       "p_division": 0.0,
@@ -1696,7 +1687,7 @@
       "conference": "American Football Conference",
       "division": "AFC South",
       "wins": 4.56,
-      "losses": 12.43,
+      "losses": 12.44,
       "ties": 0.007,
       "wins_p10": 4.0,
       "wins_p90": 5.0,
@@ -1721,11 +1712,11 @@
       "abbreviation": "LV",
       "conference": "American Football Conference",
       "division": "AFC West",
-      "wins": 6.72,
+      "wins": 6.73,
       "losses": 10.27,
-      "ties": 0.006,
+      "ties": 0.007,
       "wins_p10": 6.0,
-      "wins_p90": 7.0,
+      "wins_p90": 8.0,
       "p_division": 0.0,
       "p_playoffs": 0.0,
       "p_bye": 0.0,
@@ -1747,9 +1738,9 @@
       "abbreviation": "LAC",
       "conference": "American Football Conference",
       "division": "AFC West",
-      "wins": 3.52,
-      "losses": 13.48,
-      "ties": 0.007,
+      "wins": 3.51,
+      "losses": 13.49,
+      "ties": 0.006,
       "wins_p10": 3.0,
       "wins_p90": 4.0,
       "p_division": 0.0,
@@ -1774,8 +1765,8 @@
       "conference": "American Football Conference",
       "division": "AFC East",
       "wins": 1.33,
-      "losses": 15.67,
-      "ties": 0.005,
+      "losses": 15.66,
+      "ties": 0.006,
       "wins_p10": 1.0,
       "wins_p90": 2.0,
       "p_division": 0.0,
@@ -1800,8 +1791,8 @@
       "conference": "National Football Conference",
       "division": "NFC South",
       "wins": 6.06,
-      "losses": 10.93,
-      "ties": 0.008,
+      "losses": 10.94,
+      "ties": 0.007,
       "wins_p10": 5.0,
       "wins_p90": 7.0,
       "p_division": 0.0,
@@ -1826,8 +1817,8 @@
       "conference": "American Football Conference",
       "division": "AFC East",
       "wins": 6.65,
-      "losses": 10.34,
-      "ties": 0.007,
+      "losses": 10.35,
+      "ties": 0.006,
       "wins_p10": 6.0,
       "wins_p90": 7.0,
       "p_division": 0.0,
@@ -1853,7 +1844,7 @@
       "division": "NFC East",
       "wins": 4.43,
       "losses": 12.57,
-      "ties": 0.005,
+      "ties": 0.006,
       "wins_p10": 4.0,
       "wins_p90": 5.0,
       "p_division": 0.0,
@@ -1879,7 +1870,7 @@
       "division": "NFC South",
       "wins": 6.9,
       "losses": 10.09,
-      "ties": 0.008,
+      "ties": 0.007,
       "wins_p10": 6.0,
       "wins_p90": 8.0,
       "p_division": 0.0,
@@ -1903,9 +1894,9 @@
       "abbreviation": "TEN",
       "conference": "American Football Conference",
       "division": "AFC South",
-      "wins": 3.58,
-      "losses": 13.41,
-      "ties": 0.008,
+      "wins": 3.59,
+      "losses": 13.4,
+      "ties": 0.007,
       "wins_p10": 3.0,
       "wins_p90": 4.0,
       "p_division": 0.0,

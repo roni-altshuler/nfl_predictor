@@ -11311,6 +11311,55 @@
         "turnovers": "2",
         "yardsPerPlay": "5.4"
       }
+    },
+    "401873156": {
+      "away": "BAL",
+      "away_periods": [
+        0,
+        17,
+        7,
+        6,
+        0
+      ],
+      "away_score": 30,
+      "away_stats": {
+        "firstDowns": "24",
+        "fourthDownEff": "0-2",
+        "netPassingYards": "300",
+        "possessionTime": "31:53",
+        "redZoneAttempts": "2-3",
+        "rushingYards": "185",
+        "sacksYardsLost": "4-28",
+        "thirdDownEff": "3-9",
+        "totalPenaltiesYards": "5-62",
+        "totalYards": "485",
+        "turnovers": "1",
+        "yardsPerPlay": "7.7"
+      },
+      "game_id": "401873156",
+      "home": "CIN",
+      "home_periods": [
+        7,
+        10,
+        6,
+        7,
+        7
+      ],
+      "home_score": 37,
+      "home_stats": {
+        "firstDowns": "25",
+        "fourthDownEff": "1-1",
+        "netPassingYards": "383",
+        "possessionTime": "33:25",
+        "redZoneAttempts": "4-4",
+        "rushingYards": "46",
+        "sacksYardsLost": "2-27",
+        "thirdDownEff": "10-17",
+        "totalPenaltiesYards": "2-10",
+        "totalYards": "429",
+        "turnovers": "0",
+        "yardsPerPlay": "5.7"
+      }
     }
   },
   "season": 2026

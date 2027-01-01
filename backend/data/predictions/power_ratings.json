@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "generated_at": "2026-12-31T18:30:10+00:00",
+  "generated_at": "2027-01-01T18:46:54+00:00",
   "carryover_applied": true,
   "teams": [
     {
@@ -76,20 +76,20 @@
       "elo": 1584.1
     },
     {
+      "team_id": 7,
+      "name": "Cincinnati Bengals",
+      "abbreviation": "CIN",
+      "conference": "American Football Conference",
+      "division": "AFC North",
+      "elo": 1577.7
+    },
+    {
       "team_id": 21,
       "name": "Minnesota Vikings",
       "abbreviation": "MIN",
       "conference": "National Football Conference",
       "division": "NFC North",
       "elo": 1569.7
-    },
-    {
-      "team_id": 7,
-      "name": "Cincinnati Bengals",
-      "abbreviation": "CIN",
-      "conference": "American Football Conference",
-      "division": "AFC North",
-      "elo": 1567.4
     },
     {
       "team_id": 5,
@@ -177,7 +177,7 @@
       "abbreviation": "BAL",
       "conference": "American Football Conference",
       "division": "AFC North",
-      "elo": 1441.8
+      "elo": 1431.5
     },
     {
       "team_id": 9,

@@ -1,195 +1,12 @@
 {
   "season": 2026,
-  "generated_at": "2026-12-31T18:30:10+00:00",
+  "generated_at": "2027-01-01T18:46:54+00:00",
   "model_version": "nfl-margin-lattice-1",
-  "trained_through": "2026-12-29T01:15:00+00:00",
-  "training_games": 6205,
-  "season_start": "2027-01-01T01:15:00+00:00",
+  "trained_through": "2027-01-01T01:15:00+00:00",
+  "training_games": 6206,
+  "season_start": "2027-01-02T21:30:00+00:00",
   "weeks_in_season": 18,
   "games": [
-    {
-      "game_id": "401873156",
-      "competition_id": "nfl",
-      "postseason": false,
-      "round": null,
-      "season": 2026,
-      "week": 17,
-      "date_utc": "2027-01-01T01:15:00+00:00",
-      "home_team_id": 7,
-      "away_team_id": 3,
-      "home": "CIN",
-      "away": "BAL",
-      "home_name": "Cincinnati Bengals",
-      "away_name": "Baltimore Ravens",
-      "neutral_site": false,
-      "venue": "Paycor Stadium",
-      "p_home": 0.713116,
-      "p_tie": 0.003431,
-      "p_away": 0.283453,
-      "exp_margin": 7.864,
-      "exp_total": 45.01,
-      "exp_home_score": 26.44,
-      "exp_away_score": 18.57,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
-      "margin_distribution": {
-        "low": -28,
-        "high": 28,
-        "p": [
-          0.00145,
-          0.00107,
-          0.0008,
-          0.00142,
-          0.00274,
-          0.00198,
-          0.00168,
-          0.00403,
-          0.00317,
-          0.00229,
-          0.00441,
-          0.00711,
-          0.00494,
-          0.00385,
-          0.01178,
-          0.00628,
-          0.00413,
-          0.00691,
-          0.01437,
-          0.00464,
-          0.01222,
-          0.02934,
-          0.02152,
-          0.01394,
-          0.02167,
-          0.05631,
-          0.01747,
-          0.01851,
-          0.00343,
-          0.02025,
-          0.02183,
-          0.07842,
-          0.02483,
-          0.02105,
-          0.03728,
-          0.05207,
-          0.02518,
-          0.01207,
-          0.03935,
-          0.01672,
-          0.0149,
-          0.01986,
-          0.03697,
-          0.01324,
-          0.01581,
-          0.02818,
-          0.01955,
-          0.01067,
-          0.0202,
-          0.02444,
-          0.01161,
-          0.01212,
-          0.02015,
-          0.01213,
-          0.0098,
-          0.01199,
-          0.01545
-        ],
-        "outside": 0.07043
-      },
-      "spread_surface": [
-        {
-          "line": -14.0,
-          "home_cover": 0.29234,
-          "push": 0.03697,
-          "away_cover": 0.6707
-        },
-        {
-          "line": -10.5,
-          "home_cover": 0.38079,
-          "push": 0.0,
-          "away_cover": 0.61921
-        },
-        {
-          "line": -10.0,
-          "home_cover": 0.38079,
-          "push": 0.03935,
-          "away_cover": 0.57986
-        },
-        {
-          "line": -7.0,
-          "home_cover": 0.45739,
-          "push": 0.05207,
-          "away_cover": 0.49054
-        },
-        {
-          "line": -6.0,
-          "home_cover": 0.50946,
-          "push": 0.03728,
-          "away_cover": 0.45326
-        },
-        {
-          "line": -4.0,
-          "home_cover": 0.56779,
-          "push": 0.02483,
-          "away_cover": 0.40738
-        },
-        {
-          "line": -3.0,
-          "home_cover": 0.59262,
-          "push": 0.07842,
-          "away_cover": 0.32896
-        },
-        {
-          "line": 0.0,
-          "home_cover": 0.71312,
-          "push": 0.00343,
-          "away_cover": 0.28345
-        },
-        {
-          "line": 3.0,
-          "home_cover": 0.75252,
-          "push": 0.05631,
-          "away_cover": 0.19117
-        },
-        {
-          "line": 4.0,
-          "home_cover": 0.80883,
-          "push": 0.02167,
-          "away_cover": 0.1695
-        },
-        {
-          "line": 6.0,
-          "home_cover": 0.84443,
-          "push": 0.02152,
-          "away_cover": 0.13405
-        },
-        {
-          "line": 7.0,
-          "home_cover": 0.86595,
-          "push": 0.02934,
-          "away_cover": 0.10471
-        },
-        {
-          "line": 10.0,
-          "home_cover": 0.91215,
-          "push": 0.01437,
-          "away_cover": 0.07348
-        },
-        {
-          "line": 14.0,
-          "home_cover": 0.94384,
-          "push": 0.01178,
-          "away_cover": 0.04439
-        }
-      ],
-      "market": {
-        "ml_home": -610.0,
-        "ml_away": 453.0,
-        "spread_home": -10.5,
-        "total_points": 51.5,
-        "provider": "Draft Kings"
-      }
-    },
     {
       "game_id": "401873160",
       "competition_id": "nfl",
@@ -206,15 +23,15 @@
       "away_name": "Washington Commanders",
       "neutral_site": false,
       "venue": "EverBank Stadium",
-      "p_home": 0.739898,
-      "p_tie": 0.003263,
-      "p_away": 0.25684,
+      "p_home": 0.739943,
+      "p_tie": 0.003262,
+      "p_away": 0.256795,
       "exp_margin": 8.964,
-      "exp_total": 46.03,
+      "exp_total": 46.04,
       "exp_home_score": 27.5,
-      "exp_away_score": 18.53,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "exp_away_score": 18.54,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -230,7 +47,7 @@
           0.00267,
           0.00194,
           0.00376,
-          0.0061,
+          0.00609,
           0.00426,
           0.00334,
           0.01028,
@@ -242,132 +59,132 @@
           0.01107,
           0.02673,
           0.01973,
-          0.01286,
-          0.02011,
+          0.01285,
+          0.0201,
           0.05257,
           0.01641,
           0.01749,
           0.00326,
           0.01937,
           0.02101,
-          0.07595,
+          0.07594,
           0.02419,
-          0.02064,
-          0.03678,
-          0.05167,
-          0.02514,
+          0.02063,
+          0.03677,
+          0.05184,
+          0.02513,
           0.01212,
           0.03977,
           0.017,
           0.01524,
           0.02044,
-          0.03829,
+          0.03828,
           0.0138,
           0.01657,
-          0.02973,
+          0.02972,
           0.02075,
           0.01139,
           0.0217,
-          0.02642,
+          0.02641,
           0.01263,
-          0.01326,
+          0.01325,
           0.02218,
           0.01343,
           0.01092,
-          0.01345,
-          0.01743
+          0.01344,
+          0.01742
         ],
-        "outside": 0.08132
+        "outside": 0.0813
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.32227,
-          "push": 0.03829,
-          "away_cover": 0.63944
+          "home_cover": 0.32221,
+          "push": 0.03828,
+          "away_cover": 0.63951
         },
         {
           "line": -10.0,
-          "home_cover": 0.41325,
+          "home_cover": 0.41317,
           "push": 0.03977,
-          "away_cover": 0.54698
+          "away_cover": 0.54706
         },
         {
           "line": -7.0,
-          "home_cover": 0.49029,
-          "push": 0.05167,
-          "away_cover": 0.45804
+          "home_cover": 0.4902,
+          "push": 0.05184,
+          "away_cover": 0.45796
         },
         {
           "line": -6.5,
-          "home_cover": 0.54196,
+          "home_cover": 0.54204,
           "push": 0.0,
-          "away_cover": 0.45804
+          "away_cover": 0.45796
         },
         {
           "line": -6.0,
-          "home_cover": 0.54196,
-          "push": 0.03678,
-          "away_cover": 0.42126
+          "home_cover": 0.54204,
+          "push": 0.03677,
+          "away_cover": 0.42119
         },
         {
           "line": -4.0,
-          "home_cover": 0.59937,
+          "home_cover": 0.59944,
           "push": 0.02419,
-          "away_cover": 0.37643
+          "away_cover": 0.37637
         },
         {
           "line": -3.0,
-          "home_cover": 0.62357,
-          "push": 0.07595,
-          "away_cover": 0.30048
+          "home_cover": 0.62363,
+          "push": 0.07594,
+          "away_cover": 0.30043
         },
         {
           "line": 0.0,
-          "home_cover": 0.7399,
+          "home_cover": 0.73994,
           "push": 0.00326,
-          "away_cover": 0.25684
+          "away_cover": 0.25679
         },
         {
           "line": 3.0,
-          "home_cover": 0.77706,
+          "home_cover": 0.7771,
           "push": 0.05257,
-          "away_cover": 0.17036
+          "away_cover": 0.17033
         },
         {
           "line": 4.0,
-          "home_cover": 0.82964,
-          "push": 0.02011,
-          "away_cover": 0.15026
+          "home_cover": 0.82967,
+          "push": 0.0201,
+          "away_cover": 0.15023
         },
         {
           "line": 6.0,
-          "home_cover": 0.8626,
+          "home_cover": 0.86263,
           "push": 0.01973,
-          "away_cover": 0.11767
+          "away_cover": 0.11765
         },
         {
           "line": 7.0,
-          "home_cover": 0.88233,
+          "home_cover": 0.88235,
           "push": 0.02673,
-          "away_cover": 0.09094
+          "away_cover": 0.09092
         },
         {
           "line": 10.0,
-          "home_cover": 0.9243,
+          "home_cover": 0.92432,
           "push": 0.01286,
-          "away_cover": 0.06284
+          "away_cover": 0.06282
         },
         {
           "line": 14.0,
-          "home_cover": 0.95247,
+          "home_cover": 0.95248,
           "push": 0.01028,
-          "away_cover": 0.03724
+          "away_cover": 0.03723
         }
       ],
       "market": {
-        "ml_home": -311.0,
-        "ml_away": 252.0,
+        "ml_home": -313.0,
+        "ml_away": 254.0,
         "spread_home": -6.5,
         "total_points": 43.5,
         "provider": "Draft Kings"
@@ -389,15 +206,15 @@
       "away_name": "Kansas City Chiefs",
       "neutral_site": false,
       "venue": "SoFi Stadium",
-      "p_home": 0.294672,
+      "p_home": 0.294687,
       "p_tie": 0.003485,
-      "p_away": 0.701843,
+      "p_away": 0.701829,
       "exp_margin": -7.393,
-      "exp_total": 44.15,
+      "exp_total": 44.16,
       "exp_home_score": 18.38,
-      "exp_away_score": 25.77,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "exp_away_score": 25.78,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -406,14 +223,14 @@
           0.0106,
           0.00732,
           0.01196,
-          0.02114,
+          0.02115,
           0.01407,
           0.01098,
           0.02414,
           0.01744,
           0.01158,
           0.02051,
-          0.03038,
+          0.03039,
           0.0194,
           0.0139,
           0.03906,
@@ -423,34 +240,34 @@
           0.03399,
           0.01008,
           0.02441,
-          0.05385,
+          0.05384,
           0.0363,
           0.0216,
           0.03086,
-          0.0737,
+          0.07369,
           0.02101,
           0.02046,
-          0.00349,
+          0.00348,
           0.0189,
           0.01872,
-          0.06182,
-          0.01799,
+          0.06181,
+          0.01798,
           0.01401,
-          0.02281,
-          0.02927,
-          0.01301,
+          0.0228,
+          0.02936,
+          0.013,
           0.00573,
-          0.01717,
+          0.01716,
           0.0067,
           0.00549,
           0.00672,
           0.0115,
-          0.00379,
+          0.00378,
           0.00415,
-          0.00681,
+          0.0068,
           0.00434,
-          0.00218,
-          0.00379,
+          0.00217,
+          0.00378,
           0.00421,
           0.00184,
           0.00176,
@@ -460,55 +277,55 @@
           0.00124,
           0.00147
         ],
-        "outside": 0.06283
+        "outside": 0.06282
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.04482,
+          "home_cover": 0.04479,
           "push": 0.0115,
-          "away_cover": 0.94368
+          "away_cover": 0.94371
         },
         {
           "line": -10.0,
-          "home_cover": 0.07524,
-          "push": 0.01717,
-          "away_cover": 0.90759
+          "home_cover": 0.0752,
+          "push": 0.01716,
+          "away_cover": 0.90763
         },
         {
           "line": -7.0,
-          "home_cover": 0.11114,
-          "push": 0.02927,
-          "away_cover": 0.85958
+          "home_cover": 0.1111,
+          "push": 0.02936,
+          "away_cover": 0.85954
         },
         {
           "line": -6.0,
-          "home_cover": 0.14042,
-          "push": 0.02281,
-          "away_cover": 0.83677
+          "home_cover": 0.14046,
+          "push": 0.0228,
+          "away_cover": 0.83673
         },
         {
           "line": -4.0,
-          "home_cover": 0.17724,
-          "push": 0.01799,
-          "away_cover": 0.80477
+          "home_cover": 0.17728,
+          "push": 0.01798,
+          "away_cover": 0.80474
         },
         {
           "line": -3.0,
-          "home_cover": 0.19523,
-          "push": 0.06182,
-          "away_cover": 0.74295
+          "home_cover": 0.19526,
+          "push": 0.06181,
+          "away_cover": 0.74293
         },
         {
           "line": 0.0,
-          "home_cover": 0.29467,
-          "push": 0.00349,
-          "away_cover": 0.70184
+          "home_cover": 0.29469,
+          "push": 0.00348,
+          "away_cover": 0.70183
         },
         {
           "line": 3.0,
-          "home_cover": 0.33963,
-          "push": 0.0737,
+          "home_cover": 0.33964,
+          "push": 0.07369,
           "away_cover": 0.58667
         },
         {
@@ -519,38 +336,38 @@
         },
         {
           "line": 6.0,
-          "home_cover": 0.4658,
+          "home_cover": 0.46579,
           "push": 0.0363,
           "away_cover": 0.49791
         },
         {
           "line": 7.0,
           "home_cover": 0.50209,
-          "push": 0.05385,
-          "away_cover": 0.44406
+          "push": 0.05384,
+          "away_cover": 0.44407
         },
         {
           "line": 7.5,
-          "home_cover": 0.55594,
+          "home_cover": 0.55593,
           "push": 0.0,
-          "away_cover": 0.44406
+          "away_cover": 0.44407
         },
         {
           "line": 10.0,
-          "home_cover": 0.59043,
+          "home_cover": 0.59042,
           "push": 0.03399,
-          "away_cover": 0.37557
+          "away_cover": 0.37558
         },
         {
           "line": 14.0,
-          "home_cover": 0.67291,
+          "home_cover": 0.67289,
           "push": 0.03906,
-          "away_cover": 0.28804
+          "away_cover": 0.28805
         }
       ],
       "market": {
-        "ml_home": 318.0,
-        "ml_away": -403.0,
+        "ml_home": 316.0,
+        "ml_away": -400.0,
         "spread_home": 7.5,
         "total_points": 44.5,
         "provider": "Draft Kings"
@@ -572,15 +389,15 @@
       "away_name": "Los Angeles Rams",
       "neutral_site": false,
       "venue": "Raymond James Stadium",
-      "p_home": 0.415029,
+      "p_home": 0.415073,
       "p_tie": 0.003953,
-      "p_away": 0.581017,
+      "p_away": 0.580974,
       "exp_margin": -2.895,
       "exp_total": 44.87,
       "exp_home_score": 20.99,
       "exp_away_score": 23.88,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -603,137 +420,137 @@
           0.01569,
           0.00973,
           0.01534,
-          0.03006,
+          0.03005,
           0.00914,
           0.02268,
           0.0513,
-          0.03546,
+          0.03545,
           0.02163,
-          0.03169,
-          0.07758,
+          0.03168,
+          0.07757,
           0.02267,
           0.02264,
           0.00395,
           0.02198,
           0.02232,
-          0.07557,
+          0.07555,
           0.02254,
-          0.01801,
-          0.03005,
-          0.03953,
+          0.018,
+          0.03004,
+          0.03966,
           0.01801,
           0.00813,
-          0.02499,
+          0.02498,
           0.01,
-          0.0084,
-          0.01055,
+          0.00839,
+          0.01054,
           0.01849,
           0.00624,
           0.00702,
           0.01179,
-          0.00771,
+          0.0077,
           0.00396,
           0.00707,
-          0.00806,
+          0.00805,
           0.00361,
-          0.00355,
+          0.00354,
           0.00555,
           0.00315,
           0.0024,
           0.00276,
-          0.00336
+          0.00335
         ],
-        "outside": 0.0389
+        "outside": 0.03889
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.08647,
+          "home_cover": 0.08644,
           "push": 0.01849,
-          "away_cover": 0.89504
+          "away_cover": 0.89507
         },
         {
           "line": -10.0,
-          "home_cover": 0.1339,
-          "push": 0.02499,
-          "away_cover": 0.84111
+          "home_cover": 0.13386,
+          "push": 0.02498,
+          "away_cover": 0.84116
         },
         {
           "line": -7.0,
-          "home_cover": 0.18503,
-          "push": 0.03953,
-          "away_cover": 0.77543
+          "home_cover": 0.18498,
+          "push": 0.03966,
+          "away_cover": 0.77536
         },
         {
           "line": -6.0,
-          "home_cover": 0.22457,
-          "push": 0.03005,
-          "away_cover": 0.74539
+          "home_cover": 0.22464,
+          "push": 0.03004,
+          "away_cover": 0.74532
         },
         {
           "line": -4.0,
-          "home_cover": 0.27262,
+          "home_cover": 0.27268,
           "push": 0.02254,
-          "away_cover": 0.70484
+          "away_cover": 0.70478
         },
         {
           "line": -3.0,
-          "home_cover": 0.29516,
-          "push": 0.07557,
-          "away_cover": 0.62928
+          "home_cover": 0.29522,
+          "push": 0.07555,
+          "away_cover": 0.62923
         },
         {
           "line": 0.0,
-          "home_cover": 0.41503,
+          "home_cover": 0.41507,
           "push": 0.00395,
-          "away_cover": 0.58102
+          "away_cover": 0.58097
         },
         {
           "line": 3.0,
-          "home_cover": 0.46429,
-          "push": 0.07758,
-          "away_cover": 0.45812
+          "home_cover": 0.46433,
+          "push": 0.07757,
+          "away_cover": 0.45809
         },
         {
           "line": 3.5,
-          "home_cover": 0.54188,
+          "home_cover": 0.54191,
           "push": 0.0,
-          "away_cover": 0.45812
+          "away_cover": 0.45809
         },
         {
           "line": 4.0,
-          "home_cover": 0.54188,
-          "push": 0.03169,
-          "away_cover": 0.42644
+          "home_cover": 0.54191,
+          "push": 0.03168,
+          "away_cover": 0.42641
         },
         {
           "line": 6.0,
-          "home_cover": 0.5952,
-          "push": 0.03546,
-          "away_cover": 0.36935
+          "home_cover": 0.59522,
+          "push": 0.03545,
+          "away_cover": 0.36932
         },
         {
           "line": 7.0,
-          "home_cover": 0.63065,
+          "home_cover": 0.63068,
           "push": 0.0513,
-          "away_cover": 0.31804
+          "away_cover": 0.31802
         },
         {
           "line": 10.0,
-          "home_cover": 0.71378,
-          "push": 0.03006,
-          "away_cover": 0.25616
+          "home_cover": 0.7138,
+          "push": 0.03005,
+          "away_cover": 0.25615
         },
         {
           "line": 14.0,
-          "home_cover": 0.7846,
+          "home_cover": 0.78461,
           "push": 0.03126,
-          "away_cover": 0.18415
+          "away_cover": 0.18414
         }
       ],
       "market": {
-        "ml_home": 164.0,
-        "ml_away": -195.0,
+        "ml_home": 160.0,
+        "ml_away": -191.0,
         "spread_home": 3.5,
         "total_points": 40.5,
         "provider": "Draft Kings"
@@ -755,27 +572,27 @@
       "away_name": "Buffalo Bills",
       "neutral_site": false,
       "venue": "Hard Rock Stadium",
-      "p_home": 0.11559,
-      "p_tie": 0.001946,
-      "p_away": 0.882465,
+      "p_home": 0.115584,
+      "p_tie": 0.001945,
+      "p_away": 0.882471,
       "exp_margin": -16.328,
       "exp_total": 42.56,
       "exp_home_score": 13.12,
       "exp_away_score": 29.44,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
         "p": [
-          0.03514,
+          0.03515,
           0.02252,
           0.01479,
-          0.02301,
-          0.03872,
-          0.02452,
+          0.02302,
+          0.03873,
+          0.02453,
           0.01821,
-          0.0381,
+          0.03811,
           0.02621,
           0.01655,
           0.02791,
@@ -784,26 +601,26 @@
           0.01631,
           0.0436,
           0.02032,
-          0.0117,
+          0.01169,
           0.01711,
           0.03113,
           0.00879,
-          0.02025,
-          0.04251,
+          0.02024,
+          0.0425,
           0.02727,
-          0.01545,
+          0.01544,
           0.021,
-          0.04773,
+          0.04772,
           0.01295,
           0.012,
           0.00195,
           0.01004,
           0.00947,
-          0.02975,
+          0.02974,
           0.00824,
           0.00611,
           0.00946,
-          0.01156,
+          0.01159,
           0.00489,
           0.00205,
           0.00584,
@@ -816,109 +633,109 @@
           0.00164,
           0.00099,
           0.00047,
-          0.00079,
+          0.00078,
           0.00083,
           0.00035,
-          0.00032,
+          0.00031,
           0.00046,
           0.00024,
           0.00017,
           0.00018,
           0.00021
         ],
-        "outside": 0.18583
+        "outside": 0.18584
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.00914,
+          "home_cover": 0.00913,
           "push": 0.00321,
-          "away_cover": 0.98765
+          "away_cover": 0.98766
         },
         {
           "line": -10.0,
-          "home_cover": 0.01818,
+          "home_cover": 0.01817,
           "push": 0.00584,
-          "away_cover": 0.97597
+          "away_cover": 0.97599
         },
         {
           "line": -7.0,
-          "home_cover": 0.03096,
-          "push": 0.01156,
-          "away_cover": 0.95748
+          "home_cover": 0.03095,
+          "push": 0.01159,
+          "away_cover": 0.95746
         },
         {
           "line": -6.0,
-          "home_cover": 0.04252,
+          "home_cover": 0.04254,
           "push": 0.00946,
-          "away_cover": 0.94802
+          "away_cover": 0.948
         },
         {
           "line": -4.0,
-          "home_cover": 0.05809,
+          "home_cover": 0.0581,
           "push": 0.00824,
-          "away_cover": 0.93367
+          "away_cover": 0.93366
         },
         {
           "line": -3.0,
-          "home_cover": 0.06633,
-          "push": 0.02975,
+          "home_cover": 0.06634,
+          "push": 0.02974,
           "away_cover": 0.90392
         },
         {
           "line": 0.0,
-          "home_cover": 0.11559,
+          "home_cover": 0.11558,
           "push": 0.00195,
-          "away_cover": 0.88246
+          "away_cover": 0.88247
         },
         {
           "line": 3.0,
-          "home_cover": 0.14249,
-          "push": 0.04773,
-          "away_cover": 0.80978
+          "home_cover": 0.14248,
+          "push": 0.04772,
+          "away_cover": 0.8098
         },
         {
           "line": 4.0,
-          "home_cover": 0.19022,
+          "home_cover": 0.1902,
           "push": 0.021,
-          "away_cover": 0.78878
+          "away_cover": 0.7888
         },
         {
           "line": 6.0,
-          "home_cover": 0.22667,
+          "home_cover": 0.22664,
           "push": 0.02727,
-          "away_cover": 0.74606
+          "away_cover": 0.74609
         },
         {
           "line": 7.0,
-          "home_cover": 0.25394,
-          "push": 0.04251,
-          "away_cover": 0.70355
+          "home_cover": 0.25391,
+          "push": 0.0425,
+          "away_cover": 0.70358
         },
         {
           "line": 10.0,
-          "home_cover": 0.32549,
+          "home_cover": 0.32545,
           "push": 0.03113,
-          "away_cover": 0.64338
+          "away_cover": 0.64342
         },
         {
           "line": 14.0,
-          "home_cover": 0.40575,
+          "home_cover": 0.40571,
           "push": 0.0436,
-          "away_cover": 0.55065
+          "away_cover": 0.55069
         },
         {
           "line": 16.5,
-          "home_cover": 0.48957,
+          "home_cover": 0.48953,
           "push": 0.0,
-          "away_cover": 0.51043
+          "away_cover": 0.51047
         }
       ],
       "market": {
-        "ml_home": 940.0,
-        "ml_away": -1700.0,
+        "ml_home": 960.0,
+        "ml_away": -1760.0,
         "spread_home": 16.5,
-        "total_points": 43.5,
+        "total_points": 44.5,
         "provider": "Draft Kings"
       }
     },
@@ -938,15 +755,15 @@
       "away_name": "Indianapolis Colts",
       "neutral_site": false,
       "venue": "Huntington Bank Field",
-      "p_home": 0.680223,
+      "p_home": 0.680272,
       "p_tie": 0.003608,
-      "p_away": 0.316169,
+      "p_away": 0.316121,
       "exp_margin": 6.572,
-      "exp_total": 42.81,
-      "exp_home_score": 24.69,
+      "exp_total": 42.82,
+      "exp_home_score": 24.7,
       "exp_away_score": 18.12,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -961,9 +778,9 @@
           0.00492,
           0.00384,
           0.00276,
-          0.00528,
+          0.00527,
           0.00844,
-          0.00583,
+          0.00582,
           0.00451,
           0.01369,
           0.00724,
@@ -972,134 +789,134 @@
           0.01624,
           0.0052,
           0.01361,
-          0.03244,
-          0.02363,
+          0.03243,
+          0.02362,
           0.01519,
           0.02345,
-          0.0605,
+          0.06049,
           0.01863,
-          0.01961,
+          0.0196,
           0.00361,
           0.02114,
           0.02263,
-          0.08072,
-          0.02538,
+          0.08071,
+          0.02537,
           0.02136,
           0.03756,
-          0.05209,
-          0.02501,
+          0.05226,
+          0.025,
           0.0119,
-          0.03853,
-          0.01626,
+          0.03852,
+          0.01625,
           0.01438,
           0.01903,
           0.03517,
           0.01251,
-          0.01483,
-          0.02625,
-          0.01808,
+          0.01482,
+          0.02624,
+          0.01807,
           0.00979,
-          0.01842,
+          0.01841,
           0.02212,
           0.01043,
           0.01081,
           0.01785,
           0.01066,
-          0.00856,
+          0.00855,
           0.0104,
           0.0133
         ],
-        "outside": 0.05964
+        "outside": 0.05962
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.25906,
+          "home_cover": 0.259,
           "push": 0.03517,
-          "away_cover": 0.70576
+          "away_cover": 0.70583
         },
         {
           "line": -10.0,
-          "home_cover": 0.3439,
-          "push": 0.03853,
-          "away_cover": 0.61757
+          "home_cover": 0.34383,
+          "push": 0.03852,
+          "away_cover": 0.61765
         },
         {
           "line": -7.0,
-          "home_cover": 0.41934,
-          "push": 0.05209,
-          "away_cover": 0.52857
+          "home_cover": 0.41925,
+          "push": 0.05226,
+          "away_cover": 0.52849
         },
         {
           "line": -6.5,
-          "home_cover": 0.47143,
+          "home_cover": 0.47151,
           "push": 0.0,
-          "away_cover": 0.52857
+          "away_cover": 0.52849
         },
         {
           "line": -6.0,
-          "home_cover": 0.47143,
+          "home_cover": 0.47151,
           "push": 0.03756,
-          "away_cover": 0.49101
+          "away_cover": 0.49093
         },
         {
           "line": -4.0,
-          "home_cover": 0.53035,
-          "push": 0.02538,
-          "away_cover": 0.44427
+          "home_cover": 0.53042,
+          "push": 0.02537,
+          "away_cover": 0.4442
         },
         {
           "line": -3.0,
-          "home_cover": 0.55573,
-          "push": 0.08072,
-          "away_cover": 0.36355
+          "home_cover": 0.5558,
+          "push": 0.08071,
+          "away_cover": 0.36349
         },
         {
           "line": 0.0,
-          "home_cover": 0.68022,
+          "home_cover": 0.68027,
           "push": 0.00361,
-          "away_cover": 0.31617
+          "away_cover": 0.31612
         },
         {
           "line": 3.0,
-          "home_cover": 0.72207,
-          "push": 0.0605,
-          "away_cover": 0.21743
+          "home_cover": 0.72211,
+          "push": 0.06049,
+          "away_cover": 0.21739
         },
         {
           "line": 4.0,
-          "home_cover": 0.78257,
+          "home_cover": 0.78261,
           "push": 0.02345,
-          "away_cover": 0.19398
+          "away_cover": 0.19395
         },
         {
           "line": 6.0,
-          "home_cover": 0.82121,
-          "push": 0.02363,
-          "away_cover": 0.15516
+          "home_cover": 0.82124,
+          "push": 0.02362,
+          "away_cover": 0.15513
         },
         {
           "line": 7.0,
-          "home_cover": 0.84484,
-          "push": 0.03244,
-          "away_cover": 0.12272
+          "home_cover": 0.84487,
+          "push": 0.03243,
+          "away_cover": 0.1227
         },
         {
           "line": 10.0,
-          "home_cover": 0.89609,
+          "home_cover": 0.89611,
           "push": 0.01624,
-          "away_cover": 0.08767
+          "away_cover": 0.08766
         },
         {
           "line": 14.0,
-          "home_cover": 0.93217,
+          "home_cover": 0.93218,
           "push": 0.01369,
-          "away_cover": 0.05414
+          "away_cover": 0.05413
         }
       ],
       "market": {
-        "ml_home": -300.0,
-        "ml_away": 244.0,
+        "ml_home": -305.0,
+        "ml_away": 248.0,
         "spread_home": -6.5,
         "total_points": 41.5,
         "provider": "Draft Kings"
@@ -1121,15 +938,15 @@
       "away_name": "Minnesota Vikings",
       "neutral_site": false,
       "venue": "MetLife Stadium",
-      "p_home": 0.469075,
+      "p_home": 0.469117,
       "p_tie": 0.004035,
-      "p_away": 0.52689,
-      "exp_margin": -0.99,
-      "exp_total": 45.04,
+      "p_away": 0.526848,
+      "exp_margin": -0.991,
+      "exp_total": 45.05,
       "exp_home_score": 22.03,
       "exp_away_score": 23.02,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -1137,7 +954,7 @@
           0.00675,
           0.00471,
           0.00337,
-          0.00571,
+          0.0057,
           0.01045,
           0.00721,
           0.00583,
@@ -1149,37 +966,37 @@
           0.01273,
           0.00946,
           0.02752,
-          0.01397,
+          0.01396,
           0.00875,
           0.01394,
-          0.02761,
-          0.00849,
-          0.02128,
-          0.04864,
+          0.0276,
+          0.00848,
+          0.02127,
+          0.04863,
           0.03397,
-          0.02095,
-          0.03101,
-          0.07672,
+          0.02094,
+          0.031,
+          0.07671,
           0.02266,
           0.02286,
-          0.00404,
+          0.00403,
           0.02267,
           0.02327,
-          0.07961,
-          0.024,
+          0.07959,
+          0.02399,
           0.01937,
-          0.03267,
-          0.04344,
+          0.03266,
+          0.04358,
           0.02,
           0.00913,
-          0.02834,
-          0.01147,
-          0.00973,
-          0.01235,
-          0.02188,
+          0.02833,
+          0.01146,
+          0.00972,
+          0.01234,
+          0.02187,
           0.00746,
           0.00848,
-          0.0144,
+          0.01439,
           0.00951,
           0.00494,
           0.00891,
@@ -1192,97 +1009,97 @@
           0.00375,
           0.0046
         ],
-        "outside": 0.0354
+        "outside": 0.03539
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.11116,
-          "push": 0.02188,
-          "away_cover": 0.86696
+          "home_cover": 0.11112,
+          "push": 0.02187,
+          "away_cover": 0.86701
         },
         {
           "line": -10.0,
-          "home_cover": 0.16658,
-          "push": 0.02834,
-          "away_cover": 0.80509
+          "home_cover": 0.16652,
+          "push": 0.02833,
+          "away_cover": 0.80514
         },
         {
           "line": -7.0,
-          "home_cover": 0.22404,
-          "push": 0.04344,
-          "away_cover": 0.73252
+          "home_cover": 0.22398,
+          "push": 0.04358,
+          "away_cover": 0.73244
         },
         {
           "line": -6.0,
-          "home_cover": 0.26748,
-          "push": 0.03267,
-          "away_cover": 0.69985
+          "home_cover": 0.26756,
+          "push": 0.03266,
+          "away_cover": 0.69978
         },
         {
           "line": -4.0,
-          "home_cover": 0.31953,
-          "push": 0.024,
-          "away_cover": 0.65647
+          "home_cover": 0.31959,
+          "push": 0.02399,
+          "away_cover": 0.65641
         },
         {
           "line": -3.0,
-          "home_cover": 0.34353,
-          "push": 0.07961,
-          "away_cover": 0.57687
+          "home_cover": 0.34359,
+          "push": 0.07959,
+          "away_cover": 0.57682
         },
         {
           "line": 0.0,
-          "home_cover": 0.46908,
-          "push": 0.00404,
-          "away_cover": 0.52689
+          "home_cover": 0.46912,
+          "push": 0.00403,
+          "away_cover": 0.52685
         },
         {
           "line": 3.0,
-          "home_cover": 0.51863,
-          "push": 0.07672,
-          "away_cover": 0.40465
+          "home_cover": 0.51867,
+          "push": 0.07671,
+          "away_cover": 0.40462
         },
         {
           "line": 3.5,
-          "home_cover": 0.59535,
+          "home_cover": 0.59538,
           "push": 0.0,
-          "away_cover": 0.40465
+          "away_cover": 0.40462
         },
         {
           "line": 4.0,
-          "home_cover": 0.59535,
-          "push": 0.03101,
-          "away_cover": 0.37365
+          "home_cover": 0.59538,
+          "push": 0.031,
+          "away_cover": 0.37362
         },
         {
           "line": 6.0,
-          "home_cover": 0.6473,
+          "home_cover": 0.64732,
           "push": 0.03397,
-          "away_cover": 0.31873
+          "away_cover": 0.31871
         },
         {
           "line": 7.0,
-          "home_cover": 0.68127,
-          "push": 0.04864,
-          "away_cover": 0.27009
+          "home_cover": 0.68129,
+          "push": 0.04863,
+          "away_cover": 0.27008
         },
         {
           "line": 10.0,
-          "home_cover": 0.75967,
-          "push": 0.02761,
-          "away_cover": 0.21273
+          "home_cover": 0.75968,
+          "push": 0.0276,
+          "away_cover": 0.21271
         },
         {
           "line": 14.0,
-          "home_cover": 0.82393,
+          "home_cover": 0.82394,
           "push": 0.02752,
-          "away_cover": 0.14855
+          "away_cover": 0.14854
         }
       ],
       "market": {
-        "ml_home": 163.0,
-        "ml_away": -195.0,
+        "ml_home": 162.0,
+        "ml_away": -194.0,
         "spread_home": 3.5,
         "total_points": 38.5,
         "provider": "Draft Kings"
@@ -1304,20 +1121,20 @@
       "away_name": "New Orleans Saints",
       "neutral_site": false,
       "venue": "Mercedes-Benz Stadium",
-      "p_home": 0.454155,
+      "p_home": 0.454192,
       "p_tie": 0.00402,
-      "p_away": 0.541825,
+      "p_away": 0.541788,
       "exp_margin": -1.513,
-      "exp_total": 40.17,
+      "exp_total": 40.18,
       "exp_home_score": 19.33,
-      "exp_away_score": 20.84,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "exp_away_score": 20.85,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
         "p": [
-          0.0073,
+          0.00729,
           0.00507,
           0.00362,
           0.00611,
@@ -1331,7 +1148,7 @@
           0.02015,
           0.01329,
           0.00984,
-          0.02856,
+          0.02855,
           0.01445,
           0.00903,
           0.01434,
@@ -1342,125 +1159,125 @@
           0.03444,
           0.02117,
           0.03125,
-          0.0771,
-          0.02271,
-          0.02285,
+          0.07709,
+          0.0227,
+          0.02284,
           0.00402,
           0.02252,
           0.02305,
-          0.07863,
-          0.02364,
+          0.07862,
+          0.02363,
           0.01902,
-          0.03199,
-          0.04241,
+          0.03198,
+          0.04255,
           0.01947,
           0.00886,
-          0.02743,
-          0.01107,
+          0.02742,
+          0.01106,
           0.00936,
-          0.01185,
+          0.01184,
           0.02093,
           0.00712,
           0.00807,
-          0.01366,
+          0.01365,
           0.00899,
           0.00466,
-          0.00838,
+          0.00837,
           0.00962,
           0.00434,
           0.0043,
           0.00679,
           0.00388,
-          0.00298,
+          0.00297,
           0.00346,
           0.00423
         ],
-        "outside": 0.03598
+        "outside": 0.03597
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.10392,
+          "home_cover": 0.10388,
           "push": 0.02093,
-          "away_cover": 0.87515
+          "away_cover": 0.87519
         },
         {
           "line": -10.0,
-          "home_cover": 0.15712,
-          "push": 0.02743,
-          "away_cover": 0.81545
+          "home_cover": 0.15707,
+          "push": 0.02742,
+          "away_cover": 0.81551
         },
         {
           "line": -7.0,
-          "home_cover": 0.21289,
-          "push": 0.04241,
-          "away_cover": 0.7447
+          "home_cover": 0.21282,
+          "push": 0.04255,
+          "away_cover": 0.74463
         },
         {
           "line": -6.0,
-          "home_cover": 0.2553,
-          "push": 0.03199,
-          "away_cover": 0.71271
+          "home_cover": 0.25537,
+          "push": 0.03198,
+          "away_cover": 0.71265
         },
         {
           "line": -4.0,
-          "home_cover": 0.30631,
-          "push": 0.02364,
-          "away_cover": 0.67005
+          "home_cover": 0.30637,
+          "push": 0.02363,
+          "away_cover": 0.66999
         },
         {
           "line": -3.0,
-          "home_cover": 0.32995,
-          "push": 0.07863,
-          "away_cover": 0.59142
+          "home_cover": 0.33001,
+          "push": 0.07862,
+          "away_cover": 0.59138
         },
         {
           "line": 0.0,
-          "home_cover": 0.45415,
+          "home_cover": 0.45419,
           "push": 0.00402,
-          "away_cover": 0.54183
+          "away_cover": 0.54179
         },
         {
           "line": 2.5,
-          "home_cover": 0.50373,
+          "home_cover": 0.50376,
           "push": 0.0,
-          "away_cover": 0.49627
+          "away_cover": 0.49624
         },
         {
           "line": 3.0,
-          "home_cover": 0.50373,
-          "push": 0.0771,
-          "away_cover": 0.41917
+          "home_cover": 0.50376,
+          "push": 0.07709,
+          "away_cover": 0.41915
         },
         {
           "line": 4.0,
-          "home_cover": 0.58083,
+          "home_cover": 0.58085,
           "push": 0.03125,
-          "away_cover": 0.38792
+          "away_cover": 0.3879
         },
         {
           "line": 6.0,
-          "home_cover": 0.63325,
+          "home_cover": 0.63327,
           "push": 0.03444,
-          "away_cover": 0.33231
+          "away_cover": 0.33229
         },
         {
           "line": 7.0,
-          "home_cover": 0.66769,
+          "home_cover": 0.66771,
           "push": 0.04945,
-          "away_cover": 0.28286
+          "away_cover": 0.28285
         },
         {
           "line": 10.0,
-          "home_cover": 0.74751,
+          "home_cover": 0.74752,
           "push": 0.02831,
-          "away_cover": 0.22417
+          "away_cover": 0.22416
         },
         {
           "line": 14.0,
           "home_cover": 0.81364,
-          "push": 0.02856,
-          "away_cover": 0.15781
+          "push": 0.02855,
+          "away_cover": 0.1578
         }
       ],
       "market": {
@@ -1487,15 +1304,15 @@
       "away_name": "New York Giants",
       "neutral_site": false,
       "venue": "AT&T Stadium",
-      "p_home": 0.501677,
-      "p_tie": 0.004047,
-      "p_away": 0.494276,
-      "exp_margin": 0.147,
-      "exp_total": 46.28,
-      "exp_home_score": 23.21,
-      "exp_away_score": 23.06,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "p_home": 0.501707,
+      "p_tie": 0.004046,
+      "p_away": 0.494247,
+      "exp_margin": 0.146,
+      "exp_total": 46.3,
+      "exp_home_score": 23.22,
+      "exp_away_score": 23.07,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -1522,114 +1339,114 @@
           0.00804,
           0.02029,
           0.04667,
-          0.03281,
-          0.02036,
+          0.0328,
+          0.02035,
           0.03032,
-          0.0755,
+          0.07549,
           0.02244,
-          0.02279,
+          0.02278,
           0.00405,
           0.02288,
-          0.02364,
-          0.08136,
+          0.02363,
+          0.08135,
           0.02468,
           0.02005,
-          0.03403,
-          0.04553,
-          0.0211,
+          0.03402,
+          0.04568,
+          0.02109,
           0.00969,
-          0.03027,
+          0.03026,
           0.01232,
           0.01052,
-          0.01344,
-          0.02397,
-          0.00823,
+          0.01343,
+          0.02396,
+          0.00822,
           0.00941,
           0.01607,
           0.01068,
-          0.00559,
-          0.01014,
-          0.01175,
+          0.00558,
+          0.01013,
+          0.01174,
           0.00535,
-          0.00535,
+          0.00534,
           0.00852,
           0.00491,
           0.0038,
           0.00446,
-          0.00551
+          0.0055
         ],
-        "outside": 0.03511
+        "outside": 0.0351
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.12819,
-          "push": 0.02397,
-          "away_cover": 0.84784
+          "home_cover": 0.12814,
+          "push": 0.02396,
+          "away_cover": 0.8479
         },
         {
           "line": -10.0,
-          "home_cover": 0.18844,
-          "push": 0.03027,
-          "away_cover": 0.78128
+          "home_cover": 0.18838,
+          "push": 0.03026,
+          "away_cover": 0.78136
         },
         {
           "line": -7.0,
-          "home_cover": 0.2495,
-          "push": 0.04553,
-          "away_cover": 0.70497
+          "home_cover": 0.24942,
+          "push": 0.04568,
+          "away_cover": 0.7049
         },
         {
           "line": -6.0,
-          "home_cover": 0.29503,
-          "push": 0.03403,
-          "away_cover": 0.67094
+          "home_cover": 0.2951,
+          "push": 0.03402,
+          "away_cover": 0.67088
         },
         {
           "line": -4.0,
-          "home_cover": 0.34911,
+          "home_cover": 0.34917,
           "push": 0.02468,
-          "away_cover": 0.6262
+          "away_cover": 0.62615
         },
         {
           "line": -3.0,
-          "home_cover": 0.3738,
-          "push": 0.08136,
-          "away_cover": 0.54484
+          "home_cover": 0.37385,
+          "push": 0.08135,
+          "away_cover": 0.5448
         },
         {
           "line": 0.0,
-          "home_cover": 0.50168,
+          "home_cover": 0.50171,
           "push": 0.00405,
-          "away_cover": 0.49428
+          "away_cover": 0.49425
         },
         {
           "line": 3.0,
-          "home_cover": 0.55095,
-          "push": 0.0755,
-          "away_cover": 0.37355
+          "home_cover": 0.55097,
+          "push": 0.07549,
+          "away_cover": 0.37353
         },
         {
           "line": 4.0,
-          "home_cover": 0.62645,
+          "home_cover": 0.62647,
           "push": 0.03032,
-          "away_cover": 0.34323
+          "away_cover": 0.34321
         },
         {
           "line": 6.0,
-          "home_cover": 0.67713,
-          "push": 0.03281,
-          "away_cover": 0.29006
+          "home_cover": 0.67714,
+          "push": 0.0328,
+          "away_cover": 0.29005
         },
         {
           "line": 7.0,
-          "home_cover": 0.70994,
+          "home_cover": 0.70995,
           "push": 0.04667,
-          "away_cover": 0.24339
+          "away_cover": 0.24338
         },
         {
           "line": 10.0,
-          "home_cover": 0.78494,
+          "home_cover": 0.78495,
           "push": 0.026,
           "away_cover": 0.18906
         },
@@ -1637,12 +1454,12 @@
           "line": 14.0,
           "home_cover": 0.84502,
           "push": 0.02527,
-          "away_cover": 0.12971
+          "away_cover": 0.1297
         }
       ],
       "market": {
-        "ml_home": -163.0,
-        "ml_away": 137.0,
+        "ml_home": -158.0,
+        "ml_away": 133.0,
         "spread_home": -3.0,
         "total_points": 53.5,
         "provider": "Draft Kings"
@@ -1664,15 +1481,15 @@
       "away_name": "Pittsburgh Steelers",
       "neutral_site": false,
       "venue": "Nissan Stadium",
-      "p_home": 0.349845,
+      "p_home": 0.349876,
       "p_tie": 0.00375,
-      "p_away": 0.646405,
+      "p_away": 0.646375,
       "exp_margin": -5.267,
       "exp_total": 43.41,
       "exp_home_score": 19.07,
       "exp_away_score": 24.34,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -1695,24 +1512,24 @@
           0.01766,
           0.01081,
           0.01681,
-          0.03252,
+          0.03251,
           0.00976,
           0.0239,
           0.05335,
           0.03639,
-          0.02192,
+          0.02191,
           0.03168,
-          0.07655,
+          0.07654,
           0.02208,
           0.02176,
           0.00375,
           0.02058,
-          0.02063,
-          0.06891,
-          0.02029,
+          0.02062,
+          0.0689,
+          0.02028,
           0.01599,
-          0.02634,
-          0.03421,
+          0.02633,
+          0.03431,
           0.01538,
           0.00685,
           0.02078,
@@ -1721,111 +1538,111 @@
           0.00843,
           0.01459,
           0.00486,
-          0.0054,
-          0.00895,
+          0.00539,
+          0.00894,
           0.00577,
           0.00293,
-          0.00516,
+          0.00515,
           0.0058,
           0.00256,
-          0.00249,
+          0.00248,
           0.00384,
           0.00215,
           0.00162,
           0.00184,
           0.0022
         ],
-        "outside": 0.04867
+        "outside": 0.04866
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.06184,
+          "home_cover": 0.06182,
           "push": 0.01459,
-          "away_cover": 0.92356
+          "away_cover": 0.92359
         },
         {
           "line": -10.0,
-          "home_cover": 0.09988,
+          "home_cover": 0.09985,
           "push": 0.02078,
-          "away_cover": 0.87933
+          "away_cover": 0.87937
         },
         {
           "line": -7.0,
-          "home_cover": 0.1429,
-          "push": 0.03421,
-          "away_cover": 0.82289
+          "home_cover": 0.14285,
+          "push": 0.03431,
+          "away_cover": 0.82283
         },
         {
           "line": -6.0,
-          "home_cover": 0.17711,
-          "push": 0.02634,
-          "away_cover": 0.79655
+          "home_cover": 0.17717,
+          "push": 0.02633,
+          "away_cover": 0.7965
         },
         {
           "line": -4.0,
-          "home_cover": 0.21944,
-          "push": 0.02029,
-          "away_cover": 0.76027
+          "home_cover": 0.21949,
+          "push": 0.02028,
+          "away_cover": 0.76022
         },
         {
           "line": -3.0,
-          "home_cover": 0.23973,
-          "push": 0.06891,
-          "away_cover": 0.69136
+          "home_cover": 0.23978,
+          "push": 0.0689,
+          "away_cover": 0.69132
         },
         {
           "line": 0.0,
-          "home_cover": 0.34984,
+          "home_cover": 0.34988,
           "push": 0.00375,
-          "away_cover": 0.64641
+          "away_cover": 0.64637
         },
         {
           "line": 2.5,
-          "home_cover": 0.39743,
+          "home_cover": 0.39746,
           "push": 0.0,
-          "away_cover": 0.60257
+          "away_cover": 0.60254
         },
         {
           "line": 3.0,
-          "home_cover": 0.39743,
-          "push": 0.07655,
-          "away_cover": 0.52601
+          "home_cover": 0.39746,
+          "push": 0.07654,
+          "away_cover": 0.526
         },
         {
           "line": 4.0,
-          "home_cover": 0.47399,
+          "home_cover": 0.474,
           "push": 0.03168,
-          "away_cover": 0.49433
+          "away_cover": 0.49432
         },
         {
           "line": 6.0,
-          "home_cover": 0.52758,
+          "home_cover": 0.5276,
           "push": 0.03639,
-          "away_cover": 0.43602
+          "away_cover": 0.43601
         },
         {
           "line": 7.0,
-          "home_cover": 0.56398,
+          "home_cover": 0.56399,
           "push": 0.05335,
-          "away_cover": 0.38267
+          "away_cover": 0.38266
         },
         {
           "line": 10.0,
-          "home_cover": 0.65099,
-          "push": 0.03252,
+          "home_cover": 0.651,
+          "push": 0.03251,
           "away_cover": 0.31649
         },
         {
           "line": 14.0,
-          "home_cover": 0.72878,
+          "home_cover": 0.72879,
           "push": 0.03564,
           "away_cover": 0.23558
         }
       ],
       "market": {
         "ml_home": 124.0,
-        "ml_away": -146.0,
+        "ml_away": -147.0,
         "spread_home": 2.5,
         "total_points": 38.5,
         "provider": "Draft Kings"
@@ -1847,15 +1664,15 @@
       "away_name": "Seattle Seahawks",
       "neutral_site": false,
       "venue": "Bank of America Stadium",
-      "p_home": 0.441474,
+      "p_home": 0.441517,
       "p_tie": 0.004003,
-      "p_away": 0.554523,
-      "exp_margin": -1.958,
-      "exp_total": 49.21,
+      "p_away": 0.55448,
+      "exp_margin": -1.959,
+      "exp_total": 49.22,
       "exp_home_score": 23.63,
       "exp_away_score": 25.59,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -1878,38 +1695,38 @@
           0.01485,
           0.00926,
           0.01467,
-          0.0289,
+          0.02889,
           0.00883,
           0.02203,
-          0.0501,
+          0.05009,
           0.0348,
           0.02134,
-          0.03143,
+          0.03142,
           0.07734,
           0.02272,
           0.0228,
           0.004,
           0.02237,
           0.02284,
-          0.07771,
+          0.0777,
           0.0233,
           0.01871,
           0.03138,
-          0.04151,
-          0.01901,
+          0.04164,
+          0.019,
           0.00863,
-          0.02665,
+          0.02664,
           0.01072,
-          0.00905,
+          0.00904,
           0.01142,
-          0.02014,
+          0.02013,
           0.00683,
           0.00772,
           0.01304,
-          0.00857,
+          0.00856,
           0.00443,
           0.00794,
-          0.0091,
+          0.00909,
           0.00409,
           0.00404,
           0.00637,
@@ -1918,97 +1735,97 @@
           0.00322,
           0.00393
         ],
-        "outside": 0.0367
+        "outside": 0.03669
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.09803,
-          "push": 0.02014,
-          "away_cover": 0.88184
+          "home_cover": 0.09799,
+          "push": 0.02013,
+          "away_cover": 0.88188
         },
         {
           "line": -10.0,
-          "home_cover": 0.14935,
-          "push": 0.02665,
-          "away_cover": 0.824
+          "home_cover": 0.14931,
+          "push": 0.02664,
+          "away_cover": 0.82405
         },
         {
           "line": -7.0,
-          "home_cover": 0.20364,
-          "push": 0.04151,
-          "away_cover": 0.75485
+          "home_cover": 0.20358,
+          "push": 0.04164,
+          "away_cover": 0.75478
         },
         {
           "line": -6.0,
-          "home_cover": 0.24515,
+          "home_cover": 0.24522,
           "push": 0.03138,
-          "away_cover": 0.72347
+          "away_cover": 0.7234
         },
         {
           "line": -4.0,
-          "home_cover": 0.29524,
+          "home_cover": 0.29531,
           "push": 0.0233,
-          "away_cover": 0.68145
+          "away_cover": 0.68139
         },
         {
           "line": -3.0,
-          "home_cover": 0.31855,
-          "push": 0.07771,
-          "away_cover": 0.60374
+          "home_cover": 0.31861,
+          "push": 0.0777,
+          "away_cover": 0.60369
         },
         {
           "line": 0.0,
-          "home_cover": 0.44147,
+          "home_cover": 0.44152,
           "push": 0.004,
-          "away_cover": 0.55452
+          "away_cover": 0.55448
         },
         {
           "line": 3.0,
-          "home_cover": 0.491,
+          "home_cover": 0.49104,
           "push": 0.07734,
-          "away_cover": 0.43165
+          "away_cover": 0.43163
         },
         {
           "line": 3.5,
-          "home_cover": 0.56835,
+          "home_cover": 0.56837,
           "push": 0.0,
-          "away_cover": 0.43165
+          "away_cover": 0.43163
         },
         {
           "line": 4.0,
-          "home_cover": 0.56835,
-          "push": 0.03143,
-          "away_cover": 0.40023
+          "home_cover": 0.56837,
+          "push": 0.03142,
+          "away_cover": 0.4002
         },
         {
           "line": 6.0,
-          "home_cover": 0.62112,
+          "home_cover": 0.62114,
           "push": 0.0348,
-          "away_cover": 0.34408
+          "away_cover": 0.34406
         },
         {
           "line": 7.0,
-          "home_cover": 0.65592,
-          "push": 0.0501,
-          "away_cover": 0.29398
+          "home_cover": 0.65594,
+          "push": 0.05009,
+          "away_cover": 0.29397
         },
         {
           "line": 10.0,
-          "home_cover": 0.73688,
-          "push": 0.0289,
-          "away_cover": 0.23422
+          "home_cover": 0.7369,
+          "push": 0.02889,
+          "away_cover": 0.23421
         },
         {
           "line": 14.0,
-          "home_cover": 0.80456,
+          "home_cover": 0.80457,
           "push": 0.02943,
-          "away_cover": 0.16601
+          "away_cover": 0.166
         }
       ],
       "market": {
-        "ml_home": 159.0,
-        "ml_away": -190.0,
+        "ml_home": 167.0,
+        "ml_away": -199.0,
         "spread_home": 3.5,
         "total_points": 45.5,
         "provider": "Draft Kings"
@@ -2030,15 +1847,15 @@
       "away_name": "Las Vegas Raiders",
       "neutral_site": false,
       "venue": "State Farm Stadium",
-      "p_home": 0.462455,
+      "p_home": 0.4625,
       "p_tie": 0.004029,
-      "p_away": 0.533516,
+      "p_away": 0.533471,
       "exp_margin": -1.222,
       "exp_total": 42.44,
       "exp_home_score": 20.61,
       "exp_away_score": 21.83,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -2053,8 +1870,8 @@
           0.01361,
           0.01018,
           0.00699,
-          0.01282,
-          0.01965,
+          0.01281,
+          0.01964,
           0.01298,
           0.00963,
           0.02798,
@@ -2068,27 +1885,27 @@
           0.03418,
           0.02105,
           0.03112,
-          0.0769,
+          0.07689,
           0.02268,
           0.02286,
           0.00403,
           0.02261,
-          0.02318,
-          0.07919,
+          0.02317,
+          0.07917,
           0.02384,
           0.01922,
           0.03237,
-          0.04299,
-          0.01977,
+          0.04313,
+          0.01976,
           0.00901,
-          0.02794,
+          0.02793,
           0.01129,
           0.00956,
           0.01212,
-          0.02146,
+          0.02145,
           0.00731,
-          0.0083,
-          0.01407,
+          0.00829,
+          0.01406,
           0.00928,
           0.00481,
           0.00867,
@@ -2096,103 +1913,103 @@
           0.00451,
           0.00447,
           0.00707,
-          0.00405,
+          0.00404,
           0.00311,
           0.00362,
           0.00443
         ],
-        "outside": 0.03562
+        "outside": 0.03561
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.10791,
-          "push": 0.02146,
-          "away_cover": 0.87064
+          "home_cover": 0.10787,
+          "push": 0.02145,
+          "away_cover": 0.87068
         },
         {
           "line": -10.0,
-          "home_cover": 0.16234,
-          "push": 0.02794,
-          "away_cover": 0.80972
+          "home_cover": 0.16229,
+          "push": 0.02793,
+          "away_cover": 0.80978
         },
         {
           "line": -7.0,
-          "home_cover": 0.21905,
-          "push": 0.04299,
-          "away_cover": 0.73795
+          "home_cover": 0.21899,
+          "push": 0.04313,
+          "away_cover": 0.73788
         },
         {
           "line": -6.0,
-          "home_cover": 0.26205,
+          "home_cover": 0.26212,
           "push": 0.03237,
-          "away_cover": 0.70558
+          "away_cover": 0.70551
         },
         {
           "line": -4.0,
-          "home_cover": 0.31364,
+          "home_cover": 0.31371,
           "push": 0.02384,
-          "away_cover": 0.66252
+          "away_cover": 0.66246
         },
         {
           "line": -3.0,
-          "home_cover": 0.33748,
-          "push": 0.07919,
-          "away_cover": 0.58333
+          "home_cover": 0.33754,
+          "push": 0.07917,
+          "away_cover": 0.58328
         },
         {
           "line": 0.0,
-          "home_cover": 0.46245,
+          "home_cover": 0.4625,
           "push": 0.00403,
-          "away_cover": 0.53352
+          "away_cover": 0.53347
         },
         {
           "line": 3.0,
-          "home_cover": 0.51203,
-          "push": 0.0769,
-          "away_cover": 0.41107
+          "home_cover": 0.51207,
+          "push": 0.07689,
+          "away_cover": 0.41104
         },
         {
           "line": 4.0,
-          "home_cover": 0.58893,
+          "home_cover": 0.58896,
           "push": 0.03112,
-          "away_cover": 0.37995
+          "away_cover": 0.37992
         },
         {
-          "line": 5.5,
-          "home_cover": 0.6411,
+          "line": 4.5,
+          "home_cover": 0.62008,
           "push": 0.0,
-          "away_cover": 0.3589
+          "away_cover": 0.37992
         },
         {
           "line": 6.0,
-          "home_cover": 0.6411,
+          "home_cover": 0.64113,
           "push": 0.03418,
-          "away_cover": 0.32472
+          "away_cover": 0.32469
         },
         {
           "line": 7.0,
-          "home_cover": 0.67528,
+          "home_cover": 0.67531,
           "push": 0.049,
-          "away_cover": 0.27571
+          "away_cover": 0.2757
         },
         {
           "line": 10.0,
-          "home_cover": 0.75432,
+          "home_cover": 0.75434,
           "push": 0.02792,
-          "away_cover": 0.21776
+          "away_cover": 0.21774
         },
         {
           "line": 14.0,
-          "home_cover": 0.81941,
+          "home_cover": 0.81942,
           "push": 0.02798,
-          "away_cover": 0.15261
+          "away_cover": 0.1526
         }
       ],
       "market": {
-        "ml_home": 208.0,
-        "ml_away": -252.0,
-        "spread_home": 5.5,
+        "ml_home": 194.0,
+        "ml_away": -234.0,
+        "spread_home": 4.5,
         "total_points": 46.5,
         "provider": "Draft Kings"
       }
@@ -2213,15 +2030,15 @@
       "away_name": "Detroit Lions",
       "neutral_site": false,
       "venue": "Soldier Field",
-      "p_home": 0.588025,
+      "p_home": 0.588051,
       "p_tie": 0.003942,
-      "p_away": 0.408033,
-      "exp_margin": 3.178,
-      "exp_total": 47.69,
-      "exp_home_score": 25.43,
-      "exp_away_score": 22.25,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "p_away": 0.408007,
+      "exp_margin": 3.177,
+      "exp_total": 47.71,
+      "exp_home_score": 25.45,
+      "exp_away_score": 22.27,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -2247,117 +2064,111 @@
           0.02141,
           0.00673,
           0.01728,
-          0.04043,
-          0.0289,
+          0.04042,
+          0.02889,
           0.01823,
           0.02762,
-          0.06994,
+          0.06993,
           0.02114,
           0.02183,
           0.00394,
           0.02267,
           0.02381,
-          0.08336,
-          0.02572,
+          0.08334,
+          0.02571,
           0.02124,
           0.03666,
-          0.04989,
-          0.02351,
+          0.05005,
+          0.0235,
           0.01098,
-          0.03488,
+          0.03487,
           0.01444,
-          0.01254,
-          0.01629,
+          0.01253,
+          0.01628,
           0.02953,
           0.01031,
           0.01199,
-          0.02083,
+          0.02082,
           0.01408,
-          0.00749,
+          0.00748,
           0.01381,
           0.01628,
           0.00754,
           0.00766,
-          0.01242,
+          0.01241,
           0.00728,
           0.00573,
-          0.00684,
+          0.00683,
           0.00858
         ],
-        "outside": 0.04096
+        "outside": 0.04094
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.18251,
+          "home_cover": 0.18244,
           "push": 0.02953,
-          "away_cover": 0.78795
+          "away_cover": 0.78803
         },
         {
           "line": -10.0,
-          "home_cover": 0.25531,
-          "push": 0.03488,
-          "away_cover": 0.70981
+          "home_cover": 0.25522,
+          "push": 0.03487,
+          "away_cover": 0.7099
         },
         {
           "line": -7.0,
-          "home_cover": 0.32467,
-          "push": 0.04989,
-          "away_cover": 0.62544
+          "home_cover": 0.32457,
+          "push": 0.05005,
+          "away_cover": 0.62538
         },
         {
           "line": -6.0,
-          "home_cover": 0.37456,
+          "home_cover": 0.37462,
           "push": 0.03666,
-          "away_cover": 0.58877
-        },
-        {
-          "line": -5.5,
-          "home_cover": 0.41123,
-          "push": 0.0,
-          "away_cover": 0.58877
+          "away_cover": 0.58872
         },
         {
           "line": -4.0,
-          "home_cover": 0.43247,
-          "push": 0.02572,
-          "away_cover": 0.54181
+          "home_cover": 0.43252,
+          "push": 0.02571,
+          "away_cover": 0.54177
         },
         {
           "line": -3.0,
-          "home_cover": 0.45819,
-          "push": 0.08336,
-          "away_cover": 0.45846
+          "home_cover": 0.45823,
+          "push": 0.08334,
+          "away_cover": 0.45842
         },
         {
           "line": 0.0,
-          "home_cover": 0.58802,
+          "home_cover": 0.58805,
           "push": 0.00394,
-          "away_cover": 0.40803
+          "away_cover": 0.40801
         },
         {
           "line": 3.0,
-          "home_cover": 0.63493,
-          "push": 0.06994,
-          "away_cover": 0.29513
+          "home_cover": 0.63496,
+          "push": 0.06993,
+          "away_cover": 0.29511
         },
         {
           "line": 4.0,
-          "home_cover": 0.70487,
+          "home_cover": 0.70489,
           "push": 0.02762,
-          "away_cover": 0.26751
+          "away_cover": 0.26749
         },
         {
           "line": 6.0,
-          "home_cover": 0.75073,
-          "push": 0.0289,
-          "away_cover": 0.22038
+          "home_cover": 0.75074,
+          "push": 0.02889,
+          "away_cover": 0.22037
         },
         {
           "line": 7.0,
-          "home_cover": 0.77962,
-          "push": 0.04043,
-          "away_cover": 0.17995
+          "home_cover": 0.77963,
+          "push": 0.04042,
+          "away_cover": 0.17994
         },
         {
           "line": 10.0,
@@ -2373,9 +2184,9 @@
         }
       ],
       "market": {
-        "ml_home": -239.0,
-        "ml_away": 198.0,
-        "spread_home": -5.5,
+        "ml_home": -233.0,
+        "ml_away": 194.0,
+        "spread_home": -6.0,
         "total_points": 49.5,
         "provider": "Draft Kings"
       }
@@ -2396,15 +2207,15 @@
       "away_name": "Philadelphia Eagles",
       "neutral_site": false,
       "venue": "Levi's Stadium",
-      "p_home": 0.874904,
+      "p_home": 0.874936,
       "p_tie": 0.002044,
-      "p_away": 0.123052,
+      "p_away": 0.12302,
       "exp_margin": 15.789,
-      "exp_total": 46.73,
+      "exp_total": 46.74,
       "exp_home_score": 31.26,
-      "exp_away_score": 15.47,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "exp_away_score": 15.48,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -2423,143 +2234,143 @@
           0.00201,
           0.00146,
           0.00119,
-          0.0038,
+          0.00379,
           0.00211,
           0.00145,
           0.00254,
           0.00552,
           0.00186,
           0.00512,
-          0.01286,
+          0.01285,
           0.00985,
           0.00667,
           0.01083,
-          0.02941,
+          0.0294,
           0.00953,
-          0.01056,
+          0.01055,
           0.00204,
-          0.01261,
+          0.0126,
           0.0142,
-          0.0533,
-          0.01764,
+          0.05329,
+          0.01763,
           0.01562,
           0.02891,
-          0.04219,
-          0.02132,
-          0.01068,
+          0.04233,
+          0.02131,
+          0.01067,
           0.03637,
           0.01615,
           0.01503,
           0.02094,
-          0.04073,
+          0.04072,
           0.01524,
           0.01901,
           0.03542,
-          0.02568,
+          0.02567,
           0.01464,
           0.02897,
-          0.03662,
+          0.03661,
           0.01818,
           0.01982,
           0.03444,
           0.02165,
           0.01828,
           0.02338,
-          0.03148
+          0.03147
         ],
-        "outside": 0.18689
+        "outside": 0.18687
       },
       "spread_surface": [
         {
-          "line": -16.5,
-          "home_cover": 0.49496,
+          "line": -15.5,
+          "home_cover": 0.51392,
           "push": 0.0,
-          "away_cover": 0.50504
+          "away_cover": 0.48608
         },
         {
           "line": -14.0,
-          "home_cover": 0.52922,
-          "push": 0.04073,
-          "away_cover": 0.43005
+          "home_cover": 0.52916,
+          "push": 0.04072,
+          "away_cover": 0.43012
         },
         {
           "line": -10.0,
-          "home_cover": 0.62207,
+          "home_cover": 0.622,
           "push": 0.03637,
-          "away_cover": 0.34156
+          "away_cover": 0.34163
         },
         {
           "line": -7.0,
-          "home_cover": 0.69044,
-          "push": 0.04219,
-          "away_cover": 0.26737
+          "home_cover": 0.69036,
+          "push": 0.04233,
+          "away_cover": 0.26732
         },
         {
           "line": -6.0,
-          "home_cover": 0.73263,
+          "home_cover": 0.73268,
           "push": 0.02891,
-          "away_cover": 0.23846
+          "away_cover": 0.23841
         },
         {
           "line": -4.0,
-          "home_cover": 0.77716,
-          "push": 0.01764,
-          "away_cover": 0.20521
+          "home_cover": 0.77721,
+          "push": 0.01763,
+          "away_cover": 0.20516
         },
         {
           "line": -3.0,
-          "home_cover": 0.79479,
-          "push": 0.0533,
-          "away_cover": 0.1519
+          "home_cover": 0.79484,
+          "push": 0.05329,
+          "away_cover": 0.15186
         },
         {
           "line": 0.0,
-          "home_cover": 0.8749,
+          "home_cover": 0.87494,
           "push": 0.00204,
-          "away_cover": 0.12305
+          "away_cover": 0.12302
         },
         {
           "line": 3.0,
-          "home_cover": 0.89704,
-          "push": 0.02941,
-          "away_cover": 0.07355
+          "home_cover": 0.89706,
+          "push": 0.0294,
+          "away_cover": 0.07353
         },
         {
           "line": 4.0,
-          "home_cover": 0.92645,
+          "home_cover": 0.92647,
           "push": 0.01083,
-          "away_cover": 0.06272
+          "away_cover": 0.0627
         },
         {
           "line": 6.0,
-          "home_cover": 0.94394,
+          "home_cover": 0.94396,
           "push": 0.00985,
-          "away_cover": 0.0462
+          "away_cover": 0.04619
         },
         {
           "line": 7.0,
-          "home_cover": 0.9538,
-          "push": 0.01286,
-          "away_cover": 0.03335
+          "home_cover": 0.95381,
+          "push": 0.01285,
+          "away_cover": 0.03334
         },
         {
           "line": 10.0,
-          "home_cover": 0.97364,
+          "home_cover": 0.97365,
           "push": 0.00552,
-          "away_cover": 0.02084
+          "away_cover": 0.02083
         },
         {
           "line": 14.0,
           "home_cover": 0.98527,
-          "push": 0.0038,
-          "away_cover": 0.01094
+          "push": 0.00379,
+          "away_cover": 0.01093
         }
       ],
       "market": {
-        "ml_home": -1800.0,
-        "ml_away": 970.0,
-        "spread_home": -16.5,
-        "total_points": 41.5,
+        "ml_home": -1340.0,
+        "ml_away": 800.0,
+        "spread_home": -15.5,
+        "total_points": 38.5,
         "provider": "Draft Kings"
       }
     },
@@ -2579,15 +2390,15 @@
       "away_name": "Denver Broncos",
       "neutral_site": false,
       "venue": "Gillette Stadium",
-      "p_home": 0.446121,
-      "p_tie": 0.00401,
-      "p_away": 0.549869,
+      "p_home": 0.44617,
+      "p_tie": 0.004009,
+      "p_away": 0.54982,
       "exp_margin": -1.795,
       "exp_total": 45.44,
       "exp_home_score": 21.82,
       "exp_away_score": 23.62,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -2598,12 +2409,12 @@
           0.00634,
           0.01156,
           0.00793,
-          0.00639,
+          0.00638,
           0.01448,
           0.01079,
           0.00739,
           0.0135,
-          0.02064,
+          0.02063,
           0.01359,
           0.01005,
           0.02911,
@@ -2616,131 +2427,131 @@
           0.04986,
           0.03467,
           0.02128,
-          0.03137,
+          0.03136,
           0.07726,
           0.02272,
           0.02282,
           0.00401,
           0.02243,
           0.02292,
-          0.07806,
-          0.02343,
-          0.01883,
-          0.03161,
-          0.04184,
+          0.07805,
+          0.02342,
+          0.01882,
+          0.0316,
+          0.04198,
           0.01918,
           0.00871,
-          0.02694,
+          0.02693,
           0.01085,
           0.00916,
           0.01158,
-          0.02043,
-          0.00694,
+          0.02042,
+          0.00693,
           0.00785,
           0.01326,
           0.00872,
           0.00451,
           0.0081,
-          0.00929,
+          0.00928,
           0.00418,
           0.00414,
           0.00652,
           0.00372,
           0.00285,
-          0.00331,
+          0.0033,
           0.00404
         ],
-        "outside": 0.03641
+        "outside": 0.0364
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.10016,
-          "push": 0.02043,
-          "away_cover": 0.87941
+          "home_cover": 0.10013,
+          "push": 0.02042,
+          "away_cover": 0.87945
         },
         {
           "line": -10.0,
-          "home_cover": 0.15217,
-          "push": 0.02694,
-          "away_cover": 0.82089
+          "home_cover": 0.15213,
+          "push": 0.02693,
+          "away_cover": 0.82094
         },
         {
           "line": -7.0,
-          "home_cover": 0.207,
-          "push": 0.04184,
-          "away_cover": 0.75115
+          "home_cover": 0.20695,
+          "push": 0.04198,
+          "away_cover": 0.75107
         },
         {
           "line": -6.0,
-          "home_cover": 0.24885,
-          "push": 0.03161,
-          "away_cover": 0.71954
+          "home_cover": 0.24893,
+          "push": 0.0316,
+          "away_cover": 0.71947
         },
         {
           "line": -4.0,
-          "home_cover": 0.29928,
-          "push": 0.02343,
-          "away_cover": 0.67729
+          "home_cover": 0.29935,
+          "push": 0.02342,
+          "away_cover": 0.67722
         },
         {
           "line": -3.0,
-          "home_cover": 0.32271,
-          "push": 0.07806,
-          "away_cover": 0.59923
+          "home_cover": 0.32278,
+          "push": 0.07805,
+          "away_cover": 0.59918
         },
         {
           "line": 0.0,
-          "home_cover": 0.44612,
+          "home_cover": 0.44617,
           "push": 0.00401,
-          "away_cover": 0.54987
+          "away_cover": 0.54982
         },
         {
           "line": 2.5,
-          "home_cover": 0.49567,
+          "home_cover": 0.49571,
           "push": 0.0,
-          "away_cover": 0.50433
+          "away_cover": 0.50429
         },
         {
           "line": 3.0,
-          "home_cover": 0.49567,
+          "home_cover": 0.49571,
           "push": 0.07726,
-          "away_cover": 0.42706
+          "away_cover": 0.42703
         },
         {
           "line": 4.0,
-          "home_cover": 0.57294,
-          "push": 0.03137,
-          "away_cover": 0.3957
+          "home_cover": 0.57297,
+          "push": 0.03136,
+          "away_cover": 0.39567
         },
         {
           "line": 6.0,
-          "home_cover": 0.62559,
+          "home_cover": 0.62562,
           "push": 0.03467,
-          "away_cover": 0.33974
+          "away_cover": 0.33971
         },
         {
           "line": 7.0,
-          "home_cover": 0.66026,
+          "home_cover": 0.66029,
           "push": 0.04986,
-          "away_cover": 0.28988
+          "away_cover": 0.28985
         },
         {
           "line": 10.0,
-          "home_cover": 0.74081,
+          "home_cover": 0.74083,
           "push": 0.02868,
-          "away_cover": 0.23051
+          "away_cover": 0.23049
         },
         {
           "line": 14.0,
-          "home_cover": 0.80792,
+          "home_cover": 0.80794,
           "push": 0.02911,
-          "away_cover": 0.16297
+          "away_cover": 0.16295
         }
       ],
       "market": {
-        "ml_home": 120.0,
-        "ml_away": -142.0,
+        "ml_home": 125.0,
+        "ml_away": -148.0,
         "spread_home": 2.5,
         "total_points": 38.5,
         "provider": "Draft Kings"
@@ -2762,15 +2573,15 @@
       "away_name": "Houston Texans",
       "neutral_site": false,
       "venue": "Lambeau Field",
-      "p_home": 0.58849,
+      "p_home": 0.588541,
       "p_tie": 0.003941,
-      "p_away": 0.407568,
-      "exp_margin": 3.195,
-      "exp_total": 46.5,
+      "p_away": 0.407518,
+      "exp_margin": 3.194,
+      "exp_total": 46.51,
       "exp_home_score": 24.85,
-      "exp_away_score": 21.65,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "exp_away_score": 21.66,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -2782,7 +2593,7 @@
           0.00585,
           0.00413,
           0.00342,
-          0.00797,
+          0.00796,
           0.0061,
           0.0043,
           0.00807,
@@ -2793,137 +2604,137 @@
           0.01009,
           0.00647,
           0.01055,
-          0.02139,
+          0.02138,
           0.00673,
           0.01726,
-          0.04039,
+          0.04038,
           0.02887,
           0.01822,
           0.0276,
-          0.0699,
+          0.06989,
           0.02113,
           0.02182,
           0.00394,
-          0.02267,
+          0.02266,
           0.02381,
-          0.08336,
-          0.02572,
-          0.02125,
+          0.08334,
+          0.02571,
+          0.02124,
           0.03667,
-          0.04991,
-          0.02352,
+          0.05007,
+          0.02351,
           0.01098,
           0.0349,
           0.01445,
-          0.01255,
+          0.01254,
           0.0163,
           0.02956,
           0.01032,
           0.012,
-          0.02086,
+          0.02085,
           0.0141,
           0.0075,
-          0.01384,
+          0.01383,
           0.01631,
           0.00755,
           0.00768,
           0.01244,
-          0.0073,
-          0.00575,
+          0.00729,
+          0.00574,
           0.00685,
           0.0086
         ],
-        "outside": 0.04102
+        "outside": 0.04101
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.18285,
+          "home_cover": 0.18279,
           "push": 0.02956,
-          "away_cover": 0.78759
+          "away_cover": 0.78765
         },
         {
           "line": -10.0,
-          "home_cover": 0.25571,
+          "home_cover": 0.25564,
           "push": 0.0349,
-          "away_cover": 0.70939
+          "away_cover": 0.70946
         },
         {
           "line": -7.0,
-          "home_cover": 0.32511,
-          "push": 0.04991,
-          "away_cover": 0.62498
+          "home_cover": 0.32503,
+          "push": 0.05007,
+          "away_cover": 0.6249
         },
         {
           "line": -6.0,
-          "home_cover": 0.37502,
+          "home_cover": 0.3751,
           "push": 0.03667,
-          "away_cover": 0.58831
+          "away_cover": 0.58823
         },
         {
           "line": -4.0,
-          "home_cover": 0.43294,
-          "push": 0.02572,
-          "away_cover": 0.54134
+          "home_cover": 0.43301,
+          "push": 0.02571,
+          "away_cover": 0.54127
         },
         {
           "line": -3.5,
-          "home_cover": 0.45866,
+          "home_cover": 0.45873,
           "push": 0.0,
-          "away_cover": 0.54134
+          "away_cover": 0.54127
         },
         {
           "line": -3.0,
-          "home_cover": 0.45866,
-          "push": 0.08336,
-          "away_cover": 0.45798
+          "home_cover": 0.45873,
+          "push": 0.08334,
+          "away_cover": 0.45793
         },
         {
           "line": 0.0,
-          "home_cover": 0.58849,
+          "home_cover": 0.58854,
           "push": 0.00394,
-          "away_cover": 0.40757
+          "away_cover": 0.40752
         },
         {
           "line": 3.0,
-          "home_cover": 0.63538,
-          "push": 0.0699,
-          "away_cover": 0.29472
+          "home_cover": 0.63543,
+          "push": 0.06989,
+          "away_cover": 0.29468
         },
         {
           "line": 4.0,
-          "home_cover": 0.70528,
+          "home_cover": 0.70532,
           "push": 0.0276,
-          "away_cover": 0.26712
+          "away_cover": 0.26708
         },
         {
           "line": 6.0,
-          "home_cover": 0.7511,
+          "home_cover": 0.75113,
           "push": 0.02887,
-          "away_cover": 0.22002
+          "away_cover": 0.22
         },
         {
           "line": 7.0,
-          "home_cover": 0.77998,
-          "push": 0.04039,
-          "away_cover": 0.17963
+          "home_cover": 0.78,
+          "push": 0.04038,
+          "away_cover": 0.17961
         },
         {
           "line": 10.0,
-          "home_cover": 0.84436,
-          "push": 0.02139,
-          "away_cover": 0.13426
+          "home_cover": 0.84438,
+          "push": 0.02138,
+          "away_cover": 0.13424
         },
         {
           "line": 14.0,
-          "home_cover": 0.89285,
+          "home_cover": 0.89287,
           "push": 0.01943,
-          "away_cover": 0.08771
+          "away_cover": 0.0877
         }
       ],
       "market": {
-        "ml_home": -173.0,
-        "ml_away": 146.0,
+        "ml_home": -180.0,
+        "ml_away": 151.0,
         "spread_home": -3.5,
         "total_points": 41.5,
         "provider": "Draft Kings"
@@ -2945,15 +2756,15 @@
       "away_name": "Atlanta Falcons",
       "neutral_site": false,
       "venue": "Bank of America Stadium",
-      "p_home": 0.794862,
+      "p_home": 0.794889,
       "p_tie": 0.002846,
-      "p_away": 0.202292,
-      "exp_margin": 11.413,
-      "exp_total": 43.78,
-      "exp_home_score": 27.6,
-      "exp_away_score": 16.19,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "p_away": 0.202266,
+      "exp_margin": 11.412,
+      "exp_total": 43.81,
+      "exp_home_score": 27.61,
+      "exp_away_score": 16.2,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -2979,117 +2790,117 @@
           0.00979,
           0.00322,
           0.00866,
-          0.02121,
+          0.0212,
           0.01586,
           0.01048,
           0.01661,
-          0.04403,
+          0.04402,
           0.01393,
           0.01505,
           0.00285,
           0.01713,
           0.01883,
-          0.069,
+          0.06899,
           0.02228,
           0.01926,
-          0.0348,
-          0.04956,
+          0.03479,
+          0.04972,
           0.02444,
           0.01195,
           0.03973,
           0.01722,
           0.01564,
           0.02127,
-          0.04038,
+          0.04037,
           0.01475,
           0.01796,
           0.03265,
           0.0231,
-          0.01286,
+          0.01285,
           0.02483,
-          0.03064,
+          0.03063,
           0.01484,
-          0.0158,
+          0.01579,
           0.02679,
           0.01644,
           0.01355,
-          0.01692,
+          0.01691,
           0.02222
         ],
-        "outside": 0.11153
+        "outside": 0.11149
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.39337,
-          "push": 0.04038,
-          "away_cover": 0.56625
+          "home_cover": 0.39328,
+          "push": 0.04037,
+          "away_cover": 0.56635
         },
         {
           "line": -10.0,
-          "home_cover": 0.48788,
+          "home_cover": 0.48778,
           "push": 0.03973,
-          "away_cover": 0.47239
+          "away_cover": 0.47249
         },
         {
           "line": -7.0,
-          "home_cover": 0.564,
-          "push": 0.04956,
-          "away_cover": 0.38644
+          "home_cover": 0.56389,
+          "push": 0.04972,
+          "away_cover": 0.38639
         },
         {
           "line": -6.0,
-          "home_cover": 0.61356,
-          "push": 0.0348,
-          "away_cover": 0.35164
+          "home_cover": 0.61361,
+          "push": 0.03479,
+          "away_cover": 0.35159
         },
         {
           "line": -4.0,
-          "home_cover": 0.66763,
+          "home_cover": 0.66767,
           "push": 0.02228,
-          "away_cover": 0.31009
+          "away_cover": 0.31005
         },
         {
           "line": -3.0,
-          "home_cover": 0.68991,
-          "push": 0.069,
-          "away_cover": 0.2411
+          "home_cover": 0.68995,
+          "push": 0.06899,
+          "away_cover": 0.24107
         },
         {
           "line": 0.0,
-          "home_cover": 0.79486,
+          "home_cover": 0.79489,
           "push": 0.00285,
-          "away_cover": 0.20229
+          "away_cover": 0.20227
         },
         {
           "line": 3.0,
-          "home_cover": 0.82669,
-          "push": 0.04403,
-          "away_cover": 0.12928
+          "home_cover": 0.82671,
+          "push": 0.04402,
+          "away_cover": 0.12926
         },
         {
           "line": 4.0,
-          "home_cover": 0.87072,
+          "home_cover": 0.87074,
           "push": 0.01661,
-          "away_cover": 0.11267
+          "away_cover": 0.11265
         },
         {
           "line": 6.0,
-          "home_cover": 0.89781,
+          "home_cover": 0.89783,
           "push": 0.01586,
-          "away_cover": 0.08632
+          "away_cover": 0.08631
         },
         {
           "line": 7.0,
-          "home_cover": 0.91368,
-          "push": 0.02121,
-          "away_cover": 0.06512
+          "home_cover": 0.91369,
+          "push": 0.0212,
+          "away_cover": 0.06511
         },
         {
           "line": 10.0,
-          "home_cover": 0.94677,
+          "home_cover": 0.94678,
           "push": 0.00979,
-          "away_cover": 0.04344
+          "away_cover": 0.04343
         },
         {
           "line": 14.0,
@@ -3122,15 +2933,15 @@
       "away_name": "Chicago Bears",
       "neutral_site": false,
       "venue": "U.S. Bank Stadium",
-      "p_home": 0.434239,
+      "p_home": 0.434268,
       "p_tie": 0.003991,
-      "p_away": 0.56177,
+      "p_away": 0.561741,
       "exp_margin": -2.214,
-      "exp_total": 44.58,
-      "exp_home_score": 21.18,
-      "exp_away_score": 23.4,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "exp_total": 44.6,
+      "exp_home_score": 21.19,
+      "exp_away_score": 23.41,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -3156,110 +2967,110 @@
           0.02922,
           0.00892,
           0.02222,
-          0.05045,
-          0.035,
+          0.05044,
+          0.03499,
           0.02143,
           0.03151,
           0.07744,
           0.02272,
           0.02277,
           0.00399,
-          0.02228,
+          0.02227,
           0.02271,
-          0.07716,
+          0.07715,
           0.0231,
           0.01852,
-          0.03103,
-          0.04098,
+          0.03102,
+          0.04111,
           0.01874,
           0.00849,
-          0.0262,
-          0.01053,
+          0.02619,
+          0.01052,
           0.00887,
           0.01118,
           0.01968,
           0.00667,
-          0.00753,
+          0.00752,
           0.01269,
-          0.00833,
+          0.00832,
           0.0043,
-          0.0077,
+          0.00769,
           0.0088,
-          0.00396,
+          0.00395,
           0.0039,
           0.00614,
           0.00349,
           0.00267,
           0.00309,
-          0.00377
+          0.00376
         ],
-        "outside": 0.03721
+        "outside": 0.0372
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.09477,
+          "home_cover": 0.09473,
           "push": 0.01968,
-          "away_cover": 0.88555
+          "away_cover": 0.8856
         },
         {
           "line": -10.0,
-          "home_cover": 0.14503,
-          "push": 0.0262,
-          "away_cover": 0.82878
+          "home_cover": 0.14497,
+          "push": 0.02619,
+          "away_cover": 0.82884
         },
         {
           "line": -7.0,
-          "home_cover": 0.19846,
-          "push": 0.04098,
-          "away_cover": 0.76056
+          "home_cover": 0.19839,
+          "push": 0.04111,
+          "away_cover": 0.7605
         },
         {
           "line": -6.0,
-          "home_cover": 0.23944,
-          "push": 0.03103,
-          "away_cover": 0.72953
+          "home_cover": 0.2395,
+          "push": 0.03102,
+          "away_cover": 0.72948
         },
         {
           "line": -4.0,
-          "home_cover": 0.28899,
+          "home_cover": 0.28904,
           "push": 0.0231,
-          "away_cover": 0.6879
+          "away_cover": 0.68786
         },
         {
           "line": -3.0,
-          "home_cover": 0.3121,
-          "push": 0.07716,
-          "away_cover": 0.61075
+          "home_cover": 0.31214,
+          "push": 0.07715,
+          "away_cover": 0.61071
         },
         {
           "line": 0.0,
-          "home_cover": 0.43424,
+          "home_cover": 0.43427,
           "push": 0.00399,
-          "away_cover": 0.56177
+          "away_cover": 0.56174
         },
         {
           "line": 3.0,
-          "home_cover": 0.48372,
+          "home_cover": 0.48374,
           "push": 0.07744,
-          "away_cover": 0.43884
+          "away_cover": 0.43882
         },
         {
           "line": 4.0,
-          "home_cover": 0.56116,
+          "home_cover": 0.56118,
           "push": 0.03151,
-          "away_cover": 0.40733
+          "away_cover": 0.40731
         },
         {
           "line": 6.0,
-          "home_cover": 0.61411,
-          "push": 0.035,
-          "away_cover": 0.3509
+          "home_cover": 0.61412,
+          "push": 0.03499,
+          "away_cover": 0.35089
         },
         {
           "line": 7.0,
-          "home_cover": 0.6491,
-          "push": 0.05045,
+          "home_cover": 0.64911,
+          "push": 0.05044,
           "away_cover": 0.30045
         },
         {
@@ -3299,157 +3110,157 @@
       "away_name": "Cleveland Browns",
       "neutral_site": false,
       "venue": "Paycor Stadium",
-      "p_home": 0.686762,
-      "p_tie": 0.003576,
-      "p_away": 0.309662,
-      "exp_margin": 6.825,
-      "exp_total": 44.16,
-      "exp_home_score": 25.49,
-      "exp_away_score": 18.67,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "p_home": 0.691604,
+      "p_tie": 0.00355,
+      "p_away": 0.304845,
+      "exp_margin": 7.011,
+      "exp_total": 44.25,
+      "exp_home_score": 25.63,
+      "exp_away_score": 18.62,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
         "p": [
-          0.00178,
-          0.0013,
-          0.00097,
-          0.00171,
-          0.00328,
-          0.00236,
-          0.00199,
-          0.00474,
-          0.0037,
-          0.00266,
-          0.0051,
-          0.00817,
-          0.00564,
-          0.00438,
-          0.0133,
-          0.00705,
-          0.00461,
-          0.00767,
-          0.01587,
-          0.00509,
-          0.01333,
-          0.03183,
-          0.02322,
-          0.01495,
-          0.02311,
-          0.0597,
-          0.01841,
-          0.0194,
-          0.00358,
-          0.02098,
-          0.02249,
-          0.08033,
-          0.02529,
-          0.02132,
-          0.03754,
-          0.05212,
-          0.02506,
-          0.01194,
-          0.03872,
-          0.01636,
-          0.01449,
-          0.01921,
-          0.03554,
-          0.01266,
-          0.01502,
-          0.02663,
-          0.01837,
-          0.00997,
-          0.01877,
-          0.02257,
-          0.01066,
-          0.01106,
-          0.01829,
-          0.01094,
-          0.00879,
-          0.0107,
-          0.01371
+          0.00172,
+          0.00125,
+          0.00094,
+          0.00166,
+          0.00317,
+          0.00229,
+          0.00193,
+          0.0046,
+          0.0036,
+          0.00259,
+          0.00497,
+          0.00797,
+          0.00551,
+          0.00428,
+          0.01302,
+          0.00691,
+          0.00452,
+          0.00753,
+          0.01559,
+          0.00501,
+          0.01313,
+          0.03138,
+          0.02291,
+          0.01477,
+          0.02285,
+          0.0591,
+          0.01825,
+          0.01924,
+          0.00355,
+          0.02085,
+          0.02237,
+          0.08,
+          0.02521,
+          0.02127,
+          0.0375,
+          0.0523,
+          0.02509,
+          0.01197,
+          0.03884,
+          0.01643,
+          0.01457,
+          0.01933,
+          0.0358,
+          0.01276,
+          0.01517,
+          0.02691,
+          0.01858,
+          0.01009,
+          0.01902,
+          0.0229,
+          0.01083,
+          0.01125,
+          0.01862,
+          0.01115,
+          0.00897,
+          0.01092,
+          0.01401
         ],
-        "outside": 0.06158
+        "outside": 0.06305
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.26539,
-          "push": 0.03554,
-          "away_cover": 0.69906
+          "home_cover": 0.27006,
+          "push": 0.0358,
+          "away_cover": 0.69414
         },
         {
           "line": -10.0,
-          "home_cover": 0.35099,
-          "push": 0.03872,
-          "away_cover": 0.61029
+          "home_cover": 0.35618,
+          "push": 0.03884,
+          "away_cover": 0.60497
         },
         {
           "line": -7.0,
-          "home_cover": 0.42671,
-          "push": 0.05212,
-          "away_cover": 0.52117
+          "home_cover": 0.43208,
+          "push": 0.0523,
+          "away_cover": 0.51561
         },
         {
           "line": -6.0,
-          "home_cover": 0.47883,
-          "push": 0.03754,
-          "away_cover": 0.48363
+          "home_cover": 0.48439,
+          "push": 0.0375,
+          "away_cover": 0.47811
         },
         {
           "line": -4.0,
-          "home_cover": 0.53768,
-          "push": 0.02529,
-          "away_cover": 0.43703
+          "home_cover": 0.54316,
+          "push": 0.02521,
+          "away_cover": 0.43163
         },
         {
           "line": -3.0,
-          "home_cover": 0.56297,
-          "push": 0.08033,
-          "away_cover": 0.3567
+          "home_cover": 0.56837,
+          "push": 0.08,
+          "away_cover": 0.35162
         },
         {
           "line": 0.0,
-          "home_cover": 0.68676,
-          "push": 0.00358,
-          "away_cover": 0.30966
+          "home_cover": 0.6916,
+          "push": 0.00355,
+          "away_cover": 0.30485
         },
         {
           "line": 3.0,
-          "home_cover": 0.72815,
-          "push": 0.0597,
-          "away_cover": 0.21215
+          "home_cover": 0.73264,
+          "push": 0.0591,
+          "away_cover": 0.20826
         },
         {
           "line": 4.0,
-          "home_cover": 0.78785,
-          "push": 0.02311,
-          "away_cover": 0.18904
+          "home_cover": 0.79174,
+          "push": 0.02285,
+          "away_cover": 0.18541
         },
         {
           "line": 6.0,
-          "home_cover": 0.82591,
-          "push": 0.02322,
-          "away_cover": 0.15087
+          "home_cover": 0.82936,
+          "push": 0.02291,
+          "away_cover": 0.14774
         },
         {
           "line": 7.0,
-          "home_cover": 0.84913,
-          "push": 0.03183,
-          "away_cover": 0.11904
+          "home_cover": 0.85226,
+          "push": 0.03138,
+          "away_cover": 0.11636
         },
         {
           "line": 10.0,
-          "home_cover": 0.89938,
-          "push": 0.01587,
-          "away_cover": 0.08475
+          "home_cover": 0.90178,
+          "push": 0.01559,
+          "away_cover": 0.08262
         },
         {
           "line": 14.0,
-          "home_cover": 0.93458,
-          "push": 0.0133,
-          "away_cover": 0.05211
+          "home_cover": 0.93634,
+          "push": 0.01302,
+          "away_cover": 0.05064
         }
       ],
       "market": {
@@ -3476,15 +3287,15 @@
       "away_name": "Dallas Cowboys",
       "neutral_site": false,
       "venue": "Northwest Stadium",
-      "p_home": 0.639083,
+      "p_home": 0.639116,
       "p_tie": 0.003786,
-      "p_away": 0.35713,
-      "exp_margin": 5.025,
-      "exp_total": 46.42,
-      "exp_home_score": 25.72,
-      "exp_away_score": 20.7,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "p_away": 0.357098,
+      "exp_margin": 5.024,
+      "exp_total": 46.44,
+      "exp_home_score": 25.73,
+      "exp_away_score": 20.71,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -3496,7 +3307,7 @@
           0.00441,
           0.00314,
           0.00263,
-          0.00619,
+          0.00618,
           0.00479,
           0.0034,
           0.00646,
@@ -3513,118 +3324,118 @@
           0.03614,
           0.0261,
           0.01664,
-          0.02547,
+          0.02546,
           0.06514,
           0.01989,
           0.02075,
           0.00379,
-          0.022,
+          0.02199,
           0.02334,
-          0.08256,
+          0.08255,
           0.02573,
-          0.02148,
+          0.02147,
           0.03744,
-          0.05148,
+          0.05164,
           0.0245,
           0.01156,
-          0.03711,
+          0.0371,
           0.01552,
           0.01361,
-          0.01787,
-          0.03274,
+          0.01786,
+          0.03273,
           0.01154,
           0.01356,
-          0.02381,
-          0.01626,
+          0.0238,
+          0.01625,
           0.00873,
           0.01628,
-          0.01939,
+          0.01938,
           0.00907,
           0.00931,
-          0.01525,
+          0.01524,
           0.00903,
-          0.00719,
-          0.00866,
+          0.00718,
+          0.00865,
           0.01098
         ],
-        "outside": 0.04946
+        "outside": 0.04944
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.22215,
-          "push": 0.03274,
-          "away_cover": 0.74512
+          "home_cover": 0.22207,
+          "push": 0.03273,
+          "away_cover": 0.7452
         },
         {
           "line": -10.0,
-          "home_cover": 0.30189,
-          "push": 0.03711,
-          "away_cover": 0.661
+          "home_cover": 0.3018,
+          "push": 0.0371,
+          "away_cover": 0.6611
         },
         {
           "line": -7.0,
-          "home_cover": 0.37506,
-          "push": 0.05148,
-          "away_cover": 0.57346
+          "home_cover": 0.37496,
+          "push": 0.05164,
+          "away_cover": 0.5734
         },
         {
           "line": -6.0,
-          "home_cover": 0.42654,
+          "home_cover": 0.4266,
           "push": 0.03744,
-          "away_cover": 0.53602
+          "away_cover": 0.53596
         },
         {
           "line": -4.0,
-          "home_cover": 0.48546,
+          "home_cover": 0.48551,
           "push": 0.02573,
-          "away_cover": 0.48881
+          "away_cover": 0.48876
         },
         {
           "line": -3.0,
-          "home_cover": 0.51119,
-          "push": 0.08256,
-          "away_cover": 0.40626
+          "home_cover": 0.51124,
+          "push": 0.08255,
+          "away_cover": 0.40622
         },
         {
           "line": 0.0,
-          "home_cover": 0.63908,
+          "home_cover": 0.63912,
           "push": 0.00379,
-          "away_cover": 0.35713
+          "away_cover": 0.3571
         },
         {
           "line": 3.0,
-          "home_cover": 0.68351,
+          "home_cover": 0.68354,
           "push": 0.06514,
-          "away_cover": 0.25134
+          "away_cover": 0.25132
         },
         {
           "line": 4.0,
-          "home_cover": 0.74866,
-          "push": 0.02547,
-          "away_cover": 0.22588
+          "home_cover": 0.74868,
+          "push": 0.02546,
+          "away_cover": 0.22586
         },
         {
           "line": 6.0,
-          "home_cover": 0.79076,
+          "home_cover": 0.79078,
           "push": 0.0261,
-          "away_cover": 0.18314
+          "away_cover": 0.18313
         },
         {
           "line": 7.0,
-          "home_cover": 0.81686,
+          "home_cover": 0.81687,
           "push": 0.03614,
-          "away_cover": 0.147
+          "away_cover": 0.14698
         },
         {
           "line": 10.0,
-          "home_cover": 0.8742,
+          "home_cover": 0.87421,
           "push": 0.01856,
-          "away_cover": 0.10724
+          "away_cover": 0.10723
         },
         {
           "line": 14.0,
-          "home_cover": 0.91583,
+          "home_cover": 0.91584,
           "push": 0.0162,
           "away_cover": 0.06797
         }
@@ -3653,15 +3464,15 @@
       "away_name": "Detroit Lions",
       "neutral_site": false,
       "venue": "Lambeau Field",
-      "p_home": 0.416973,
-      "p_tie": 0.003958,
-      "p_away": 0.57907,
-      "exp_margin": -2.825,
-      "exp_total": 47.35,
-      "exp_home_score": 22.26,
+      "p_home": 0.417003,
+      "p_tie": 0.003957,
+      "p_away": 0.57904,
+      "exp_margin": -2.826,
+      "exp_total": 47.36,
+      "exp_home_score": 22.27,
       "exp_away_score": 25.09,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -3682,30 +3493,30 @@
           0.0108,
           0.03112,
           0.01563,
-          0.0097,
+          0.00969,
           0.01529,
           0.02997,
           0.00912,
           0.02264,
           0.05122,
           0.03541,
-          0.02162,
+          0.02161,
           0.03167,
-          0.07758,
+          0.07757,
           0.02268,
           0.02265,
           0.00396,
           0.02201,
-          0.02237,
-          0.07573,
+          0.02236,
+          0.07572,
           0.0226,
           0.01806,
-          0.03015,
-          0.03968,
+          0.03014,
+          0.03981,
           0.01808,
           0.00817,
-          0.02511,
-          0.01006,
+          0.0251,
+          0.01005,
           0.00844,
           0.01061,
           0.01861,
@@ -3713,7 +3524,7 @@
           0.00707,
           0.01188,
           0.00777,
-          0.004,
+          0.00399,
           0.00713,
           0.00813,
           0.00364,
@@ -3722,80 +3533,80 @@
           0.00318,
           0.00242,
           0.0028,
-          0.0034
+          0.00339
         ],
-        "outside": 0.0387
+        "outside": 0.03869
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.08728,
+          "home_cover": 0.08725,
           "push": 0.01861,
-          "away_cover": 0.8941
+          "away_cover": 0.89415
         },
         {
           "line": -10.0,
-          "home_cover": 0.13501,
-          "push": 0.02511,
-          "away_cover": 0.83988
+          "home_cover": 0.13496,
+          "push": 0.0251,
+          "away_cover": 0.83994
         },
         {
           "line": -7.0,
-          "home_cover": 0.18637,
-          "push": 0.03968,
-          "away_cover": 0.77395
+          "home_cover": 0.18631,
+          "push": 0.03981,
+          "away_cover": 0.77388
         },
         {
           "line": -6.0,
-          "home_cover": 0.22605,
-          "push": 0.03015,
-          "away_cover": 0.7438
+          "home_cover": 0.22612,
+          "push": 0.03014,
+          "away_cover": 0.74374
         },
         {
           "line": -4.0,
-          "home_cover": 0.27426,
+          "home_cover": 0.27431,
           "push": 0.0226,
-          "away_cover": 0.70314
+          "away_cover": 0.70309
         },
         {
           "line": -3.0,
-          "home_cover": 0.29686,
-          "push": 0.07573,
-          "away_cover": 0.62741
+          "home_cover": 0.29691,
+          "push": 0.07572,
+          "away_cover": 0.62737
         },
         {
           "line": 0.0,
-          "home_cover": 0.41697,
+          "home_cover": 0.417,
           "push": 0.00396,
-          "away_cover": 0.57907
+          "away_cover": 0.57904
         },
         {
           "line": 3.0,
-          "home_cover": 0.46626,
-          "push": 0.07758,
-          "away_cover": 0.45616
+          "home_cover": 0.46629,
+          "push": 0.07757,
+          "away_cover": 0.45614
         },
         {
           "line": 4.0,
-          "home_cover": 0.54384,
+          "home_cover": 0.54386,
           "push": 0.03167,
-          "away_cover": 0.42449
+          "away_cover": 0.42447
         },
         {
           "line": 6.0,
-          "home_cover": 0.59713,
+          "home_cover": 0.59714,
           "push": 0.03541,
-          "away_cover": 0.36746
+          "away_cover": 0.36745
         },
         {
           "line": 7.0,
-          "home_cover": 0.63254,
+          "home_cover": 0.63255,
           "push": 0.05122,
           "away_cover": 0.31623
         },
         {
           "line": 10.0,
-          "home_cover": 0.71552,
+          "home_cover": 0.71553,
           "push": 0.02997,
           "away_cover": 0.2545
         },
@@ -3830,27 +3641,27 @@
       "away_name": "Jacksonville Jaguars",
       "neutral_site": false,
       "venue": "Lucas Oil Stadium",
-      "p_home": 0.234019,
+      "p_home": 0.234026,
       "p_tie": 0.003089,
-      "p_away": 0.762892,
+      "p_away": 0.762885,
       "exp_margin": -9.942,
-      "exp_total": 44.02,
+      "exp_total": 44.03,
       "exp_home_score": 17.04,
-      "exp_away_score": 26.98,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "exp_away_score": 26.99,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
         "p": [
           0.02072,
-          0.01375,
+          0.01376,
           0.00936,
           0.01509,
-          0.0263,
+          0.02631,
           0.01726,
           0.01328,
-          0.02878,
+          0.02879,
           0.02051,
           0.01342,
           0.02344,
@@ -3864,29 +3675,29 @@
           0.0347,
           0.01015,
           0.02422,
-          0.05269,
+          0.05268,
           0.03502,
           0.02055,
-          0.02895,
+          0.02894,
           0.06815,
-          0.01916,
+          0.01915,
           0.01839,
           0.00309,
-          0.01652,
+          0.01651,
           0.01613,
-          0.05252,
-          0.01507,
+          0.05251,
+          0.01506,
           0.01157,
           0.01857,
-          0.0235,
-          0.0103,
+          0.02358,
+          0.01029,
           0.00447,
           0.01321,
           0.00509,
-          0.00411,
+          0.0041,
           0.00496,
-          0.00837,
-          0.00272,
+          0.00836,
+          0.00271,
           0.00294,
           0.00474,
           0.00298,
@@ -3901,48 +3712,48 @@
           0.00075,
           0.00088
         ],
-        "outside": 0.08707
+        "outside": 0.08706
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.02962,
-          "push": 0.00837,
-          "away_cover": 0.96201
+          "home_cover": 0.02961,
+          "push": 0.00836,
+          "away_cover": 0.96203
         },
         {
           "line": -10.0,
-          "home_cover": 0.05214,
+          "home_cover": 0.05212,
           "push": 0.01321,
-          "away_cover": 0.93464
+          "away_cover": 0.93467
         },
         {
           "line": -7.0,
-          "home_cover": 0.08013,
-          "push": 0.0235,
-          "away_cover": 0.89637
+          "home_cover": 0.08009,
+          "push": 0.02358,
+          "away_cover": 0.89633
         },
         {
           "line": -6.0,
-          "home_cover": 0.10363,
+          "home_cover": 0.10367,
           "push": 0.01857,
-          "away_cover": 0.8778
+          "away_cover": 0.87776
         },
         {
           "line": -4.0,
-          "home_cover": 0.13378,
-          "push": 0.01507,
-          "away_cover": 0.85115
+          "home_cover": 0.13381,
+          "push": 0.01506,
+          "away_cover": 0.85113
         },
         {
           "line": -3.0,
-          "home_cover": 0.14885,
-          "push": 0.05252,
-          "away_cover": 0.79863
+          "home_cover": 0.14887,
+          "push": 0.05251,
+          "away_cover": 0.79862
         },
         {
           "line": 0.0,
-          "home_cover": 0.23402,
+          "home_cover": 0.23403,
           "push": 0.00309,
           "away_cover": 0.76289
         },
@@ -3950,37 +3761,37 @@
           "line": 3.0,
           "home_cover": 0.27466,
           "push": 0.06815,
-          "away_cover": 0.65719
+          "away_cover": 0.6572
         },
         {
           "line": 4.0,
-          "home_cover": 0.34281,
-          "push": 0.02895,
-          "away_cover": 0.62824
+          "home_cover": 0.3428,
+          "push": 0.02894,
+          "away_cover": 0.62825
         },
         {
           "line": 6.0,
-          "home_cover": 0.3923,
+          "home_cover": 0.39229,
           "push": 0.03502,
-          "away_cover": 0.57268
+          "away_cover": 0.57269
         },
         {
           "line": 7.0,
-          "home_cover": 0.42732,
-          "push": 0.05269,
-          "away_cover": 0.51999
+          "home_cover": 0.42731,
+          "push": 0.05268,
+          "away_cover": 0.52001
         },
         {
           "line": 10.0,
-          "home_cover": 0.51438,
+          "home_cover": 0.51436,
           "push": 0.0347,
-          "away_cover": 0.45092
+          "away_cover": 0.45094
         },
         {
           "line": 14.0,
-          "home_cover": 0.60001,
+          "home_cover": 0.59999,
           "push": 0.04219,
-          "away_cover": 0.3578
+          "away_cover": 0.35782
         }
       ],
       "market": {
@@ -4007,15 +3818,15 @@
       "away_name": "Las Vegas Raiders",
       "neutral_site": false,
       "venue": "Arrowhead Stadium",
-      "p_home": 0.809257,
+      "p_home": 0.809282,
       "p_tie": 0.00272,
-      "p_away": 0.188023,
-      "exp_margin": 12.111,
-      "exp_total": 44.36,
-      "exp_home_score": 28.23,
-      "exp_away_score": 16.12,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "p_away": 0.187998,
+      "exp_margin": 12.11,
+      "exp_total": 44.38,
+      "exp_home_score": 28.25,
+      "exp_away_score": 16.14,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -4038,10 +3849,10 @@
           0.00366,
           0.00247,
           0.00423,
-          0.00901,
+          0.009,
           0.00298,
           0.00802,
-          0.01973,
+          0.01972,
           0.01481,
           0.00982,
           0.01563,
@@ -4050,114 +3861,114 @@
           0.01433,
           0.00272,
           0.01643,
-          0.01814,
-          0.06671,
-          0.02163,
+          0.01813,
+          0.0667,
+          0.02162,
           0.01877,
-          0.03404,
-          0.04867,
+          0.03403,
+          0.04883,
           0.02409,
           0.01182,
           0.03947,
           0.01717,
           0.01566,
-          0.02138,
-          0.04074,
+          0.02137,
+          0.04073,
           0.01494,
           0.01826,
-          0.03333,
+          0.03332,
           0.02367,
           0.01322,
           0.02564,
-          0.03176,
+          0.03175,
           0.01545,
           0.0165,
-          0.0281,
-          0.01731,
+          0.02809,
+          0.0173,
           0.01432,
-          0.01795,
-          0.02367
+          0.01794,
+          0.02366
         ],
-        "outside": 0.1217
+        "outside": 0.12166
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.41454,
-          "push": 0.04074,
-          "away_cover": 0.54472
+          "home_cover": 0.41445,
+          "push": 0.04073,
+          "away_cover": 0.54482
         },
         {
           "line": -10.0,
-          "home_cover": 0.50949,
+          "home_cover": 0.50939,
           "push": 0.03947,
-          "away_cover": 0.45104
+          "away_cover": 0.45115
         },
         {
           "line": -7.0,
-          "home_cover": 0.58487,
-          "push": 0.04867,
-          "away_cover": 0.36646
+          "home_cover": 0.58476,
+          "push": 0.04883,
+          "away_cover": 0.36641
         },
         {
           "line": -6.0,
-          "home_cover": 0.63354,
-          "push": 0.03404,
-          "away_cover": 0.33242
+          "home_cover": 0.63359,
+          "push": 0.03403,
+          "away_cover": 0.33238
         },
         {
           "line": -4.0,
-          "home_cover": 0.68635,
-          "push": 0.02163,
-          "away_cover": 0.29202
+          "home_cover": 0.68639,
+          "push": 0.02162,
+          "away_cover": 0.29199
         },
         {
           "line": -3.0,
-          "home_cover": 0.70798,
-          "push": 0.06671,
-          "away_cover": 0.22531
+          "home_cover": 0.70801,
+          "push": 0.0667,
+          "away_cover": 0.22528
         },
         {
           "line": 0.0,
-          "home_cover": 0.80926,
+          "home_cover": 0.80928,
           "push": 0.00272,
-          "away_cover": 0.18802
+          "away_cover": 0.188
         },
         {
           "line": 3.0,
-          "home_cover": 0.83952,
+          "home_cover": 0.83954,
           "push": 0.04159,
-          "away_cover": 0.11889
+          "away_cover": 0.11887
         },
         {
           "line": 4.0,
-          "home_cover": 0.88111,
+          "home_cover": 0.88113,
           "push": 0.01563,
-          "away_cover": 0.10325
+          "away_cover": 0.10324
         },
         {
           "line": 6.0,
-          "home_cover": 0.90657,
+          "home_cover": 0.90658,
           "push": 0.01481,
-          "away_cover": 0.07862
+          "away_cover": 0.07861
         },
         {
           "line": 7.0,
-          "home_cover": 0.92138,
-          "push": 0.01973,
-          "away_cover": 0.05889
+          "home_cover": 0.92139,
+          "push": 0.01972,
+          "away_cover": 0.05888
         },
         {
           "line": 10.0,
-          "home_cover": 0.95211,
-          "push": 0.00901,
-          "away_cover": 0.03889
+          "home_cover": 0.95212,
+          "push": 0.009,
+          "away_cover": 0.03888
         },
         {
           "line": 14.0,
           "home_cover": 0.97148,
           "push": 0.00672,
-          "away_cover": 0.02181
+          "away_cover": 0.0218
         }
       ],
       "market": {
@@ -4184,15 +3995,15 @@
       "away_name": "Los Angeles Chargers",
       "neutral_site": false,
       "venue": "Empower Field at Mile High",
-      "p_home": 0.777533,
+      "p_home": 0.777567,
       "p_tie": 0.002988,
-      "p_away": 0.219479,
-      "exp_margin": 10.607,
-      "exp_total": 45.33,
-      "exp_home_score": 27.97,
-      "exp_away_score": 17.36,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "p_away": 0.219445,
+      "exp_margin": 10.606,
+      "exp_total": 45.35,
+      "exp_home_score": 27.98,
+      "exp_away_score": 17.37,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -4221,120 +4032,120 @@
           0.02297,
           0.01711,
           0.01125,
-          0.01776,
+          0.01775,
           0.04685,
-          0.01476,
-          0.01588,
+          0.01475,
+          0.01587,
           0.00299,
           0.0179,
-          0.0196,
-          0.07148,
+          0.01959,
+          0.07147,
           0.02298,
           0.01978,
           0.03557,
-          0.05044,
+          0.0506,
           0.02476,
           0.01205,
-          0.0399,
+          0.03989,
           0.01721,
           0.01557,
-          0.02108,
-          0.03983,
+          0.02107,
+          0.03982,
           0.01448,
-          0.01756,
-          0.03178,
-          0.02239,
+          0.01755,
+          0.03177,
+          0.02238,
           0.0124,
-          0.02385,
-          0.02929,
+          0.02384,
+          0.02928,
           0.01413,
-          0.01497,
+          0.01496,
           0.02527,
           0.01544,
           0.01267,
           0.01574,
           0.02059
         ],
-        "outside": 0.10066
+        "outside": 0.10063
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.36939,
-          "push": 0.03983,
-          "away_cover": 0.59078
+          "home_cover": 0.36931,
+          "push": 0.03982,
+          "away_cover": 0.59087
         },
         {
           "line": -10.0,
-          "home_cover": 0.46307,
-          "push": 0.0399,
-          "away_cover": 0.49703
+          "home_cover": 0.46298,
+          "push": 0.03989,
+          "away_cover": 0.49713
         },
         {
           "line": -7.0,
-          "home_cover": 0.53978,
-          "push": 0.05044,
-          "away_cover": 0.40978
+          "home_cover": 0.53968,
+          "push": 0.0506,
+          "away_cover": 0.40972
         },
         {
           "line": -6.0,
-          "home_cover": 0.59022,
+          "home_cover": 0.59028,
           "push": 0.03557,
-          "away_cover": 0.37421
+          "away_cover": 0.37415
         },
         {
           "line": -4.0,
-          "home_cover": 0.64557,
+          "home_cover": 0.64563,
           "push": 0.02298,
-          "away_cover": 0.33145
+          "away_cover": 0.3314
         },
         {
           "line": -3.0,
-          "home_cover": 0.66855,
-          "push": 0.07148,
-          "away_cover": 0.25997
+          "home_cover": 0.6686,
+          "push": 0.07147,
+          "away_cover": 0.25993
         },
         {
           "line": 0.0,
-          "home_cover": 0.77753,
+          "home_cover": 0.77757,
           "push": 0.00299,
-          "away_cover": 0.21948
+          "away_cover": 0.21945
         },
         {
           "line": 3.0,
-          "home_cover": 0.81115,
+          "home_cover": 0.81118,
           "push": 0.04685,
-          "away_cover": 0.14199
+          "away_cover": 0.14197
         },
         {
           "line": 4.0,
-          "home_cover": 0.85801,
-          "push": 0.01776,
-          "away_cover": 0.12424
+          "home_cover": 0.85803,
+          "push": 0.01775,
+          "away_cover": 0.12422
         },
         {
           "line": 6.0,
-          "home_cover": 0.88701,
+          "home_cover": 0.88703,
           "push": 0.01711,
-          "away_cover": 0.09588
+          "away_cover": 0.09586
         },
         {
           "line": 7.0,
-          "home_cover": 0.90412,
+          "home_cover": 0.90414,
           "push": 0.02297,
-          "away_cover": 0.07291
+          "away_cover": 0.07289
         },
         {
           "line": 10.0,
-          "home_cover": 0.94004,
+          "home_cover": 0.94005,
           "push": 0.01075,
-          "away_cover": 0.04921
+          "away_cover": 0.0492
         },
         {
           "line": 14.0,
-          "home_cover": 0.96337,
+          "home_cover": 0.96338,
           "push": 0.00829,
-          "away_cover": 0.02834
+          "away_cover": 0.02833
         }
       ],
       "market": {
@@ -4361,15 +4172,15 @@
       "away_name": "Miami Dolphins",
       "neutral_site": false,
       "venue": "Gillette Stadium",
-      "p_home": 0.780922,
+      "p_home": 0.780957,
       "p_tie": 0.002961,
-      "p_away": 0.216117,
-      "exp_margin": 10.762,
-      "exp_total": 39.23,
-      "exp_home_score": 25.0,
+      "p_away": 0.216082,
+      "exp_margin": 10.761,
+      "exp_total": 39.25,
+      "exp_home_score": 25.01,
       "exp_away_score": 14.24,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -4383,7 +4194,7 @@
           0.00102,
           0.00248,
           0.00198,
-          0.00146,
+          0.00145,
           0.00285,
           0.00467,
           0.0033,
@@ -4395,123 +4206,123 @@
           0.01056,
           0.00347,
           0.00927,
-          0.02263,
-          0.01687,
+          0.02262,
+          0.01686,
           0.0111,
-          0.01754,
-          0.04631,
+          0.01753,
+          0.0463,
           0.0146,
           0.01572,
           0.00296,
-          0.01776,
+          0.01775,
           0.01945,
-          0.07102,
+          0.07101,
           0.02285,
-          0.01969,
+          0.01968,
           0.03543,
-          0.05028,
-          0.02471,
+          0.05045,
+          0.0247,
           0.01203,
-          0.03988,
+          0.03987,
           0.01722,
           0.01559,
           0.02112,
           0.03994,
           0.01454,
-          0.01764,
-          0.03196,
-          0.02253,
+          0.01763,
+          0.03195,
+          0.02252,
           0.01249,
-          0.02404,
+          0.02403,
           0.02955,
           0.01427,
-          0.01513,
-          0.02557,
+          0.01512,
+          0.02556,
           0.01563,
           0.01284,
-          0.01597,
+          0.01596,
           0.0209
         ],
-        "outside": 0.10268
+        "outside": 0.10265
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.37396,
+          "home_cover": 0.37388,
           "push": 0.03994,
-          "away_cover": 0.5861
+          "away_cover": 0.58618
         },
         {
           "line": -10.0,
-          "home_cover": 0.46783,
-          "push": 0.03988,
-          "away_cover": 0.4923
+          "home_cover": 0.46774,
+          "push": 0.03987,
+          "away_cover": 0.49239
         },
         {
           "line": -7.0,
-          "home_cover": 0.54445,
-          "push": 0.05028,
-          "away_cover": 0.40527
+          "home_cover": 0.54434,
+          "push": 0.05045,
+          "away_cover": 0.40521
         },
         {
           "line": -6.0,
-          "home_cover": 0.59473,
+          "home_cover": 0.59479,
           "push": 0.03543,
-          "away_cover": 0.36984
+          "away_cover": 0.36978
         },
         {
           "line": -4.0,
-          "home_cover": 0.64985,
+          "home_cover": 0.6499,
           "push": 0.02285,
-          "away_cover": 0.3273
+          "away_cover": 0.32725
         },
         {
           "line": -3.0,
-          "home_cover": 0.6727,
-          "push": 0.07102,
-          "away_cover": 0.25629
+          "home_cover": 0.67275,
+          "push": 0.07101,
+          "away_cover": 0.25625
         },
         {
           "line": 0.0,
-          "home_cover": 0.78092,
+          "home_cover": 0.78096,
           "push": 0.00296,
-          "away_cover": 0.21612
+          "away_cover": 0.21608
         },
         {
           "line": 3.0,
-          "home_cover": 0.8142,
-          "push": 0.04631,
-          "away_cover": 0.13949
+          "home_cover": 0.81423,
+          "push": 0.0463,
+          "away_cover": 0.13947
         },
         {
           "line": 4.0,
-          "home_cover": 0.86051,
-          "push": 0.01754,
-          "away_cover": 0.12195
+          "home_cover": 0.86053,
+          "push": 0.01753,
+          "away_cover": 0.12193
         },
         {
           "line": 6.0,
-          "home_cover": 0.88915,
-          "push": 0.01687,
-          "away_cover": 0.09399
+          "home_cover": 0.88917,
+          "push": 0.01686,
+          "away_cover": 0.09397
         },
         {
           "line": 7.0,
-          "home_cover": 0.90601,
-          "push": 0.02263,
-          "away_cover": 0.07136
+          "home_cover": 0.90603,
+          "push": 0.02262,
+          "away_cover": 0.07134
         },
         {
           "line": 10.0,
-          "home_cover": 0.94138,
+          "home_cover": 0.94139,
           "push": 0.01056,
-          "away_cover": 0.04805
+          "away_cover": 0.04804
         },
         {
           "line": 14.0,
-          "home_cover": 0.96428,
+          "home_cover": 0.96429,
           "push": 0.00812,
-          "away_cover": 0.0276
+          "away_cover": 0.02759
         }
       ],
       "market": {
@@ -4538,15 +4349,15 @@
       "away_name": "New York Jets",
       "neutral_site": false,
       "venue": "Highmark Stadium",
-      "p_home": 0.812073,
+      "p_home": 0.812102,
       "p_tie": 0.002694,
-      "p_away": 0.185233,
-      "exp_margin": 12.251,
-      "exp_total": 46.22,
-      "exp_home_score": 29.24,
-      "exp_away_score": 16.99,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "p_away": 0.185204,
+      "exp_margin": 12.25,
+      "exp_total": 46.24,
+      "exp_home_score": 29.25,
+      "exp_away_score": 17.0,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -4573,122 +4384,122 @@
           0.00293,
           0.0079,
           0.01943,
-          0.01461,
+          0.0146,
           0.00969,
           0.01544,
-          0.04111,
-          0.01307,
-          0.01419,
+          0.0411,
+          0.01306,
+          0.01418,
           0.00269,
           0.01629,
           0.01799,
-          0.06624,
+          0.06623,
           0.02149,
-          0.01867,
-          0.03388,
-          0.04847,
+          0.01866,
+          0.03387,
+          0.04863,
           0.02401,
           0.01179,
-          0.03941,
-          0.01716,
+          0.0394,
+          0.01715,
           0.01566,
           0.02139,
-          0.0408,
+          0.04079,
           0.01497,
           0.01831,
           0.03345,
           0.02378,
           0.01329,
-          0.0258,
-          0.03198,
-          0.01557,
+          0.02579,
+          0.03197,
+          0.01556,
           0.01664,
-          0.02836,
+          0.02835,
           0.01748,
-          0.01448,
+          0.01447,
           0.01815,
           0.02396
         ],
-        "outside": 0.12383
+        "outside": 0.12379
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.41882,
-          "push": 0.0408,
-          "away_cover": 0.54038
+          "home_cover": 0.41874,
+          "push": 0.04079,
+          "away_cover": 0.54047
         },
         {
           "line": -10.0,
-          "home_cover": 0.51383,
-          "push": 0.03941,
-          "away_cover": 0.44677
+          "home_cover": 0.51373,
+          "push": 0.0394,
+          "away_cover": 0.44687
         },
         {
           "line": -7.0,
-          "home_cover": 0.58904,
-          "push": 0.04847,
-          "away_cover": 0.36248
+          "home_cover": 0.58894,
+          "push": 0.04863,
+          "away_cover": 0.36243
         },
         {
           "line": -6.0,
-          "home_cover": 0.63752,
-          "push": 0.03388,
-          "away_cover": 0.32861
+          "home_cover": 0.63757,
+          "push": 0.03387,
+          "away_cover": 0.32856
         },
         {
           "line": -4.0,
-          "home_cover": 0.69006,
+          "home_cover": 0.6901,
           "push": 0.02149,
-          "away_cover": 0.28845
+          "away_cover": 0.28841
         },
         {
           "line": -3.0,
-          "home_cover": 0.71155,
-          "push": 0.06624,
-          "away_cover": 0.22221
+          "home_cover": 0.71159,
+          "push": 0.06623,
+          "away_cover": 0.22218
         },
         {
           "line": 0.0,
-          "home_cover": 0.81207,
+          "home_cover": 0.8121,
           "push": 0.00269,
-          "away_cover": 0.18523
+          "away_cover": 0.1852
         },
         {
           "line": 3.0,
-          "home_cover": 0.84202,
-          "push": 0.04111,
-          "away_cover": 0.11687
+          "home_cover": 0.84204,
+          "push": 0.0411,
+          "away_cover": 0.11685
         },
         {
           "line": 4.0,
-          "home_cover": 0.88313,
+          "home_cover": 0.88315,
           "push": 0.01544,
-          "away_cover": 0.10143
+          "away_cover": 0.10142
         },
         {
           "line": 6.0,
-          "home_cover": 0.90826,
-          "push": 0.01461,
-          "away_cover": 0.07713
+          "home_cover": 0.90827,
+          "push": 0.0146,
+          "away_cover": 0.07712
         },
         {
           "line": 7.0,
-          "home_cover": 0.92287,
+          "home_cover": 0.92288,
           "push": 0.01943,
-          "away_cover": 0.0577
+          "away_cover": 0.05769
         },
         {
           "line": 10.0,
-          "home_cover": 0.95313,
+          "home_cover": 0.95314,
           "push": 0.00885,
-          "away_cover": 0.03802
+          "away_cover": 0.03801
         },
         {
           "line": 14.0,
-          "home_cover": 0.97215,
+          "home_cover": 0.97216,
           "push": 0.00658,
-          "away_cover": 0.02127
+          "away_cover": 0.02126
         }
       ],
       "market": {
@@ -4715,15 +4526,15 @@
       "away_name": "Philadelphia Eagles",
       "neutral_site": false,
       "venue": "MetLife Stadium",
-      "p_home": 0.695378,
-      "p_tie": 0.003531,
-      "p_away": 0.301091,
-      "exp_margin": 7.161,
-      "exp_total": 41.39,
-      "exp_home_score": 24.27,
-      "exp_away_score": 17.11,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "p_home": 0.695416,
+      "p_tie": 0.00353,
+      "p_away": 0.301054,
+      "exp_margin": 7.16,
+      "exp_total": 41.4,
+      "exp_home_score": 24.28,
+      "exp_away_score": 17.12,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -4747,125 +4558,125 @@
           0.00445,
           0.00742,
           0.01538,
-          0.00495,
+          0.00494,
           0.01297,
           0.03102,
           0.02267,
           0.01462,
-          0.02265,
-          0.05862,
+          0.02264,
+          0.05861,
           0.01811,
           0.01912,
           0.00353,
           0.02075,
-          0.02229,
-          0.07976,
+          0.02228,
+          0.07975,
           0.02515,
           0.02124,
-          0.03748,
-          0.05214,
+          0.03747,
+          0.05231,
           0.02511,
           0.01199,
-          0.03895,
-          0.01649,
+          0.03894,
+          0.01648,
           0.01463,
-          0.01943,
-          0.03602,
+          0.01942,
+          0.03601,
           0.01285,
           0.01528,
           0.02714,
-          0.01876,
+          0.01875,
           0.01019,
           0.01923,
-          0.02318,
+          0.02317,
           0.01097,
           0.0114,
           0.01888,
           0.01132,
           0.00911,
           0.01111,
-          0.01426
+          0.01425
         ],
-        "outside": 0.06429
+        "outside": 0.06426
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.27395,
-          "push": 0.03602,
-          "away_cover": 0.69003
+          "home_cover": 0.27387,
+          "push": 0.03601,
+          "away_cover": 0.69011
         },
         {
           "line": -10.0,
-          "home_cover": 0.36051,
-          "push": 0.03895,
-          "away_cover": 0.60054
+          "home_cover": 0.36042,
+          "push": 0.03894,
+          "away_cover": 0.60064
         },
         {
           "line": -7.0,
-          "home_cover": 0.43656,
-          "push": 0.05214,
-          "away_cover": 0.5113
+          "home_cover": 0.43646,
+          "push": 0.05231,
+          "away_cover": 0.51123
         },
         {
           "line": -6.0,
-          "home_cover": 0.4887,
-          "push": 0.03748,
-          "away_cover": 0.47382
+          "home_cover": 0.48877,
+          "push": 0.03747,
+          "away_cover": 0.47376
         },
         {
           "line": -4.0,
-          "home_cover": 0.54743,
+          "home_cover": 0.54748,
           "push": 0.02515,
-          "away_cover": 0.42742
+          "away_cover": 0.42737
         },
         {
           "line": -3.0,
-          "home_cover": 0.57258,
-          "push": 0.07976,
-          "away_cover": 0.34766
+          "home_cover": 0.57263,
+          "push": 0.07975,
+          "away_cover": 0.34762
         },
         {
           "line": 0.0,
-          "home_cover": 0.69538,
+          "home_cover": 0.69542,
           "push": 0.00353,
-          "away_cover": 0.30109
+          "away_cover": 0.30105
         },
         {
           "line": 3.0,
-          "home_cover": 0.73614,
-          "push": 0.05862,
-          "away_cover": 0.20523
+          "home_cover": 0.73618,
+          "push": 0.05861,
+          "away_cover": 0.20521
         },
         {
           "line": 4.0,
-          "home_cover": 0.79477,
-          "push": 0.02265,
-          "away_cover": 0.18259
+          "home_cover": 0.79479,
+          "push": 0.02264,
+          "away_cover": 0.18257
         },
         {
           "line": 6.0,
-          "home_cover": 0.83204,
+          "home_cover": 0.83206,
           "push": 0.02267,
-          "away_cover": 0.1453
+          "away_cover": 0.14528
         },
         {
           "line": 7.0,
-          "home_cover": 0.8547,
+          "home_cover": 0.85472,
           "push": 0.03102,
-          "away_cover": 0.11427
+          "away_cover": 0.11426
         },
         {
           "line": 10.0,
-          "home_cover": 0.90365,
+          "home_cover": 0.90366,
           "push": 0.01538,
-          "away_cover": 0.08098
+          "away_cover": 0.08097
         },
         {
           "line": 14.0,
-          "home_cover": 0.93769,
+          "home_cover": 0.9377,
           "push": 0.0128,
-          "away_cover": 0.04951
+          "away_cover": 0.0495
         }
       ],
       "market": {
@@ -4892,22 +4703,22 @@
       "away_name": "Pittsburgh Steelers",
       "neutral_site": false,
       "venue": "M&T Bank Stadium",
-      "p_home": 0.469298,
+      "p_home": 0.469239,
       "p_tie": 0.004035,
-      "p_away": 0.526667,
-      "exp_margin": -0.983,
-      "exp_total": 40.49,
-      "exp_home_score": 19.75,
-      "exp_away_score": 20.74,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "p_away": 0.526726,
+      "exp_margin": -0.986,
+      "exp_total": 41.63,
+      "exp_home_score": 20.32,
+      "exp_away_score": 21.31,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
         "p": [
-          0.00674,
-          0.0047,
-          0.00336,
+          0.00675,
+          0.00471,
+          0.00337,
           0.0057,
           0.01044,
           0.0072,
@@ -4915,7 +4726,7 @@
           0.01326,
           0.00993,
           0.00683,
-          0.01253,
+          0.01254,
           0.01924,
           0.01273,
           0.00945,
@@ -4933,116 +4744,116 @@
           0.07671,
           0.02266,
           0.02286,
-          0.00404,
+          0.00403,
           0.02267,
           0.02327,
-          0.07962,
+          0.0796,
           0.024,
-          0.01938,
-          0.03268,
-          0.04346,
-          0.02001,
+          0.01937,
+          0.03267,
+          0.04359,
+          0.02,
           0.00913,
-          0.02835,
+          0.02834,
           0.01147,
           0.00973,
           0.01235,
-          0.02189,
-          0.00747,
-          0.00849,
-          0.01441,
-          0.00952,
-          0.00495,
-          0.00892,
-          0.01027,
-          0.00465,
-          0.00462,
-          0.00731,
-          0.00419,
+          0.02188,
+          0.00746,
+          0.00848,
+          0.0144,
+          0.00951,
+          0.00494,
+          0.00891,
+          0.01026,
+          0.00464,
+          0.00461,
+          0.0073,
+          0.00418,
           0.00322,
-          0.00376,
-          0.00461
+          0.00375,
+          0.0046
         ],
-        "outside": 0.03539
+        "outside": 0.03538
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.11127,
-          "push": 0.02189,
-          "away_cover": 0.86684
+          "home_cover": 0.11118,
+          "push": 0.02188,
+          "away_cover": 0.86694
         },
         {
           "line": -10.0,
-          "home_cover": 0.16672,
-          "push": 0.02835,
-          "away_cover": 0.80493
+          "home_cover": 0.1666,
+          "push": 0.02834,
+          "away_cover": 0.80506
         },
         {
           "line": -7.0,
-          "home_cover": 0.22421,
-          "push": 0.04346,
-          "away_cover": 0.73233
+          "home_cover": 0.22407,
+          "push": 0.04359,
+          "away_cover": 0.73234
         },
         {
           "line": -6.0,
-          "home_cover": 0.26767,
-          "push": 0.03268,
-          "away_cover": 0.69965
+          "home_cover": 0.26766,
+          "push": 0.03267,
+          "away_cover": 0.69967
         },
         {
           "line": -4.0,
-          "home_cover": 0.31973,
+          "home_cover": 0.3197,
           "push": 0.024,
-          "away_cover": 0.65627
+          "away_cover": 0.6563
         },
         {
           "line": -3.0,
-          "home_cover": 0.34373,
-          "push": 0.07962,
-          "away_cover": 0.57665
+          "home_cover": 0.3437,
+          "push": 0.0796,
+          "away_cover": 0.5767
         },
         {
           "line": 0.0,
-          "home_cover": 0.4693,
-          "push": 0.00404,
-          "away_cover": 0.52667
+          "home_cover": 0.46924,
+          "push": 0.00403,
+          "away_cover": 0.52673
         },
         {
           "line": 3.0,
-          "home_cover": 0.51885,
+          "home_cover": 0.51879,
           "push": 0.07671,
-          "away_cover": 0.40444
+          "away_cover": 0.40451
         },
         {
           "line": 4.0,
-          "home_cover": 0.59556,
+          "home_cover": 0.59549,
           "push": 0.031,
-          "away_cover": 0.37343
+          "away_cover": 0.3735
         },
         {
           "line": 6.0,
-          "home_cover": 0.64751,
+          "home_cover": 0.64744,
           "push": 0.03396,
-          "away_cover": 0.31853
+          "away_cover": 0.3186
         },
         {
           "line": 7.0,
-          "home_cover": 0.68147,
+          "home_cover": 0.6814,
           "push": 0.04862,
-          "away_cover": 0.26991
+          "away_cover": 0.26997
         },
         {
           "line": 10.0,
-          "home_cover": 0.75985,
+          "home_cover": 0.75978,
           "push": 0.0276,
-          "away_cover": 0.21256
+          "away_cover": 0.21262
         },
         {
           "line": 14.0,
-          "home_cover": 0.82408,
+          "home_cover": 0.82402,
           "push": 0.02751,
-          "away_cover": 0.14842
+          "away_cover": 0.14847
         }
       ],
       "market": {
@@ -5069,15 +4880,15 @@
       "away_name": "San Francisco 49ers",
       "neutral_site": false,
       "venue": "State Farm Stadium",
-      "p_home": 0.142486,
-      "p_tie": 0.002255,
-      "p_away": 0.855259,
-      "exp_margin": -14.604,
-      "exp_total": 44.4,
+      "p_home": 0.14248,
+      "p_tie": 0.002254,
+      "p_away": 0.855265,
+      "exp_margin": -14.605,
+      "exp_total": 44.41,
       "exp_home_score": 14.9,
-      "exp_away_score": 29.5,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "exp_away_score": 29.51,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -5094,7 +4905,7 @@
           0.016,
           0.02724,
           0.03877,
-          0.02378,
+          0.02379,
           0.01638,
           0.04421,
           0.0208,
@@ -5104,28 +4915,28 @@
           0.00935,
           0.02174,
           0.04608,
-          0.02985,
-          0.01707,
+          0.02984,
+          0.01706,
           0.02343,
-          0.05376,
+          0.05375,
           0.01472,
           0.01378,
-          0.00226,
+          0.00225,
           0.01175,
           0.01118,
-          0.03548,
+          0.03547,
           0.00992,
-          0.00743,
+          0.00742,
           0.01161,
-          0.01432,
+          0.01436,
           0.00611,
           0.00259,
           0.00745,
-          0.0028,
+          0.00279,
           0.0022,
           0.00259,
           0.00425,
-          0.00135,
+          0.00134,
           0.00142,
           0.00223,
           0.00137,
@@ -5140,86 +4951,86 @@
           0.00027,
           0.00031
         ],
-        "outside": 0.15368
+        "outside": 0.15369
       },
       "spread_surface": [
         {
           "line": -14.0,
           "home_cover": 0.0128,
           "push": 0.00425,
-          "away_cover": 0.98294
+          "away_cover": 0.98295
         },
         {
           "line": -10.0,
-          "home_cover": 0.02464,
+          "home_cover": 0.02463,
           "push": 0.00745,
-          "away_cover": 0.96791
+          "away_cover": 0.96793
         },
         {
           "line": -7.0,
-          "home_cover": 0.04079,
-          "push": 0.01432,
-          "away_cover": 0.94489
+          "home_cover": 0.04077,
+          "push": 0.01436,
+          "away_cover": 0.94487
         },
         {
           "line": -6.0,
-          "home_cover": 0.05511,
+          "home_cover": 0.05513,
           "push": 0.01161,
-          "away_cover": 0.93327
+          "away_cover": 0.93326
         },
         {
           "line": -4.0,
-          "home_cover": 0.07415,
+          "home_cover": 0.07417,
           "push": 0.00992,
-          "away_cover": 0.91593
+          "away_cover": 0.91592
         },
         {
           "line": -3.0,
-          "home_cover": 0.08407,
-          "push": 0.03548,
+          "home_cover": 0.08408,
+          "push": 0.03547,
           "away_cover": 0.88045
         },
         {
           "line": 0.0,
-          "home_cover": 0.14249,
-          "push": 0.00226,
-          "away_cover": 0.85526
+          "home_cover": 0.14248,
+          "push": 0.00225,
+          "away_cover": 0.85527
         },
         {
           "line": 3.0,
-          "home_cover": 0.17324,
-          "push": 0.05376,
-          "away_cover": 0.773
+          "home_cover": 0.17323,
+          "push": 0.05375,
+          "away_cover": 0.77302
         },
         {
           "line": 4.0,
-          "home_cover": 0.227,
+          "home_cover": 0.22698,
           "push": 0.02343,
-          "away_cover": 0.74957
+          "away_cover": 0.74959
         },
         {
           "line": 6.0,
-          "home_cover": 0.2675,
-          "push": 0.02985,
-          "away_cover": 0.70265
+          "home_cover": 0.26747,
+          "push": 0.02984,
+          "away_cover": 0.70269
         },
         {
           "line": 7.0,
-          "home_cover": 0.29735,
+          "home_cover": 0.29731,
           "push": 0.04608,
-          "away_cover": 0.65657
+          "away_cover": 0.65661
         },
         {
           "line": 10.0,
-          "home_cover": 0.37451,
+          "home_cover": 0.37448,
           "push": 0.0328,
-          "away_cover": 0.59269
+          "away_cover": 0.59273
         },
         {
           "line": 14.0,
-          "home_cover": 0.45806,
+          "home_cover": 0.45802,
           "push": 0.04421,
-          "away_cover": 0.49773
+          "away_cover": 0.49777
         }
       ],
       "market": {
@@ -5246,15 +5057,15 @@
       "away_name": "Seattle Seahawks",
       "neutral_site": false,
       "venue": "SoFi Stadium",
-      "p_home": 0.448748,
+      "p_home": 0.448778,
       "p_tie": 0.004013,
-      "p_away": 0.547239,
+      "p_away": 0.547209,
       "exp_margin": -1.703,
-      "exp_total": 44.06,
-      "exp_home_score": 21.18,
-      "exp_away_score": 22.88,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "exp_total": 44.08,
+      "exp_home_score": 21.19,
+      "exp_away_score": 22.89,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -5270,7 +5081,7 @@
           0.01069,
           0.00732,
           0.01339,
-          0.02047,
+          0.02048,
           0.01349,
           0.00998,
           0.02893,
@@ -5281,110 +5092,110 @@
           0.00874,
           0.02184,
           0.04973,
-          0.0346,
+          0.03459,
           0.02125,
           0.03133,
-          0.07722,
-          0.02272,
+          0.07721,
+          0.02271,
           0.02283,
           0.00401,
           0.02246,
           0.02296,
-          0.07825,
-          0.0235,
+          0.07824,
+          0.02349,
           0.01889,
           0.03173,
-          0.04203,
+          0.04217,
           0.01927,
           0.00876,
-          0.0271,
+          0.02709,
           0.01092,
-          0.00923,
-          0.01167,
+          0.00922,
+          0.01166,
           0.02059,
-          0.007,
+          0.00699,
           0.00792,
           0.01339,
           0.00881,
           0.00456,
           0.00819,
-          0.0094,
+          0.00939,
           0.00423,
           0.00419,
-          0.00661,
+          0.0066,
           0.00377,
           0.00289,
           0.00335,
           0.0041
         ],
-        "outside": 0.03626
+        "outside": 0.03625
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.10138,
+          "home_cover": 0.10134,
           "push": 0.02059,
-          "away_cover": 0.87803
+          "away_cover": 0.87808
         },
         {
           "line": -10.0,
-          "home_cover": 0.15378,
-          "push": 0.0271,
-          "away_cover": 0.81912
+          "home_cover": 0.15373,
+          "push": 0.02709,
+          "away_cover": 0.81918
         },
         {
           "line": -7.0,
-          "home_cover": 0.20892,
-          "push": 0.04203,
-          "away_cover": 0.74905
+          "home_cover": 0.20885,
+          "push": 0.04217,
+          "away_cover": 0.74899
         },
         {
           "line": -6.0,
-          "home_cover": 0.25095,
+          "home_cover": 0.25101,
           "push": 0.03173,
-          "away_cover": 0.71732
+          "away_cover": 0.71726
         },
         {
           "line": -4.0,
-          "home_cover": 0.30158,
-          "push": 0.0235,
-          "away_cover": 0.67493
+          "home_cover": 0.30163,
+          "push": 0.02349,
+          "away_cover": 0.67488
         },
         {
           "line": -3.0,
-          "home_cover": 0.32507,
-          "push": 0.07825,
-          "away_cover": 0.59668
+          "home_cover": 0.32512,
+          "push": 0.07824,
+          "away_cover": 0.59664
         },
         {
           "line": 0.0,
-          "home_cover": 0.44875,
+          "home_cover": 0.44878,
           "push": 0.00401,
-          "away_cover": 0.54724
+          "away_cover": 0.54721
         },
         {
           "line": 3.0,
-          "home_cover": 0.49831,
-          "push": 0.07722,
-          "away_cover": 0.42448
+          "home_cover": 0.49833,
+          "push": 0.07721,
+          "away_cover": 0.42446
         },
         {
           "line": 4.0,
-          "home_cover": 0.57552,
+          "home_cover": 0.57554,
           "push": 0.03133,
-          "away_cover": 0.39315
+          "away_cover": 0.39313
         },
         {
           "line": 6.0,
-          "home_cover": 0.6281,
-          "push": 0.0346,
-          "away_cover": 0.3373
+          "home_cover": 0.62811,
+          "push": 0.03459,
+          "away_cover": 0.33729
         },
         {
           "line": 7.0,
-          "home_cover": 0.6627,
+          "home_cover": 0.66271,
           "push": 0.04973,
-          "away_cover": 0.28757
+          "away_cover": 0.28756
         },
         {
           "line": 10.0,
@@ -5394,7 +5205,7 @@
         },
         {
           "line": 14.0,
-          "home_cover": 0.8098,
+          "home_cover": 0.80981,
           "push": 0.02893,
           "away_cover": 0.16127
         }
@@ -5423,15 +5234,15 @@
       "away_name": "Tampa Bay Buccaneers",
       "neutral_site": false,
       "venue": "Caesars Superdome",
-      "p_home": 0.50901,
-      "p_tie": 0.004046,
-      "p_away": 0.486944,
-      "exp_margin": 0.403,
-      "exp_total": 44.53,
-      "exp_home_score": 22.47,
-      "exp_away_score": 22.06,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "p_home": 0.509044,
+      "p_tie": 0.004045,
+      "p_away": 0.486911,
+      "exp_margin": 0.402,
+      "exp_total": 44.55,
+      "exp_home_score": 22.48,
+      "exp_away_score": 22.07,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -5456,124 +5267,124 @@
           0.01284,
           0.02562,
           0.00794,
-          0.02006,
+          0.02005,
           0.0462,
           0.03252,
-          0.02021,
+          0.0202,
           0.03014,
-          0.07516,
+          0.07515,
           0.02237,
-          0.02275,
+          0.02274,
           0.00405,
           0.02291,
-          0.0237,
-          0.08168,
-          0.02482,
-          0.02019,
-          0.03431,
-          0.04597,
-          0.02133,
+          0.02369,
+          0.08167,
+          0.02481,
+          0.02018,
+          0.0343,
+          0.04612,
+          0.02132,
           0.00981,
           0.03069,
           0.01251,
-          0.0107,
+          0.01069,
           0.01368,
-          0.02444,
+          0.02443,
           0.0084,
           0.00962,
-          0.01646,
-          0.01096,
-          0.00574,
+          0.01645,
+          0.01095,
+          0.00573,
           0.01042,
-          0.0121,
-          0.00552,
+          0.01209,
+          0.00551,
           0.00552,
           0.00881,
           0.00509,
-          0.00395,
+          0.00394,
           0.00463,
-          0.00573
+          0.00572
         ],
-        "outside": 0.03523
+        "outside": 0.03522
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.13227,
-          "push": 0.02444,
-          "away_cover": 0.84329
+          "home_cover": 0.13222,
+          "push": 0.02443,
+          "away_cover": 0.84335
         },
         {
           "line": -10.0,
-          "home_cover": 0.1936,
+          "home_cover": 0.19354,
           "push": 0.03069,
-          "away_cover": 0.7757
+          "away_cover": 0.77578
         },
         {
           "line": -7.0,
-          "home_cover": 0.25544,
-          "push": 0.04597,
-          "away_cover": 0.69859
+          "home_cover": 0.25536,
+          "push": 0.04612,
+          "away_cover": 0.69852
         },
         {
           "line": -6.0,
-          "home_cover": 0.30141,
-          "push": 0.03431,
-          "away_cover": 0.66428
+          "home_cover": 0.30148,
+          "push": 0.0343,
+          "away_cover": 0.66422
         },
         {
           "line": -4.0,
-          "home_cover": 0.35591,
-          "push": 0.02482,
-          "away_cover": 0.61928
+          "home_cover": 0.35596,
+          "push": 0.02481,
+          "away_cover": 0.61923
         },
         {
           "line": -3.0,
-          "home_cover": 0.38072,
-          "push": 0.08168,
-          "away_cover": 0.53759
+          "home_cover": 0.38077,
+          "push": 0.08167,
+          "away_cover": 0.53755
         },
         {
           "line": 0.0,
-          "home_cover": 0.50901,
+          "home_cover": 0.50904,
           "push": 0.00405,
-          "away_cover": 0.48694
+          "away_cover": 0.48691
         },
         {
           "line": 3.0,
-          "home_cover": 0.55817,
-          "push": 0.07516,
-          "away_cover": 0.36667
+          "home_cover": 0.5582,
+          "push": 0.07515,
+          "away_cover": 0.36665
         },
         {
           "line": 4.0,
-          "home_cover": 0.63333,
+          "home_cover": 0.63335,
           "push": 0.03014,
-          "away_cover": 0.33653
+          "away_cover": 0.33651
         },
         {
           "line": 6.0,
-          "home_cover": 0.68368,
+          "home_cover": 0.6837,
           "push": 0.03252,
-          "away_cover": 0.2838
+          "away_cover": 0.28379
         },
         {
           "line": 7.0,
-          "home_cover": 0.7162,
+          "home_cover": 0.71621,
           "push": 0.0462,
-          "away_cover": 0.2376
+          "away_cover": 0.23759
         },
         {
           "line": 10.0,
-          "home_cover": 0.79039,
+          "home_cover": 0.7904,
           "push": 0.02562,
-          "away_cover": 0.18399
+          "away_cover": 0.18398
         },
         {
           "line": 14.0,
-          "home_cover": 0.84951,
+          "home_cover": 0.84952,
           "push": 0.02477,
-          "away_cover": 0.12572
+          "away_cover": 0.12571
         }
       ],
       "market": {
@@ -5600,15 +5411,15 @@
       "away_name": "Tennessee Titans",
       "neutral_site": false,
       "venue": "Reliant Stadium",
-      "p_home": 0.762549,
-      "p_tie": 0.003103,
-      "p_away": 0.234348,
+      "p_home": 0.762583,
+      "p_tie": 0.003102,
+      "p_away": 0.234314,
       "exp_margin": 9.937,
-      "exp_total": 44.53,
-      "exp_home_score": 27.23,
-      "exp_away_score": 17.29,
-      "margin_sd": 13.436,
-      "total_sd": 13.738,
+      "exp_total": 44.54,
+      "exp_home_score": 27.24,
+      "exp_away_score": 17.3,
+      "margin_sd": 13.435,
+      "total_sd": 13.739,
       "margin_distribution": {
         "low": -28,
         "high": 28,
@@ -5635,20 +5446,20 @@
           0.00378,
           0.01008,
           0.02448,
-          0.01817,
+          0.01816,
           0.0119,
-          0.01872,
-          0.0492,
-          0.01544,
+          0.01871,
+          0.04919,
+          0.01543,
           0.01655,
           0.0031,
           0.01852,
           0.0202,
-          0.07341,
+          0.0734,
           0.02351,
           0.02016,
           0.03612,
-          0.05103,
+          0.0512,
           0.02496,
           0.0121,
           0.03992,
@@ -5656,7 +5467,7 @@
           0.01546,
           0.02085,
           0.03926,
-          0.01423,
+          0.01422,
           0.01718,
           0.03098,
           0.02174,
@@ -5665,92 +5476,92 @@
           0.02813,
           0.01352,
           0.01427,
-          0.02401,
+          0.024,
           0.01461,
-          0.01195,
+          0.01194,
           0.01479,
           0.01927
         ],
-        "outside": 0.09232
+        "outside": 0.09229
       },
       "spread_surface": [
         {
           "line": -14.0,
-          "home_cover": 0.34986,
+          "home_cover": 0.34979,
           "push": 0.03926,
-          "away_cover": 0.61087
+          "away_cover": 0.61096
         },
         {
           "line": -10.0,
-          "home_cover": 0.44261,
+          "home_cover": 0.44251,
           "push": 0.03992,
-          "away_cover": 0.51747
+          "away_cover": 0.51757
         },
         {
           "line": -7.0,
-          "home_cover": 0.51959,
-          "push": 0.05103,
-          "away_cover": 0.42938
+          "home_cover": 0.51949,
+          "push": 0.0512,
+          "away_cover": 0.42931
         },
         {
           "line": -6.0,
-          "home_cover": 0.57062,
+          "home_cover": 0.57069,
           "push": 0.03612,
-          "away_cover": 0.39325
+          "away_cover": 0.3932
         },
         {
           "line": -4.0,
-          "home_cover": 0.62691,
+          "home_cover": 0.62696,
           "push": 0.02351,
-          "away_cover": 0.34958
+          "away_cover": 0.34953
         },
         {
           "line": -3.0,
-          "home_cover": 0.65042,
-          "push": 0.07341,
-          "away_cover": 0.27617
+          "home_cover": 0.65047,
+          "push": 0.0734,
+          "away_cover": 0.27613
         },
         {
           "line": 0.0,
-          "home_cover": 0.76255,
+          "home_cover": 0.76258,
           "push": 0.0031,
-          "away_cover": 0.23435
+          "away_cover": 0.23431
         },
         {
           "line": 3.0,
-          "home_cover": 0.79764,
-          "push": 0.0492,
-          "away_cover": 0.15317
+          "home_cover": 0.79767,
+          "push": 0.04919,
+          "away_cover": 0.15314
         },
         {
           "line": 4.0,
-          "home_cover": 0.84683,
-          "push": 0.01872,
-          "away_cover": 0.13445
+          "home_cover": 0.84686,
+          "push": 0.01871,
+          "away_cover": 0.13443
         },
         {
           "line": 6.0,
-          "home_cover": 0.87745,
-          "push": 0.01817,
-          "away_cover": 0.10438
+          "home_cover": 0.87747,
+          "push": 0.01816,
+          "away_cover": 0.10437
         },
         {
           "line": 7.0,
-          "home_cover": 0.89562,
+          "home_cover": 0.89563,
           "push": 0.02448,
-          "away_cover": 0.0799
+          "away_cover": 0.07989
         },
         {
           "line": 10.0,
-          "home_cover": 0.93396,
+          "home_cover": 0.93397,
           "push": 0.01159,
-          "away_cover": 0.05445
+          "away_cover": 0.05444
         },
         {
           "line": 14.0,
-          "home_cover": 0.9592,
+          "home_cover": 0.95921,
           "push": 0.00907,
-          "away_cover": 0.03173
+          "away_cover": 0.03172
         }
       ],
       "market": {
